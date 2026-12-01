@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "brandName": "Razacustomcraft",
+    "domain": "Razacustomcraft.in",
+    "announcementText": "Handcrafted to Order (4–6 Days) | Free Shipping on Prepaid Orders | Partial COD Available",
+    "whatsappNumber": "917434836941",
+    "razorpayKey": "rzp_test_REPLACE_WITH_YOUR_KEY",
+    "codAdvancePercent": 30,
+    "prepaidDiscount": 50,
+    "codShippingFee": 79
+  },
+  "coupons": [
+    {
+      "code": "WELCOME10",
+      "type": "percent",
+      "value": 10,
+      "minOrder": 499
+    },
+    {
+      "code": "RAZA100",
+      "type": "flat",
+      "value": 100,
+      "minOrder": 699
+    }
+  ],
+  "products": [
+    {
+      "id": 101,
+      "title": "Royal Pearl & Name iPhone/Android Cover",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1199,
+      "badge": "Bestseller",
+      "inStock": true,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=800&q=80",
+      "description": "Hand-embellished luxury pearl mobile cover customized with your exact phone model, pearl shade, and golden name calligraphy."
+    },
+    {
+      "id": 102,
+      "title": "Eternal Nikah & Wedding Keepsake Frame",
+      "category": "cards",
+      "price": 1499,
+      "mrp": 1899,
+      "badge": "Wedding Special",
+      "inStock": true,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      "description": "Preserve your cherished Nikah or wedding invitation card forever with hand-placed pearls, gold leaf accents, and couple names."
+    },
+    {
+      "id": 103,
+      "title": "Floral Resin & Pearl Engagement Plaque",
+      "category": "frames",
+      "price": 1299,
+      "mrp": 1699,
+      "badge": "Trending",
+      "inStock": true,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+      "description": "Bespoke crystal-clear resin and pearl keepsake frame featuring custom couple initials, engagement date, and gold rim."
+    },
+    {
+      "id": 104,
+      "title": "Golden Monogram & Ivory Pearl Case",
+      "category": "covers",
+      "price": 799,
+      "mrp": 1099,
+      "badge": "4–6 Days Prep",
+      "inStock": true,
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80",
+      "description": "Delicate ivory pearls arranged by hand with a custom gold-plated monogram initial for all major iPhone and Android models."
+    },
+    {
+      "id": 105,
+      "title": "Acrylic & Gold Foil Keepsake Shaadi Card",
+      "category": "cards",
+      "price": 999,
+      "mrp": 1399,
+      "badge": "Royal Edition",
+      "inStock": true,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?auto=format&fit=crop&w=800&q=80",
+      "description": "Luxury frosted acrylic wedding invitation keepsake with raised gold foil calligraphy, pearl border, and velvet presentation box."
+    },
+    {
+      "id": 106,
+      "title": "3D Shadow Box Wedding Memory Frame",
+      "category": "frames",
+      "price": 1699,
+      "mrp": 2199,
+      "badge": "Premium Gift",
+      "inStock": true,
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
+      "description": "Deep 3D shadow box frame designed to preserve wedding garlands, rings, photos, and custom pearl calligraphy."
+    }
+  ]
+}

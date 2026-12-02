@@ -416,57 +416,119 @@
 </div>
 <script>
 (function() {
-  // 1. Initial State & Fallback Store
-  var storedSettings = {};
-  try {
-    storedSettings = JSON.parse(localStorage.getItem('rcc_settings') || '{}');
-  } catch(e) {
-    storedSettings = {};
+  // Optional Backup: Agar chahein to apna /exec URL yahan bhi paste kar sakte hain
+  // Warna yeh automatically data/products.json se le lega
+  var FALLBACK_WEBHOOK_URL = "";
+
+  function getLatestConfig() {
+    var storedSettings = {};
+    try {
+      storedSettings = JSON.parse(localStorage.getItem('rcc_settings') || '{}');
+    } catch (e) {
+      storedSettings = {};
+    }
+    return {
+      razorpayKey: storedSettings.razorpayKey || 'rzp_test_REPLACE_WITH_YOUR_KEY',
+      codAdvancePercent: Number(storedSettings.codAdvancePercent) || 30,
+      prepaidDiscount: Number(storedSettings.prepaidDiscount) || 50,
+      codShippingFee: Number(storedSettings.codShippingFee) || 79,
+      whatsappNumber: storedSettings.whatsappNumber || '917434836941',
+      googleSheetWebhookUrl: storedSettings.googleSheetWebhookUrl || FALLBACK_WEBHOOK_URL
+    };
   }
 
-  var RCC_CONFIG = {
-    razorpayKey: storedSettings.razorpayKey || 'rzp_test_REPLACE_WITH_YOUR_KEY',
-    codAdvancePercent: Number(storedSettings.codAdvancePercent) || 30,
-    prepaidDiscount: Number(storedSettings.prepaidDiscount) || 50,
-    codShippingFee: Number(storedSettings.codShippingFee) || 79,
-    whatsappNumber: storedSettings.whatsappNumber || '917434836941'
+  var RCC_CONFIG = getLatestConfig();
+
+  // Sample fallback item for preview if cart is empty
+  var sampleItem = {
+    id: 101,
+    title: 'Royal Pearl & Name iPhone/Android Cover',
+    price: 899,
+    unitTotal: 899,
+    qty: 1,
+    customization: {
+      'Phone Model': 'iPhone 15 Pro Max',
+      'Note': 'Ayesha, Ivory Pearl'
+    },
+    addons: []
   };
 
-  // Sample luxury item fallback for preview if cart is empty
-  var sampleItem = {
-    id: 'case-royal-pearl-01',
-    title: 'Royal Pearl & Monogram Case',
-    price: 899,
-    quantity: 1,
-    image: 'placeholder',
-    customizations: {
-      phoneModel: 'iPhone 15 Pro Max',
-      pearlFinish: 'Ivory Lustre',
-      customName: 'Ayesha',
-      velvetGiftBox: true
-    }
-  };
+  function normalizeItem(it) {
+    var qty = Number(it.qty || it.quantity) || 1;
+    var unitPrice = Number(it.unitTotal || it.price) || 0;
+    var custom = it.customization || it.customizations || it.customDetails || {};
+    var addons = Array.isArray(it.addons) ? it.addons : [];
+    return {
+      id: it.id || '',
+      title: it.title || 'Handcrafted Keepsake',
+      price: Number(it.price) || unitPrice,
+      unitTotal: unitPrice,
+      qty: qty,
+      quantity: qty,
+      image: it.image || '',
+      category: it.category || '',
+      customization: custom,
+      addons: addons,
+      whatsappDetailsLater: Boolean(it.whatsappDetailsLater || (custom && custom.mode === 'WhatsApp After Order'))
+    };
+  }
 
   var cart = [];
   try {
     var rawCart = localStorage.getItem('rcc_cart');
     if (rawCart) {
-      cart = JSON.parse(rawCart);
+      var parsed = JSON.parse(rawCart);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        cart = parsed.map(normalizeItem);
+      }
     }
-  } catch(e) {
+  } catch (e) {
     cart = [];
   }
 
-  if (!cart || !Array.isArray(cart) || cart.length === 0) {
-    cart = [sampleItem];
+  if (cart.length === 0) {
+    cart = [normalizeItem(sampleItem)];
   }
 
-  var currentPaymentMethod = 'prepaid'; // 'prepaid' | 'partial_cod'
+  // Coupon discount from cart.html (if applied)
+  var couponDiscount = 0;
+  var appliedCouponCode = '';
+  try {
+    var cartSummary = JSON.parse(localStorage.getItem('rcc_checkout_summary') || '{}');
+    if (cartSummary && Number(cartSummary.discount) > 0) {
+      couponDiscount = Number(cartSummary.discount) || 0;
+      appliedCouponCode = cartSummary.couponCode || '';
+    }
+  } catch (e) {}
+
+  var currentPaymentMethod = 'prepaid';
   var subtotal = 0;
+  var finalOrderTotal = 0;
   var finalPayableOnline = 0;
   var finalCodBalance = 0;
 
-  // 2. Render Checkout Items in Right Column
+  function formatCustomTags(item) {
+    var tags = [];
+    var c = item.customization;
+    if (item.whatsappDetailsLater) {
+      tags.push('Details via WhatsApp after order');
+    } else if (typeof c === 'string' && c.trim()) {
+      tags.push(c.trim());
+    } else if (c && typeof c === 'object') {
+      Object.keys(c).forEach(function(k) {
+        var val = c[k];
+        if (val === true) tags.push(k);
+        else if (val && typeof val === 'string' && val.trim()) tags.push(k + ': ' + val.trim());
+      });
+    }
+    if (Array.isArray(item.addons) && item.addons.length > 0) {
+      item.addons.forEach(function(a) {
+        tags.push('+ ' + a);
+      });
+    }
+    return tags;
+  }
+
   function renderItemsList() {
     var container = document.getElementById('checkout-items-list');
     var badge = document.getElementById('cart-item-count-badge');
@@ -477,38 +539,31 @@
     container.innerHTML = '';
 
     cart.forEach(function(item) {
-      var itemTotal = (Number(item.price) || 0) * (Number(item.quantity) || 1);
+      var itemTotal = item.unitTotal * item.qty;
       subtotal += itemTotal;
-      totalQty += (Number(item.quantity) || 1);
+      totalQty += item.qty;
 
       var itemDiv = document.createElement('div');
       itemDiv.className = 'flex items-start gap-3 p-3 bg-surface rounded-lg shadow-sm';
-      
-      var customTags = [];
-      if (item.customizations) {
-        if (item.customizations.phoneModel) customTags.push('Model: ' + item.customizations.phoneModel);
-        if (item.customizations.pearlFinish) customTags.push('Color: ' + item.customizations.pearlFinish);
-        if (item.customizations.customName) customTags.push('Inscribed: "' + item.customizations.customName + '"');
-        if (item.customizations.coupleNames) customTags.push('Names: ' + item.customizations.coupleNames);
-        if (item.customizations.date) customTags.push('Date: ' + item.customizations.date);
-        if (item.customizations.frameSize) customTags.push('Size: ' + item.customizations.frameSize);
-        if (item.customizations.velvetGiftBox) customTags.push('Velvet Gift Box (+₹150)');
-      }
 
-      var tagsHtml = customTags.map(function(t) {
+      var tagsHtml = formatCustomTags(item).map(function(t) {
         return '<span class="inline-block bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded">' + t + '</span>';
       }).join(' ');
 
-      itemDiv.innerHTML = 
+      var thumbHtml = (item.image && item.image !== 'placeholder' && item.image.indexOf('http') === 0)
+        ? '<img src="' + item.image + '" alt="' + item.title + '" class="w-full h-full object-cover" />'
+        : '<span class="material-symbols-outlined text-primary text-[28px]">diamond</span>';
+
+      itemDiv.innerHTML =
         '<div class="w-16 h-16 rounded-md bg-surface-container shrink-0 overflow-hidden flex items-center justify-center shadow-inner">' +
-          '<span class="material-symbols-outlined text-primary text-[28px]">diamond</span>' +
+          thumbHtml +
         '</div>' +
         '<div class="flex-1 min-w-0">' +
           '<div class="flex justify-between items-start gap-2">' +
-            '<h4 class="font-title-md text-title-md text-on-surface truncate font-medium">' + (item.title || 'Handcrafted Keepsake') + '</h4>' +
+            '<h4 class="font-title-md text-title-md text-on-surface truncate font-medium">' + item.title + '</h4>' +
             '<span class="font-title-md text-title-md font-bold text-on-surface shrink-0">₹' + itemTotal + '</span>' +
           '</div>' +
-          '<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Qty: ' + (item.quantity || 1) + ' × ₹' + (item.price || 0) + '</div>' +
+          '<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Qty: ' + item.qty + ' × ₹' + item.unitTotal + '</div>' +
           '<div class="flex flex-wrap gap-1 mt-2">' + tagsHtml + '</div>' +
         '</div>';
 
@@ -520,8 +575,12 @@
     }
   }
 
-  // 3. Recalculate Totals based on Selected Payment Method
   function recalculate() {
+    RCC_CONFIG = getLatestConfig();
+
+    var codPercentLabel = document.getElementById('cod-percent-label');
+    if (codPercentLabel) codPercentLabel.textContent = RCC_CONFIG.codAdvancePercent;
+
     var discountRow = document.getElementById('summary-discount-row');
     var discountAmount = document.getElementById('summary-discount-amount');
     var shippingLabel = document.getElementById('summary-shipping-label');
@@ -536,10 +595,11 @@
     var codCalcNow = document.getElementById('cod-calc-now');
     var codCalcBalance = document.getElementById('cod-calc-balance');
 
+    var discountedSubtotal = Math.max(0, subtotal - couponDiscount);
     if (subtotalEl) subtotalEl.textContent = '₹' + subtotal;
 
-    var prepaidTotal = Math.max(0, subtotal - RCC_CONFIG.prepaidDiscount);
-    var codTotal = subtotal + RCC_CONFIG.codShippingFee;
+    var prepaidTotal = Math.max(0, discountedSubtotal - RCC_CONFIG.prepaidDiscount);
+    var codTotal = discountedSubtotal + RCC_CONFIG.codShippingFee;
     var codAdvance = Math.round((codTotal * RCC_CONFIG.codAdvancePercent) / 100);
     var codRemaining = codTotal - codAdvance;
 
@@ -548,11 +608,13 @@
     if (codCalcBalance) codCalcBalance.textContent = '₹' + codRemaining;
 
     if (currentPaymentMethod === 'prepaid') {
+      finalOrderTotal = prepaidTotal;
       finalPayableOnline = prepaidTotal;
       finalCodBalance = 0;
 
-      if (discountRow) discountRow.style.display = 'flex';
-      if (discountAmount) discountAmount.textContent = '-₹' + RCC_CONFIG.prepaidDiscount;
+      var totalPrepaidSavings = RCC_CONFIG.prepaidDiscount + couponDiscount;
+      if (discountRow) discountRow.style.display = totalPrepaidSavings > 0 ? 'flex' : 'none';
+      if (discountAmount) discountAmount.textContent = '-₹' + totalPrepaidSavings + (appliedCouponCode ? ' (' + appliedCouponCode + ')' : '');
       if (shippingLabel) shippingLabel.textContent = 'Shipping & Packaging';
       if (shippingAmount) {
         shippingAmount.textContent = 'FREE';
@@ -560,10 +622,12 @@
       }
       if (totalOrderEl) totalOrderEl.textContent = '₹' + prepaidTotal;
     } else {
+      finalOrderTotal = codTotal;
       finalPayableOnline = codAdvance;
       finalCodBalance = codRemaining;
 
-      if (discountRow) discountRow.style.display = 'none';
+      if (discountRow) discountRow.style.display = couponDiscount > 0 ? 'flex' : 'none';
+      if (discountAmount && couponDiscount > 0) discountAmount.textContent = '-₹' + couponDiscount + ' (' + appliedCouponCode + ')';
       if (shippingLabel) shippingLabel.textContent = 'COD Handling & Insurance';
       if (shippingAmount) {
         shippingAmount.textContent = '+₹' + RCC_CONFIG.codShippingFee;
@@ -578,27 +642,24 @@
     if (mobilePayNow) mobilePayNow.textContent = '₹' + finalPayableOnline;
   }
 
-  // Handle Radio Selection Styling
   window.rccHandlePaymentChange = function(method) {
     currentPaymentMethod = method;
-    var labels = document.querySelectorAll('.payment-card-label');
-    labels.forEach(function(lbl) {
+    document.querySelectorAll('.payment-card-label').forEach(function(lbl) {
       lbl.classList.remove('ring-2', 'ring-primary', 'bg-surface-container-lowest');
       lbl.classList.add('bg-surface');
     });
-
     var activeInput = document.getElementById(method === 'prepaid' ? 'opt-prepaid' : 'opt-cod');
     if (activeInput && activeInput.closest('.payment-card-label')) {
       var parent = activeInput.closest('.payment-card-label');
       parent.classList.add('ring-2', 'ring-primary', 'bg-surface-container-lowest');
       parent.classList.remove('bg-surface');
     }
-
     recalculate();
   };
 
-  // 4. Trigger Checkout (Razorpay or Smooth Simulation fallback)
   window.rccTriggerCheckout = function() {
+    RCC_CONFIG = getLatestConfig();
+
     var nameInput = document.getElementById('cust-name');
     var phoneInput = document.getElementById('cust-phone');
     var addrInput = document.getElementById('cust-address');
@@ -608,34 +669,13 @@
     var emailInput = document.getElementById('cust-email');
     var noteInput = document.getElementById('cust-note');
 
-    // Validation
-    if (!nameInput.value.trim()) {
-      nameInput.focus();
-      alert('Please enter the Recipient Full Name for custom crafting.');
-      return;
-    }
+    if (!nameInput.value.trim()) { nameInput.focus(); alert('Please enter the Recipient Full Name.'); return; }
     var cleanPhone = phoneInput.value.replace(/\D/g, '');
-    if (cleanPhone.length !== 10) {
-      phoneInput.focus();
-      alert('Please enter a valid 10-digit WhatsApp number so we can share design previews.');
-      return;
-    }
-    if (!addrInput.value.trim()) {
-      addrInput.focus();
-      alert('Please enter your complete delivery street address.');
-      return;
-    }
-    if (!cityInput.value.trim()) {
-      cityInput.focus();
-      alert('Please enter your City/District.');
-      return;
-    }
+    if (cleanPhone.length !== 10) { phoneInput.focus(); alert('Please enter a valid 10-digit WhatsApp number.'); return; }
+    if (!addrInput.value.trim()) { addrInput.focus(); alert('Please enter your complete delivery address.'); return; }
+    if (!cityInput.value.trim()) { cityInput.focus(); alert('Please enter your City/District.'); return; }
     var cleanPin = pinInput.value.replace(/\D/g, '');
-    if (cleanPin.length !== 6) {
-      pinInput.focus();
-      alert('Please enter a valid 6-digit postal PIN code.');
-      return;
-    }
+    if (cleanPin.length !== 6) { pinInput.focus(); alert('Please enter a valid 6-digit PIN code.'); return; }
 
     var customerData = {
       name: nameInput.value.trim(),
@@ -650,20 +690,18 @@
 
     var btn = document.getElementById('place-order-btn');
     var origText = btn.innerHTML;
-    btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Securing Artisan Slot...</span>';
+    btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Confirming Order...</span>';
     btn.disabled = true;
 
-    // Check if Razorpay is genuinely configured with user's live key
     var isTestPlaceholder = !RCC_CONFIG.razorpayKey || RCC_CONFIG.razorpayKey.indexOf('REPLACE') !== -1;
 
     if (!isTestPlaceholder && typeof Razorpay !== 'undefined') {
       var options = {
         key: RCC_CONFIG.razorpayKey,
-        amount: finalPayableOnline * 100, // paisa
+        amount: finalPayableOnline * 100,
         currency: 'INR',
         name: 'Razacustomcraft.in',
-        description: currentPaymentMethod === 'prepaid' ? '100% Prepaid Keepsake Order' : '30% Artisan Advance Confirmation',
-        image: 'https://cdn-icons-png.flaticon.com/512/3233/3233515.png',
+        description: currentPaymentMethod === 'prepaid' ? '100% Prepaid Keepsake Order' : (RCC_CONFIG.codAdvancePercent + '% Partial COD Advance'),
         handler: function(response) {
           finishOrderSuccess(customerData, response.razorpay_payment_id || ('pay_' + Math.floor(100000 + Math.random() * 900000)));
         },
@@ -672,9 +710,7 @@
           email: customerData.email,
           contact: '+91' + customerData.phone
         },
-        theme: {
-          color: '#B8860B'
-        },
+        theme: { color: '#B8860B' },
         modal: {
           ondismiss: function() {
             btn.innerHTML = origText;
@@ -685,41 +721,113 @@
       var rzp = new Razorpay(options);
       rzp.open();
     } else {
-      // High-touch seamless instant simulator for demo / test deployment
       setTimeout(function() {
-        var fakePaymentId = 'pay_rcc_sim_' + Math.floor(100000 + Math.random() * 900000);
+        var fakePaymentId = 'pay_rcc_test_' + Math.floor(100000 + Math.random() * 900000);
         finishOrderSuccess(customerData, fakePaymentId);
-      }, 900);
+      }, 700);
     }
   };
 
-  // 5. Success Order Processor & Receipt Generator
+  async function sendOrderToGoogleSheet(payload) {
+    var latestCfg = getLatestConfig();
+    var webhookUrl = latestCfg.googleSheetWebhookUrl;
+
+    // Agar localStorage mein URL abhi load na hua ho to seedha products.json se fetch karein
+    if (!webhookUrl) {
+      try {
+        var res = await fetch('data/products.json?v=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          var json = await res.json();
+          if (json && json.settings && json.settings.googleSheetWebhookUrl) {
+            webhookUrl = json.settings.googleSheetWebhookUrl;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (!webhookUrl || webhookUrl.indexOf('http') !== 0) {
+      console.warn('Razacustomcraft: googleSheetWebhookUrl not found in data/products.json or localStorage.');
+      return;
+    }
+
+    try {
+      var response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      var result = await response.text();
+      console.log('Google Apps Script Response:', result);
+    } catch (err) {
+      console.error('Google Sheet / Telegram Sync Error:', err);
+    }
+  }
+
   function finishOrderSuccess(customer, paymentId) {
+    RCC_CONFIG = getLatestConfig();
+
     var orderNumber = 'RCC-' + Math.floor(1000 + Math.random() * 9000);
     var timestamp = new Date().toISOString();
+    var fullAddress = customer.address + ', ' + customer.city + ' - ' + customer.pincode + ' (' + customer.state + ')';
+    var paymentModeText = currentPaymentMethod === 'prepaid'
+      ? '100% Prepaid'
+      : ('Partial COD (' + RCC_CONFIG.codAdvancePercent + '% Advance)');
 
     var orderRecord = {
       orderId: orderNumber,
       date: timestamp,
+      customerName: customer.name,
+      phone: customer.phone,
+      email: customer.email,
+      address: fullAddress,
       customer: customer,
+      paymentMode: paymentModeText,
       paymentMethod: currentPaymentMethod,
       paymentId: paymentId,
+      totalAmount: finalOrderTotal,
+      paidOnline: finalPayableOnline,
       amountPaid: finalPayableOnline,
+      balanceCod: finalCodBalance,
       codBalanceDue: finalCodBalance,
       subtotal: subtotal,
-      items: cart
+      status: 'Order Confirmed',
+      courierName: '',
+      awbNumber: '',
+      items: cart,
+      note: customer.note || ''
     };
 
-    // Save to rcc_orders in localStorage
+    // 1. Send Order to Google Sheets & Telegram via Apps Script (CORS-free)
+    sendOrderToGoogleSheet({
+      action: 'createOrder',
+      orderId: orderNumber,
+      customerName: customer.name,
+      phone: customer.phone,
+      email: customer.email,
+      address: fullAddress,
+      paymentMode: paymentModeText,
+      paymentId: paymentId,
+      totalAmount: finalOrderTotal,
+      paidOnline: finalPayableOnline,
+      balanceCod: finalCodBalance,
+      status: 'Order Confirmed',
+      items: cart,
+      note: customer.note || ''
+    });
+
+    // 2. Save locally for instant tracking & clear cart
     try {
       var prevOrders = JSON.parse(localStorage.getItem('rcc_orders') || '[]');
       prevOrders.unshift(orderRecord);
       localStorage.setItem('rcc_orders', JSON.stringify(prevOrders));
-      // Empty current cart
       localStorage.removeItem('rcc_cart');
-    } catch(e) {}
+      localStorage.removeItem('rcc_checkout_summary');
+      if (window.RCC && window.RCC.updateCartBadges) {
+        window.RCC.updateCartBadges();
+      }
+    } catch (e) {}
 
-    // Update Progress Indicator
+    // 3. Update Step Indicators
     var step2 = document.getElementById('step-2-indicator');
     var step3 = document.getElementById('step-3-indicator');
     if (step2) {
@@ -731,16 +839,20 @@
       step3.innerHTML = '<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm shrink-0 font-bold">3</div><div class="min-w-0"><div class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Complete</div><div class="font-title-md text-title-md text-on-surface truncate font-semibold">Order Confirmed</div></div>';
     }
 
-    // Hide checkout form & mobile sticky bar
+    // 4. Hide checkout form & mobile sticky pay bar
     var formSection = document.getElementById('checkout-form-section');
     if (formSection) formSection.classList.add('hidden');
+    var stickyMobilePay = document.getElementById('mobile-sticky-pay-now');
+    if (stickyMobilePay && stickyMobilePay.closest('.fixed')) {
+      stickyMobilePay.closest('.fixed').classList.add('hidden');
+    }
 
-    // Populate Receipt
+    // 5. Populate Receipt
     document.getElementById('conf-order-id').textContent = orderNumber;
     document.getElementById('conf-cust-name').textContent = customer.name;
     document.getElementById('conf-cust-phone').textContent = '+91 ' + customer.phone;
-    document.getElementById('conf-cust-address').textContent = customer.address + ', ' + customer.city + ' - ' + customer.pincode + ' (' + customer.state + ')';
-    document.getElementById('conf-payment-mode').textContent = currentPaymentMethod === 'prepaid' ? '100% Prepaid (Full Online Payment)' : 'Partial COD (30% Online Advance)';
+    document.getElementById('conf-cust-address').textContent = fullAddress;
+    document.getElementById('conf-payment-mode').textContent = paymentModeText;
     document.getElementById('conf-payment-ref').textContent = paymentId;
     document.getElementById('conf-amount-paid').textContent = '₹' + finalPayableOnline;
 
@@ -753,51 +865,39 @@
       if (codDueRow) codDueRow.style.display = 'none';
     }
 
-    // Populate Receipt Items
     var confItemsContainer = document.getElementById('conf-items-list');
     if (confItemsContainer) {
       confItemsContainer.innerHTML = '';
       cart.forEach(function(it) {
         var div = document.createElement('div');
         div.className = 'p-3 bg-surface rounded-lg flex items-center justify-between text-body-sm shadow-inner';
-        div.innerHTML = '<div><strong class="text-on-surface">' + (it.title || 'Keepsake') + '</strong> <span class="text-on-surface-variant">(x' + (it.quantity || 1) + ')</span></div><span class="font-semibold text-primary">₹' + (it.price * (it.quantity || 1)) + '</span>';
+        div.innerHTML = '<div><strong class="text-on-surface">' + it.title + '</strong> <span class="text-on-surface-variant">(x' + it.qty + ')</span></div><span class="font-semibold text-primary">₹' + (it.unitTotal * it.qty) + '</span>';
         confItemsContainer.appendChild(div);
       });
     }
 
-    // Prepare WhatsApp Message Link
     var waItemsDesc = cart.map(function(item) {
-      var customDetails = [];
-      if (item.customizations) {
-        if (item.customizations.customName) customDetails.push('Name: ' + item.customizations.customName);
-        if (item.customizations.phoneModel) customDetails.push('Model: ' + item.customizations.phoneModel);
-        if (item.customizations.coupleNames) customDetails.push('Couple: ' + item.customizations.coupleNames);
-      }
-      return item.title + (customDetails.length ? ' (' + customDetails.join(', ') + ')' : '');
+      var tags = formatCustomTags(item);
+      return item.title + (tags.length ? ' (' + tags.join(', ') + ')' : '');
     }).join('; ');
 
     var waMessage = encodeURIComponent(
-      'Salaam/Hello Razacustomcraft,\n\nI just confirmed my custom keepsake order on your website!\n\n' +
+      'Assalamu Alaikum Razacustomcraft,\n\nI just confirmed my custom order!\n\n' +
       '• Order ID: ' + orderNumber + '\n' +
       '• Name: ' + customer.name + '\n' +
       '• Phone: +91 ' + customer.phone + '\n' +
       '• Items: ' + waItemsDesc + '\n' +
       '• Paid Online: ₹' + finalPayableOnline + '\n' +
       (finalCodBalance > 0 ? '• Balance COD: ₹' + finalCodBalance + '\n' : '') +
-      '\nPlease confirm my artisan crafting slot and share the preview photos here.'
+      '\nSharing my details/photo here.'
     );
 
     var waBtn = document.getElementById('whatsapp-photo-btn');
-    if (waBtn) {
-      waBtn.href = 'https://wa.me/' + RCC_CONFIG.whatsappNumber + '?text=' + waMessage;
-    }
+    if (waBtn) waBtn.href = 'https://wa.me/' + RCC_CONFIG.whatsappNumber + '?text=' + waMessage;
 
     var trackBtn = document.getElementById('track-order-btn');
-    if (trackBtn) {
-      trackBtn.href = 'track.html?orderId=' + encodeURIComponent(orderNumber);
-    }
+    if (trackBtn) trackBtn.href = 'track.html?orderId=' + encodeURIComponent(orderNumber);
 
-    // Show Confirmation Receipt
     var confSection = document.getElementById('order-confirmation-section');
     if (confSection) {
       confSection.classList.remove('hidden');
@@ -805,20 +905,21 @@
     }
   }
 
-  // Copy Order ID Feedback
   window.rccCopyOrderId = function() {
     var idText = document.getElementById('conf-order-id').innerText;
     navigator.clipboard.writeText(idText).then(function() {
       var btn = document.getElementById('copy-btn-text');
       var orig = btn.innerText;
-      btn.innerText = 'Copied to Clipboard!';
-      setTimeout(function() {
-        btn.innerText = orig;
-      }, 2000);
+      btn.innerText = 'Copied!';
+      setTimeout(function() { btn.innerText = orig; }, 2000);
     });
   };
 
-  // Run on load
+  // Re-sync live whenever common.js finishes fetching data/products.json
+  window.addEventListener('rccDataReady', function() {
+    recalculate();
+  });
+
   renderItemsList();
   recalculate();
 })();

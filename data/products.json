@@ -1,7 +1,7 @@
 {
   "metadata": {
     "appName": "Razacustomcraft",
-    "lastPublished": "2026-12-02T13:18:35.028Z",
+    "lastPublished": "2026-12-02T13:20:40.771Z",
     "publisher": "Razacustomcraft Atelier Portal"
   },
   "storeConfig": {
@@ -98,6 +98,18 @@
       "featured": false,
       "image": "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
       "description": "Deep 3D shadow box frame designed to preserve wedding garlands, rings, photos, and custom pearl calligraphy."
+    },
+    {
+      "id": 107,
+      "title": "new",
+      "category": "covers",
+      "price": 786,
+      "mrp": 5555,
+      "badge": "zscxzxcv",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitCLc_RkBdn0RWkml4bfqFrAZe7c3jdYRfjdJuDbFS5qqTw0V_ZKGxO_9mQTNnclpP_ngT9cN1XAXKnYttEquf0QKTnanvK7ggCa3QNMgh7WvhU25lcpeSLIaj7kCzsxmVPfZ5kNeX2KkfcVJlgxSH5CNbX9aZBZ_CzawHxKBON-i4KViMbmPs4C7bM26Y/s1024/288946.webp",
+      "desc": "xcvsdczsc",
+      "inStock": true,
+      "featured": true
     }
   ]
 }

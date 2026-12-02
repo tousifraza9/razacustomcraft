@@ -1,14 +1,16 @@
 {
-  "settings": {
-    "brandName": "Razacustomcraft",
-    "domain": "Razacustomcraft.in",
+  "metadata": {
+    "appName": "Razacustomcraft",
+    "lastPublished": "2026-12-02T13:18:35.028Z",
+    "publisher": "Razacustomcraft Atelier Portal"
+  },
+  "storeConfig": {
     "announcementText": "Handcrafted to Order (4–6 Days) | Free Shipping on Prepaid Orders | Partial COD Available",
-    "whatsappNumber": "917434836941",
-    "razorpayKey": "rzp_test_REPLACE_WITH_YOUR_KEY",
     "codAdvancePercent": 30,
     "prepaidDiscount": 50,
     "codShippingFee": 79,
-    "googleSheetWebhookUrl": "https://script.google.com/macros/s/AKfycbzSZKo-FZmZWHbJxetwJd6rHj7kLLCWdd-AMXyNC_moEWQ2LQ3OhApIbC0OtMzIm_Ph/exec"
+    "whatsappNumber": "917434836941",
+    "razorpayKey": ""
   },
   "coupons": [
     {

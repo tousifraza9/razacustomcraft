@@ -53,6 +53,22 @@
   ],
   "products": [
     {
+      "id": 105,
+      "title": "new",
+      "category": "covers",
+      "price": 555,
+      "mrp": 888,
+      "badge": "",
+      "inStock": true,
+      "image": "assets/images/prod_1796720901301.webp",
+      "description": "vghf",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 101,
       "title": "Royal Pearl & Name Mobile Cover",
       "category": "covers",

@@ -1,17 +1,42 @@
 {
-  "metadata": {
-    "appName": "Razacustomcraft",
-    "lastPublished": "2026-12-02T13:20:40.771Z",
-    "publisher": "Razacustomcraft Atelier Portal"
-  },
-  "storeConfig": {
-    "announcementText": "Handcrafted to Order (4–6 Days) | Free Shipping on Prepaid Orders | Partial COD Available",
-    "codAdvancePercent": 30,
-    "prepaidDiscount": 50,
-    "codShippingFee": 79,
+  "settings": {
+    "brandName": "Razacustomcraft",
+    "domain": "razacustomcraft.in",
+    "announcementText": "Handcrafted in 4–6 Days | Free Shipping on Prepaid | Partial COD Available",
+    "heroTitle": "Handcrafted Custom Keepsakes",
+    "heroSubtitle": "Pearl Mobile Covers, Preserved Shaadi Cards & Luxury Memory Frames",
+    "heroBannerImage": "",
     "whatsappNumber": "917434836941",
-    "razorpayKey": ""
+    "razorpayKey": "rzp_test_REPLACE_WITH_YOUR_KEY",
+    "googleSheetWebhookUrl": "YAHAN_APNA_WEB_APP_URL_PASTE_KAREIN",
+    "payments": {
+      "prepaidEnabled": true,
+      "prepaidDiscount": 50,
+      "partialCodEnabled": true,
+      "codAdvancePercent": 30,
+      "codShippingFee": 79,
+      "fullCodEnabled": true,
+      "fullCodShippingFee": 99,
+      "whatsappOrderEnabled": true
+    }
   },
+  "categories": [
+    {
+      "id": "covers",
+      "name": "Pearl Covers",
+      "customType": "cover"
+    },
+    {
+      "id": "cards",
+      "name": "Wedding Cards",
+      "customType": "frame"
+    },
+    {
+      "id": "frames",
+      "name": "Memory Frames",
+      "customType": "frame"
+    }
+  ],
   "coupons": [
     {
       "code": "WELCOME10",
@@ -29,87 +54,67 @@
   "products": [
     {
       "id": 101,
-      "title": "Royal Pearl & Name iPhone/Android Cover",
+      "title": "Royal Pearl & Name Mobile Cover",
       "category": "covers",
       "price": 899,
       "mrp": 1199,
       "badge": "Bestseller",
       "inStock": true,
-      "featured": true,
       "image": "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=800&q=80",
-      "description": "Hand-embellished luxury pearl mobile cover customized with your exact phone model, pearl shade, and golden name calligraphy."
+      "description": "Hand-embellished pearl phone cover customized with your exact mobile model, pearl shade, and custom name.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": false
+      }
     },
     {
       "id": 102,
-      "title": "Eternal Nikah & Wedding Keepsake Frame",
+      "title": "Eternal Nikah & Shaadi Keepsake Frame",
       "category": "cards",
       "price": 1499,
       "mrp": 1899,
       "badge": "Wedding Special",
       "inStock": true,
-      "featured": true,
       "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
-      "description": "Preserve your cherished Nikah or wedding invitation card forever with hand-placed pearls, gold leaf accents, and couple names."
+      "description": "Preserve your Nikah or wedding invitation card with hand-placed pearls, gold accents, and couple names.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": false
+      }
     },
     {
       "id": 103,
-      "title": "Floral Resin & Pearl Engagement Plaque",
+      "title": "Floral Resin & Pearl Memory Plaque",
       "category": "frames",
       "price": 1299,
       "mrp": 1699,
       "badge": "Trending",
       "inStock": true,
-      "featured": true,
       "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-      "description": "Bespoke crystal-clear resin and pearl keepsake frame featuring custom couple initials, engagement date, and gold rim."
+      "description": "Crystal-clear resin and pearl keepsake frame with couple initials, special date, and royal gold rim.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": false,
+        "fullCod": false
+      }
     },
     {
       "id": 104,
-      "title": "Golden Monogram & Ivory Pearl Case",
+      "title": "Golden Monogram Ivory Pearl Case",
       "category": "covers",
       "price": 799,
       "mrp": 1099,
       "badge": "4–6 Days Prep",
       "inStock": true,
-      "featured": true,
       "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80",
-      "description": "Delicate ivory pearls arranged by hand with a custom gold-plated monogram initial for all major iPhone and Android models."
-    },
-    {
-      "id": 105,
-      "title": "Acrylic & Gold Foil Keepsake Shaadi Card",
-      "category": "cards",
-      "price": 999,
-      "mrp": 1399,
-      "badge": "Royal Edition",
-      "inStock": true,
-      "featured": false,
-      "image": "https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?auto=format&fit=crop&w=800&q=80",
-      "description": "Luxury frosted acrylic wedding invitation keepsake with raised gold foil calligraphy, pearl border, and velvet presentation box."
-    },
-    {
-      "id": 106,
-      "title": "3D Shadow Box Wedding Memory Frame",
-      "category": "frames",
-      "price": 1699,
-      "mrp": 2199,
-      "badge": "Premium Gift",
-      "inStock": true,
-      "featured": false,
-      "image": "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
-      "description": "Deep 3D shadow box frame designed to preserve wedding garlands, rings, photos, and custom pearl calligraphy."
-    },
-    {
-      "id": 107,
-      "title": "new",
-      "category": "covers",
-      "price": 786,
-      "mrp": 5555,
-      "badge": "zscxzxcv",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitCLc_RkBdn0RWkml4bfqFrAZe7c3jdYRfjdJuDbFS5qqTw0V_ZKGxO_9mQTNnclpP_ngT9cN1XAXKnYttEquf0QKTnanvK7ggCa3QNMgh7WvhU25lcpeSLIaj7kCzsxmVPfZ5kNeX2KkfcVJlgxSH5CNbX9aZBZ_CzawHxKBON-i4KViMbmPs4C7bM26Y/s1024/288946.webp",
-      "desc": "xcvsdczsc",
-      "inStock": true,
-      "featured": true
+      "description": "Delicate hand-placed ivory pearls with a golden monogram initial for all major iPhone and Android models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
     }
   ]
 }

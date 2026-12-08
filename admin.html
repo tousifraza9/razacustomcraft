@@ -1,1758 +1,1687 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Portal & Store Manager — Razacustomcraft</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FDFBF7',
-            ivory: '#F5EFE6',
-            charcoal: '#1F1C18',
-            taupe: '#6E655B',
-            gold: {
-              DEFAULT: '#B8860B',
-              hover: '#9A6F08',
-              light: '#C59B27',
-              tint: '#F5EBD7'
-            },
-            bordercustom: '#E6DCCB'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razacustomcraft — Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23B8860B'%3E%3Cpath d='M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z'/%3E%3Ccircle cx='12' cy='4' r='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Custom scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ivory: #f4eee3;
+      --gold: #b8860b;
+      --gold-dark: #966b06;
+      --gold-light: #fdf6e3;
+      --gold-border: #e6d5b2;
+      --charcoal: #1a1815;
+      --text: #22201c;
+      --muted: #6e675f;
+      --border: #e6dfd2;
+      --green: #15803d;
+      --green-bg: #ecfdf3;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(26, 24, 21, 0.06);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    ::-webkit-scrollbar-track {
-      background: #FDFBF7;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #D8CEBC;
-      border-radius: 9999px;
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f3e8d2 100%);
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B8860B;
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: #fff;
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(26, 24, 21, 0.1);
     }
-    .badge-subtle {
-      letter-spacing: 0.05em;
+    .crown-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .login-card h1 { font-family: var(--serif); font-size: 24px; color: var(--charcoal); margin-bottom: 4px; }
+    .login-card p { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--charcoal);
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 19px;
+      color: #f3d27a;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-dark { background: var(--charcoal); color: #fff; }
+    .btn-dark:hover { background: #312d27; }
+    .btn-outline { background: #fff; color: var(--charcoal); border: 1px solid var(--gold-border); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .btn-ghost-light { background: rgba(255,255,255,0.12); color: #fff; padding: 8px 12px; font-size: 12px; }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.22); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; padding: 7px 11px; font-size: 12px; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .unsaved-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fde047;
+    }
+    .has-unsaved .unsaved-dot { display: inline-block; }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 56px;
+      z-index: 40;
+    }
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 50px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--charcoal); margin-top: 2px; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { font-family: var(--serif); font-size: 19px; color: var(--charcoal); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 5px;
+    }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid #d7cebf;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--charcoal);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+
+    /* Payment Checkbox Cards */
+    .pay-check-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    @media (min-width: 640px) { .pay-check-grid { grid-template-columns: repeat(3, 1fr); } }
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .check-card input { width: 16px; height: 16px; accent-color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+    .check-card strong { display: block; color: var(--charcoal); }
+    .check-card span { font-size: 11px; color: var(--muted); }
+
+    /* Toggle Switch Row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; }
+
+    /* Product Inventory Cards */
+    .prod-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 820px) { .prod-list { grid-template-columns: repeat(2, 1fr); } }
+    .prod-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .prod-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-info h4 { font-size: 14px; font-weight: 700; color: var(--charcoal); margin-bottom: 2px; }
+    .pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin: 2px 3px 2px 0;
+    }
+    .pill-gold { background: var(--gold-light); color: var(--gold-dark); border: 1px solid var(--gold-border); }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-dark { background: var(--ivory); color: var(--charcoal); }
+    .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* Orders & Custom Requests */
+    .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .filter-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-items-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      margin: 8px 0;
+    }
+    .order-update-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--gold-border);
+    }
+    @media (min-width: 768px) { .order-update-bar { grid-template-columns: 1.3fr 1fr 1fr auto; align-items: end; } }
+
+    /* Table */
+    .simple-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    /* Alert Banner */
+    .notice-box {
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--charcoal);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { display: block; }
   </style>
 </head>
-<body class="bg-cream text-charcoal font-sans antialiased min-h-screen flex flex-col selection:bg-gold/20 selection:text-charcoal">
+<body>
 
-  <!-- ========================================================================= -->
-  <!-- 1. ADMIN PIN / PASSWORD GATE -->
-  <!-- ========================================================================= -->
-  <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-cream via-ivory/50 to-cream">
-    <div class="w-full max-w-md bg-ivory rounded-2xl border border-bordercustom shadow-xl p-8 sm:p-10 relative overflow-hidden">
-      <!-- Decorative Gold Header Line -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold/60 via-gold to-gold/60"></div>
-
-      <div class="text-center mb-8">
-        <!-- Luxury Crown / Atelier Emblem -->
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gold/10 text-gold mb-4 border border-gold/30 shadow-inner">
-          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-        </div>
-        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">Razacustomcraft</h1>
-        <p class="text-xs uppercase tracking-widest text-gold font-medium mt-1 font-sans">Private Atelier Portal</p>
-        <p class="text-sm text-taupe mt-3">Authorized store owner & artisan workspace access only.</p>
+  <!-- 1. ADMIN PIN LOCK SCREEN -->
+  <section class="login-wrap" id="login-screen">
+    <div class="login-card">
+      <div class="crown-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="1.8">
+          <path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="4" r="1.4" fill="#B8860B"/>
+        </svg>
       </div>
-
-      <form id="pin-login-form" class="space-y-4">
-        <div>
-          <label for="admin-pin-input" class="block text-xs font-semibold text-charcoal tracking-wide mb-1.5">Master Security PIN</label>
-          <div class="relative">
-            <input type="password" id="admin-pin-input" autofocus required
-              class="w-full px-4 py-3 bg-white/90 border border-bordercustom rounded-xl text-center text-lg tracking-[0.4em] font-mono focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
-              placeholder="••••" maxlength="12">
-            <span class="absolute inset-y-0 right-3 flex items-center text-xs text-taupe/80 pointer-events-none">Default: 7860</span>
-          </div>
-          <p id="login-error-msg" class="text-xs text-red-600 mt-2 font-medium hidden text-center">Invalid Security PIN. Please verify and try again.</p>
-        </div>
-
-        <button type="submit" 
-          class="w-full py-3.5 bg-gold hover:bg-gold-hover text-white font-medium rounded-xl text-sm transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
-          <span>Unlock Dashboard</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </form>
-
-      <div class="mt-8 pt-6 border-t border-bordercustom/70 text-center">
-        <a href="index.html" class="text-xs text-taupe hover:text-gold transition-colors inline-flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-          Return to Customer Storefront
-        </a>
+      <h1>Razacustomcraft Admin</h1>
+      <p>Private Store Control Panel (Products, Payments, Categories &amp; Tracking)</p>
+      <div class="field" style="text-align:left;">
+        <label class="label" for="pin-input">Admin PIN</label>
+        <input type="password" id="pin-input" class="input" placeholder="Enter PIN (default: 7860)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
       </div>
+      <button type="button" class="btn btn-gold" style="width:100%; height:44px; margin-top:6px;" onclick="unlockAdmin()">Unlock Dashboard</button>
+      <div id="pin-error" class="hidden" style="color:var(--red); font-size:12px; font-weight:600; margin-top:10px;">Incorrect PIN. Please try again.</div>
     </div>
-  </div>
+  </section>
 
-  <!-- ========================================================================= -->
-  <!-- 2. MAIN ADMIN PANEL (Hidden initially, shown after authentication) -->
-  <!-- ========================================================================= -->
-  <div id="admin-main-panel" class="hidden min-h-screen flex-col">
-
-    <!-- Top Admin Bar -->
-    <header class="bg-charcoal text-cream sticky top-0 z-40 border-b border-charcoal/80 shadow-md">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <!-- Left: Brand / Title -->
-        <div class="flex items-center gap-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center border border-gold/40">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-              </svg>
-            </span>
-            <div class="leading-none">
-              <h2 class="font-serif text-lg font-semibold tracking-wide text-cream">Razacustomcraft</h2>
-              <span class="text-[10px] text-gold tracking-widest uppercase font-mono">Store Admin</span>
-            </div>
-          </div>
-
-          <a href="index.html" target="_blank" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-white/10 hover:bg-white/15 text-cream/90 hover:text-white transition border border-white/10 ml-2">
-            <span>View Store</span>
-            <svg class="w-3 h-3 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </a>
+  <!-- 2. MAIN ADMIN DASHBOARD -->
+  <div id="admin-app" class="hidden">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.8">
+            <path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="4" r="1.4" fill="#f3d27a"/>
+          </svg>
+          <span>Razacustomcraft Admin</span>
         </div>
-
-        <!-- Right: GitHub Publish & Lock Action -->
-        <div class="flex items-center gap-3">
-          <!-- Live GitHub Sync Button -->
-          <button id="github-publish-btn" type="button"
-            class="px-3.5 py-1.5 rounded-lg bg-gold hover:bg-gold-hover text-white text-xs sm:text-sm font-medium transition shadow flex items-center gap-2 group">
-            <svg id="gh-sync-icon" class="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-            </svg>
-            <span id="gh-sync-text">Publish to GitHub</span>
+        <div class="top-actions">
+          <a href="index.html" target="_blank" class="btn btn-ghost-light">Live Store ↗</a>
+          <button type="button" id="publish-btn" class="btn btn-gold" onclick="publishToGitHub()">
+            <span class="unsaved-dot"></span>
+            <span id="publish-btn-text">Publish to GitHub</span>
           </button>
-
-          <!-- Lock Button -->
-          <button id="admin-logout-btn" type="button" title="Lock Dashboard"
-            class="p-2 rounded-lg bg-white/10 hover:bg-red-500/20 text-cream/80 hover:text-red-300 transition border border-white/10">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-            </svg>
-          </button>
+          <button type="button" class="btn btn-ghost-light" onclick="lockAdmin()">Lock</button>
         </div>
       </div>
     </header>
 
-    <!-- Sub-Nav Tab Navigation -->
-    <div class="bg-ivory border-b border-bordercustom sticky top-16 z-30 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto no-scrollbar gap-1 sm:gap-2">
-        <button data-tab-btn="products" class="tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-gold text-gold whitespace-nowrap transition-colors flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-          <span>Products & Stock</span>
-          <span id="kpi-product-badge" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-gold/15 text-gold font-mono">6</span>
-        </button>
-
-        <button data-tab-btn="orders" class="tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-taupe hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-          <span>Orders & Tracking</span>
-          <span id="kpi-orders-badge" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-bordercustom text-charcoal font-mono">2</span>
-        </button>
-
-        <button data-tab-btn="marketing" class="tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-taupe hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
-          <span>Coupons & Banner</span>
-        </button>
-
-        <button data-tab-btn="settings" class="tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-taupe hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span>GitHub, Payment & Bot API</span>
-        </button>
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar">
+      <div class="tabs-inner">
+        <button class="tab-btn active" data-tab="products" onclick="switchTab('products')">Products &amp; Stock</button>
+        <button class="tab-btn" data-tab="categories" onclick="switchTab('categories')">Categories</button>
+        <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">Orders &amp; Tracking</button>
+        <button class="tab-btn" data-tab="payments" onclick="switchTab('payments')">Payments &amp; Coupons</button>
+        <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">Banner &amp; GitHub API</button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Notification Toast Container -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 translate-y-24 opacity-0 pointer-events-none max-w-md w-full">
-      <div id="toast-inner" class="bg-charcoal text-cream px-5 py-4 rounded-xl border border-gold/40 shadow-2xl flex items-start gap-3">
-        <span id="toast-icon" class="text-gold mt-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        </span>
-        <div class="flex-1 text-xs">
-          <h4 id="toast-title" class="font-semibold text-cream text-sm">Status</h4>
-          <p id="toast-message" class="text-cream/80 mt-0.5">Details here.</p>
+    <main class="main-wrap">
+      <!-- KPI Strip -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Products</div>
+          <div class="kpi-val" id="kpi-products">0</div>
         </div>
-      </div>
-    </div>
-
-    <!-- MAIN BODY CONTAINER -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-
-      <!-- ===================================================================== -->
-      <!-- TAB 1: PRODUCTS & STOCK MANAGER -->
-      <!-- ===================================================================== -->
-      <section id="tab-products" class="tab-content space-y-8">
-        
-        <!-- KPI Strip -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="bg-ivory border border-bordercustom p-4 rounded-xl shadow-sm">
-            <span class="text-xs text-taupe font-medium uppercase tracking-wider">Total Products</span>
-            <div class="flex items-baseline justify-between mt-1">
-              <span id="kpi-total-prod" class="text-2xl font-serif font-bold text-charcoal">6</span>
-              <span class="text-xs text-gold font-medium">Bespoke catalog</span>
-            </div>
-          </div>
-          <div class="bg-ivory border border-bordercustom p-4 rounded-xl shadow-sm">
-            <span class="text-xs text-taupe font-medium uppercase tracking-wider">In Stock Ready</span>
-            <div class="flex items-baseline justify-between mt-1">
-              <span id="kpi-instock-prod" class="text-2xl font-serif font-bold text-emerald-800">6</span>
-              <span class="text-xs text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full font-mono">100% active</span>
-            </div>
-          </div>
-          <div class="bg-ivory border border-bordercustom p-4 rounded-xl shadow-sm">
-            <span class="text-xs text-taupe font-medium uppercase tracking-wider">Featured on Home</span>
-            <div class="flex items-baseline justify-between mt-1">
-              <span id="kpi-featured-prod" class="text-2xl font-serif font-bold text-charcoal">4</span>
-              <span class="text-xs text-gold font-medium">Spotlight</span>
-            </div>
-          </div>
-          <div class="bg-ivory border border-bordercustom p-4 rounded-xl shadow-sm">
-            <span class="text-xs text-taupe font-medium uppercase tracking-wider">Active Promo Codes</span>
-            <div class="flex items-baseline justify-between mt-1">
-              <span id="kpi-coupons-count" class="text-2xl font-serif font-bold text-charcoal">2</span>
-              <span class="text-xs text-taupe">WELCOME10 +</span>
-            </div>
-          </div>
+        <div class="kpi-card">
+          <div class="kpi-label">In Stock</div>
+          <div class="kpi-val" id="kpi-instock">0</div>
         </div>
-
-        <!-- Add / Edit Product Form Accordion / Card -->
-        <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div class="flex items-center justify-between pb-4 border-b border-bordercustom mb-6">
-            <div>
-              <h3 id="form-heading" class="font-serif text-xl font-semibold text-charcoal">Add New Creation</h3>
-              <p class="text-xs text-taupe mt-0.5">Add bespoke pearl covers, Nikah wedding card boxes, or preserved memory frames to the live catalog.</p>
-            </div>
-            <button id="cancel-edit-btn" type="button" class="hidden text-xs text-taupe hover:text-red-700 underline font-medium">Cancel Edit</button>
-          </div>
-
-          <form id="product-form" class="space-y-6">
-            <input type="hidden" id="edit-product-id">
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              <!-- Title -->
-              <div class="sm:col-span-2">
-                <label for="prod-title" class="block text-xs font-semibold text-charcoal mb-1">Product Title *</label>
-                <input type="text" id="prod-title" required
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                  placeholder="e.g., Royal Pearl & Monogram Name Case">
-              </div>
-
-              <!-- Category -->
-              <div>
-                <label for="prod-category" class="block text-xs font-semibold text-charcoal mb-1">Category *</label>
-                <select id="prod-category" required
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none">
-                  <option value="covers">Pearl Mobile Covers (covers)</option>
-                  <option value="cards">Keepsake Wedding Cards (cards)</option>
-                  <option value="frames">Custom Memory Frames (frames)</option>
-                </select>
-              </div>
-
-              <!-- Selling Price -->
-              <div>
-                <label for="prod-price" class="block text-xs font-semibold text-charcoal mb-1">Selling Price (₹ INR) *</label>
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-taupe">₹</span>
-                  <input type="number" id="prod-price" required min="1"
-                    class="w-full pl-8 pr-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none font-semibold"
-                    placeholder="899">
-                </div>
-              </div>
-
-              <!-- Original MRP -->
-              <div>
-                <label for="prod-mrp" class="block text-xs font-semibold text-charcoal mb-1">Original MRP (₹ Strike-through)</label>
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-taupe">₹</span>
-                  <input type="number" id="prod-mrp" min="1"
-                    class="w-full pl-8 pr-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                    placeholder="1199">
-                </div>
-              </div>
-
-              <!-- Badge Text -->
-              <div>
-                <label for="prod-badge" class="block text-xs font-semibold text-charcoal mb-1">Catalog Badge Text</label>
-                <input type="text" id="prod-badge"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                  placeholder="e.g., Bestseller, Wedding Special, Trending">
-              </div>
-
-              <!-- Image URL -->
-              <div class="sm:col-span-2 lg:col-span-3">
-                <label for="prod-image" class="block text-xs font-semibold text-charcoal mb-1">Product Showcase Image URL *</label>
-                <div class="flex gap-2">
-                  <input type="url" id="prod-image" required
-                    class="flex-1 px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none font-mono text-xs"
-                    placeholder="https://... or /assets/products/cover.jpg">
-                  <button type="button" id="preview-img-btn" class="px-3.5 py-2 bg-cream border border-bordercustom rounded-lg text-xs font-medium hover:bg-gold/10 hover:text-gold transition">
-                    Test Link
-                  </button>
-                </div>
-              </div>
-
-              <!-- Description -->
-              <div class="sm:col-span-2 lg:col-span-3">
-                <label for="prod-desc" class="block text-xs font-semibold text-charcoal mb-1">Short Description *</label>
-                <textarea id="prod-desc" rows="2" required
-                  class="w-full px-3.5 py-2 bg-white border border-bordercustom rounded-lg text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none resize-none"
-                  placeholder="Handcrafted with genuine freshwater-style pearls and 18k gold mirrord monogram calligraphy..."></textarea>
-              </div>
-            </div>
-
-            <!-- Checkboxes & Submit -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-bordercustom/70">
-              <div class="flex items-center gap-6">
-                <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-charcoal select-none">
-                  <input type="checkbox" id="prod-instock" checked class="w-4 h-4 rounded text-gold focus:ring-gold accent-gold">
-                  <span>Product is Available &amp; In-Stock</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-charcoal select-none">
-                  <input type="checkbox" id="prod-featured" checked class="w-4 h-4 rounded text-gold focus:ring-gold accent-gold">
-                  <span>Showcase on Homepage</span>
-                </label>
-              </div>
-
-              <div class="flex items-center gap-3">
-                <button type="reset" id="reset-form-btn" class="px-4 py-2.5 rounded-lg border border-bordercustom bg-white hover:bg-cream text-taupe text-xs font-medium transition">
-                  Clear Form
-                </button>
-                <button type="submit" id="save-product-btn" class="px-6 py-2.5 rounded-lg bg-gold hover:bg-gold-hover text-white text-xs sm:text-sm font-semibold shadow transition flex items-center gap-2">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span id="save-prod-text">Save Product to Catalog</span>
-                </button>
-              </div>
-            </div>
-          </form>
+        <div class="kpi-card">
+          <div class="kpi-label">Categories</div>
+          <div class="kpi-val" id="kpi-cats">0</div>
         </div>
-
-        <!-- Live Inventory Table -->
-        <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-bordercustom gap-3">
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-charcoal">Catalog Inventory (<span id="table-prod-count">6</span> Items)</h3>
-              <p class="text-xs text-taupe mt-0.5">Toggle stock visibility in 1-click or modify titles, prices, and imagery.</p>
-            </div>
-            <!-- Quick Search Filter in Table -->
-            <div class="w-full sm:w-64">
-              <input type="text" id="admin-prod-search" placeholder="Search creations..."
-                class="w-full px-3 py-1.5 bg-white border border-bordercustom rounded-lg text-xs outline-none focus:border-gold">
-            </div>
-          </div>
-
-          <!-- Product Table for Desktop -->
-          <div class="overflow-x-auto mt-4">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-bordercustom text-[11px] font-semibold text-taupe uppercase tracking-wider">
-                  <th class="py-3 px-3">Item</th>
-                  <th class="py-3 px-3">Category</th>
-                  <th class="py-3 px-3">Price / MRP</th>
-                  <th class="py-3 px-3">Badge</th>
-                  <th class="py-3 px-3 text-center">Stock Status</th>
-                  <th class="py-3 px-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admin-products-table-body" class="divide-y divide-bordercustom/60 text-xs">
-                <!-- Dynamically Rendered -->
-              </tbody>
-            </table>
-          </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Live Orders</div>
+          <div class="kpi-val" id="kpi-orders">—</div>
         </div>
-
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 2: ORDERS & TRACKING UPDATER -->
-      <!-- ===================================================================== -->
-      <section id="tab-orders" class="tab-content space-y-6 hidden">
-        
-        <!-- Header & Filter Bar -->
-        <div class="bg-ivory border border-bordercustom rounded-2xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h3 class="font-serif text-xl font-semibold text-charcoal">Artisan Workshop & Courier Orders</h3>
-            <p class="text-xs text-taupe mt-0.5">Update crafting milestones, set courier AWB, and synchronize live with customer tracking.</p>
+      <!-- =======================================================
+           TAB 1: PRODUCTS & PER-PRODUCT PAYMENT OPTIONS
+           ======================================================= -->
+      <section id="tab-products">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="prod-form-heading">Add New Product</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetProductForm()">Clear Form</button>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="refresh-orders-btn" type="button"
-              class="px-3.5 py-2 bg-white hover:bg-cream border border-bordercustom rounded-lg text-xs font-medium text-charcoal transition flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Refresh Orders</span>
-            </button>
-            <button id="load-sample-order-btn" type="button"
-              class="px-3.5 py-2 bg-gold/10 hover:bg-gold/20 border border-gold/30 rounded-lg text-xs font-semibold text-gold transition">
-              + Generate Test Order
-            </button>
+          <input type="hidden" id="p-edit-id" value="" />
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="p-title">Product Title *</label>
+              <input type="text" id="p-title" class="input" placeholder="e.g. Royal Pearl & Name Mobile Cover" />
+            </div>
+            <div class="field">
+              <label class="label" for="p-category">Category *</label>
+              <select id="p-category" class="select"></select>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label class="label" for="p-price">Selling Price (₹) *</label>
+              <input type="number" id="p-price" class="input" placeholder="899" />
+            </div>
+            <div class="field">
+              <label class="label" for="p-mrp">Original MRP (₹)</label>
+              <input type="number" id="p-mrp" class="input" placeholder="1199" />
+            </div>
+            <div class="field">
+              <label class="label" for="p-badge">Badge Text (Optional)</label>
+              <input type="text" id="p-badge" class="input" placeholder="Bestseller / Wedding Special" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="p-image">Product Image URL (WebP / JPG) *</label>
+              <input type="text" id="p-image" class="input" placeholder="https://... or assets/images/cover1.webp" oninput="previewProdImg()" />
+              <div class="hint">Tip: GitHub repo ke <code>assets/images/</code> mein WebP upload kar ke path likh sakte hain.</div>
+            </div>
+            <div class="field" style="display:flex; align-items:center; gap:12px;">
+              <img id="p-img-preview" class="prod-thumb hidden" alt="Preview" />
+              <label class="check-card" style="flex:1;">
+                <input type="checkbox" id="p-instock" checked />
+                <div>
+                  <strong>Product In Stock</strong>
+                  <span>Untick karne par "Out of Stock" dikhega</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="p-desc">Short Description</label>
+            <textarea id="p-desc" class="textarea" rows="2" placeholder="Hand-placed pearls with custom phone model & name..."></textarea>
+          </div>
+
+          <!-- PER-PRODUCT PAYMENT OPTIONS -->
+          <div class="field">
+            <label class="label">Is Product par Payment ke Kon-Kon se Options Dene Hain? *</label>
+            <div class="pay-check-grid">
+              <label class="check-card">
+                <input type="checkbox" id="p-pay-prepaid" checked />
+                <div>
+                  <strong>100% Prepaid (Online)</strong>
+                  <span>Razorpay UPI / Card (Free Ship)</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" id="p-pay-partial" checked />
+                <div>
+                  <strong>Partial COD (Advance)</strong>
+                  <span>Advance online + baaki COD</span>
+                </div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" id="p-pay-fullcod" />
+                <div>
+                  <strong>Full COD</strong>
+                  <span>Poora paisa delivery par cash</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="btn btn-gold" onclick="saveProduct()">Save Product</button>
+            <button type="button" class="btn btn-outline" onclick="resetProductForm()">Cancel</button>
           </div>
         </div>
 
-        <!-- Filter Status Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button data-order-filter="all" class="order-filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-charcoal text-cream shadow-sm whitespace-nowrap">All Orders (<span id="count-all-orders">0</span>)</button>
-          <button data-order-filter="Order Confirmed" class="order-filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ivory border border-bordercustom text-taupe hover:text-charcoal whitespace-nowrap">Order Confirmed</button>
-          <button data-order-filter="Designing & Artwork" class="order-filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ivory border border-bordercustom text-taupe hover:text-charcoal whitespace-nowrap">Designing & Artwork</button>
-          <button data-order-filter="Handcrafting in Progress" class="order-filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ivory border border-bordercustom text-taupe hover:text-charcoal whitespace-nowrap">Handcrafting in Progress</button>
-          <button data-order-filter="Quality Check & Packed" class="order-filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ivory border border-bordercustom text-taupe hover:text-charcoal whitespace-nowrap">Quality Check & Packed</button>
-          <button data-order-filter="Shipped" class="order-filter-pill px-3 py-1.5 rounded-full text-xs font-medium bg-ivory border border-bordercustom text-taupe hover:text-charcoal whitespace-nowrap">Shipped</button>
+        <div class="card">
+          <div class="card-head">
+            <h2>All Listed Products</h2>
+            <input type="text" id="admin-prod-search" class="input" style="max-width:240px; padding:7px 10px;" placeholder="Filter products..." oninput="renderProductsList()" />
+          </div>
+          <div class="prod-list" id="admin-products-list"></div>
         </div>
-
-        <!-- Orders Cards Container -->
-        <div id="admin-orders-list" class="space-y-4">
-          <!-- Dynamically Rendered -->
-        </div>
-
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 3: COUPONS & HOMEPAGE BANNER -->
-      <!-- ===================================================================== -->
-      <section id="tab-marketing" class="tab-content space-y-8 hidden">
-        
-        <!-- Announcement Bar Editor -->
-        <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div class="pb-4 border-b border-bordercustom mb-5">
-            <h3 class="font-serif text-xl font-semibold text-charcoal">Top Announcement Header Bar</h3>
-            <p class="text-xs text-taupe mt-0.5">The black top bar displayed above the logo across all pages (index.html, shop.html, etc.).</p>
+      <!-- =======================================================
+           TAB 2: CATEGORIES MANAGER
+           ======================================================= -->
+      <section id="tab-categories" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>Add New Category</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label class="label" for="cat-name">Category Name *</label>
+              <input type="text" id="cat-name" class="input" placeholder="e.g. Resin Keychains" />
+            </div>
+            <div class="field">
+              <label class="label" for="cat-id">Category Slug / ID (Auto if blank)</label>
+              <input type="text" id="cat-id" class="input" placeholder="e.g. keychains" />
+            </div>
+            <div class="field">
+              <label class="label" for="cat-type">Customization Form Style</label>
+              <select id="cat-type" class="select">
+                <option value="cover">Mobile Cover (Phone Model + Name/Note)</option>
+                <option value="frame">Shaadi Card / Frame / Gift (Names &amp; Date + Note)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="addCategory()">Add Category</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Active Store Categories</h2>
+          </div>
+          <div id="admin-categories-list"></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 3: LIVE ORDERS, TRACKING & CUSTOM PHOTO REQUESTS
+           ======================================================= -->
+      <section id="tab-orders" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>Orders &amp; Live Tracking Sync</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" id="btn-view-orders" onclick="setOrderSubTab('orders')">Standard Orders</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-view-custom" onclick="setOrderSubTab('custom')">Custom Photo Requests</button>
+              <button type="button" class="btn btn-dark btn-sm" id="refresh-orders-btn" onclick="fetchLiveOrders()">↻ Refresh from Google Sheet</button>
+            </div>
           </div>
 
-          <form id="announcement-form" class="space-y-4">
+          <div id="orders-subtab">
+            <div class="filter-pills" id="order-status-filters">
+              <button class="filter-pill active" onclick="filterOrders('All', this)">All</button>
+              <button class="filter-pill" onclick="filterOrders('Order Confirmed', this)">Order Confirmed</button>
+              <button class="filter-pill" onclick="filterOrders('Designing & Artwork', this)">Designing</button>
+              <button class="filter-pill" onclick="filterOrders('Handcrafting in Progress', this)">Handcrafting</button>
+              <button class="filter-pill" onclick="filterOrders('Quality Check & Packed', this)">Packed</button>
+              <button class="filter-pill" onclick="filterOrders('Shipped', this)">Shipped</button>
+            </div>
+            <div id="admin-orders-list">
+              <div class="notice-box">Click <strong>Refresh from Google Sheet</strong> to load live orders.</div>
+            </div>
+          </div>
+
+          <div id="custom-subtab" class="hidden">
+            <div id="admin-custom-list">
+              <div class="notice-box">Click <strong>Refresh from Google Sheet</strong> to load custom design photo requests.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 4: GLOBAL PAYMENT CONTROLS & COUPONS
+           ======================================================= -->
+      <section id="tab-payments" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>Global Payment Options Control</h2>
+            <button type="button" class="btn btn-gold btn-sm" onclick="savePaymentSettings()">Save Payment Rules</button>
+          </div>
+          <div class="notice-box">
+            Yahan se aap poori website par koi bhi payment method ON/OFF kar sakte hain. Har product ke apne payment checkboxes (Products tab) ke saath mil kar yeh checkout par kaam karta hai.
+          </div>
+
+          <div class="toggle-row">
             <div>
-              <label for="announcement-input" class="block text-xs font-semibold text-charcoal mb-1">Banner Announcement Text</label>
-              <input type="text" id="announcement-input" required
-                class="w-full px-4 py-2.5 bg-white border border-bordercustom rounded-xl text-sm focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                value="Handcrafted to Order (4–6 Days) | Free Shipping on Prepaid Orders | Partial COD Available">
+              <strong>100% Online Prepaid (Razorpay / UPI)</strong>
+              <div class="hint">Free shipping + extra discount de kar prepaid orders badhayein</div>
             </div>
+            <input type="checkbox" id="pay-prepaid-on" />
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label class="label" for="pay-prepaid-disc">Prepaid Extra Discount (₹)</label>
+              <input type="number" id="pay-prepaid-disc" class="input" value="50" />
+            </div>
+            <div class="field">
+              <label class="label" for="pay-rzp-key">Razorpay Key ID (Live or Test)</label>
+              <input type="text" id="pay-rzp-key" class="input" placeholder="rzp_live_xxxxxxxxxxxx" />
+            </div>
+          </div>
 
-            <!-- Preview box -->
-            <div class="p-3 bg-charcoal text-cream text-xs text-center rounded-lg border border-charcoal tracking-wide font-sans">
-              <span class="text-gold font-semibold uppercase text-[10px] mr-2 tracking-widest">Live Store Preview:</span>
-              <span id="announcement-preview-text">Handcrafted to Order (4–6 Days) | Free Shipping on Prepaid Orders | Partial COD Available</span>
+          <div class="toggle-row">
+            <div>
+              <strong>Partial Advance COD (Custom Safe Mode)</strong>
+              <div class="hint">Advance online lekar baaki paisa delivery par cash</div>
             </div>
+            <input type="checkbox" id="pay-partial-on" />
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label class="label" for="pay-cod-pct">Advance Percentage (%)</label>
+              <select id="pay-cod-pct" class="select">
+                <option value="20">20% Advance</option>
+                <option value="30">30% Advance</option>
+                <option value="40">40% Advance</option>
+                <option value="50">50% Advance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="pay-cod-fee">Partial COD Handling / Shipping Fee (₹)</label>
+              <input type="number" id="pay-cod-fee" class="input" value="79" />
+            </div>
+          </div>
 
-            <div class="flex justify-end">
-              <button type="submit" class="px-5 py-2.5 bg-gold hover:bg-gold-hover text-white text-xs font-semibold rounded-lg shadow transition">
-                Save Announcement Text
-              </button>
+          <div class="toggle-row">
+            <div>
+              <strong>Full Cash on Delivery (Zero Advance COD)</strong>
+              <div class="hint">Sirf unhi products par dikhega jinme aapne Full COD tick kiya ho</div>
             </div>
-          </form>
+            <input type="checkbox" id="pay-fullcod-on" />
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label class="label" for="pay-fullcod-fee">Full COD Shipping Fee (₹)</label>
+              <input type="number" id="pay-fullcod-fee" class="input" value="99" />
+            </div>
+            <div class="toggle-row" style="margin-bottom:0;">
+              <div>
+                <strong>Order Directly on WhatsApp Button</strong>
+                <div class="hint">Checkout drawer mein WhatsApp shortcut button</div>
+              </div>
+              <input type="checkbox" id="pay-wa-order-on" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold" onclick="savePaymentSettings()">Save Payment Rules</button>
         </div>
 
         <!-- Coupons Manager -->
-        <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div class="pb-4 border-b border-bordercustom mb-6">
-            <h3 class="font-serif text-xl font-semibold text-charcoal">Active Promo Coupons</h3>
-            <p class="text-xs text-taupe mt-0.5">Customers can enter these promo codes in cart.html and checkout.html to get instant deductions.</p>
+        <div class="card">
+          <div class="card-head">
+            <h2>Coupon Code Manager</h2>
           </div>
-
-          <!-- Add Coupon Form -->
-          <form id="coupon-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 p-5 bg-white rounded-xl border border-bordercustom mb-6">
-            <div>
-              <label class="block text-[11px] font-semibold text-charcoal mb-1">Coupon Code *</label>
-              <input type="text" id="new-coupon-code" required uppercase
-                class="w-full px-3 py-2 bg-cream border border-bordercustom rounded-lg text-xs font-mono font-bold uppercase tracking-wider outline-none focus:border-gold"
-                placeholder="EID20">
+          <div class="grid-3">
+            <div class="field">
+              <label class="label" for="cp-code">Coupon Code *</label>
+              <input type="text" id="cp-code" class="input" placeholder="e.g. EID15" style="text-transform:uppercase;" />
             </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-charcoal mb-1">Type *</label>
-              <select id="new-coupon-type" class="w-full px-3 py-2 bg-cream border border-bordercustom rounded-lg text-xs outline-none focus:border-gold">
-                <option value="percent">Percentage Discount (%)</option>
-                <option value="flat">Flat Cash Discount (₹)</option>
+            <div class="field">
+              <label class="label" for="cp-type">Discount Type</label>
+              <select id="cp-type" class="select">
+                <option value="percent">Percentage (%)</option>
+                <option value="flat">Flat Amount (₹)</option>
               </select>
             </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-charcoal mb-1">Discount Value *</label>
-              <input type="number" id="new-coupon-value" required min="1"
-                class="w-full px-3 py-2 bg-cream border border-bordercustom rounded-lg text-xs font-semibold outline-none focus:border-gold"
-                placeholder="10">
+            <div class="field">
+              <label class="label" for="cp-val">Discount Value *</label>
+              <input type="number" id="cp-val" class="input" placeholder="10 or 150" />
             </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-charcoal mb-1">Min Order (₹)</label>
-              <input type="number" id="new-coupon-min" min="0" value="0"
-                class="w-full px-3 py-2 bg-cream border border-bordercustom rounded-lg text-xs outline-none focus:border-gold"
-                placeholder="500">
-            </div>
-
-            <div class="flex items-end">
-              <button type="submit" class="w-full py-2 bg-charcoal hover:bg-black text-cream text-xs font-medium rounded-lg shadow transition">
-                + Add Coupon
-              </button>
-            </div>
-          </form>
-
-          <!-- Coupons Table -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-bordercustom text-[11px] font-semibold text-taupe uppercase tracking-wider">
-                  <th class="py-2.5 px-3">Promo Code</th>
-                  <th class="py-2.5 px-3">Benefit</th>
-                  <th class="py-2.5 px-3">Min Order</th>
-                  <th class="py-2.5 px-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="coupons-table-body" class="divide-y divide-bordercustom/60 text-xs">
-                <!-- Dynamically Rendered -->
-              </tbody>
-            </table>
           </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="field">
+              <label class="label" for="cp-min">Minimum Order Value (₹)</label>
+              <input type="number" id="cp-min" class="input" value="499" />
+            </div>
+            <div class="field" style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-gold" style="width:100%;" onclick="addCoupon()">Add Coupon</button>
+            </div>
+          </div>
+          <div id="admin-coupons-list" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 5: BANNER, STORE INFO & GITHUB API SETUP
+           ======================================================= -->
+      <section id="tab-settings" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>Store Banner &amp; Contact Settings</h2>
+            <button type="button" class="btn btn-gold btn-sm" onclick="saveStoreSettings()">Save Store Info</button>
+          </div>
+          <div class="field">
+            <label class="label" for="set-ann">Top Announcement Bar Text</label>
+            <input type="text" id="set-ann" class="input" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="set-hero-title">Hero Banner Headline</label>
+              <input type="text" id="set-hero-title" class="input" />
+            </div>
+            <div class="field">
+              <label class="label" for="set-hero-sub">Hero Banner Subtitle</label>
+              <input type="text" id="set-hero-sub" class="input" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="set-hero-img">Custom Promo Banner Image URL (Optional)</label>
+              <input type="text" id="set-hero-img" class="input" placeholder="Leave blank for Royal Gold text banner" />
+              <div class="hint">Agar aap Canva se banaya hua banner lagana chahein to uska URL yahan dalein.</div>
+            </div>
+            <div class="field">
+              <label class="label" for="set-wa">WhatsApp Business Number (with 91)</label>
+              <input type="text" id="set-wa" class="input" placeholder="917434836941" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="set-webhook">Google Apps Script Web App URL (/exec)</label>
+            <input type="text" id="set-webhook" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+            <div class="hint">Yeh URL Orders, Custom Photo Requests aur Live Tracking sab ko Google Sheet &amp; Telegram se jodta hai.</div>
+          </div>
+          <button type="button" class="btn btn-gold" onclick="saveStoreSettings()">Save Store Info</button>
         </div>
 
+        <div class="card">
+          <div class="card-head">
+            <h2>GitHub Auto-Publish API (Stored Privately in Your Browser)</h2>
+          </div>
+          <div class="notice-box">
+            <strong>Security:</strong> Aapka GitHub Token sirf aapke is browser mein save hota hai, kabhi <code>products.json</code> mein upload nahi hota.
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="gh-owner">GitHub Username</label>
+              <input type="text" id="gh-owner" class="input" value="tousifraza9" />
+            </div>
+            <div class="field">
+              <label class="label" for="gh-repo">Repository Name</label>
+              <input type="text" id="gh-repo" class="input" value="razacustomcraft" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label class="label" for="gh-branch">Branch</label>
+              <input type="text" id="gh-branch" class="input" value="main" />
+            </div>
+            <div class="field">
+              <label class="label" for="gh-path">Database File Path</label>
+              <input type="text" id="gh-path" class="input" value="data/products.json" />
+            </div>
+            <div class="field">
+              <label class="label" for="gh-pin">Admin PIN (Match Code.gs)</label>
+              <input type="text" id="gh-pin" class="input" value="7860" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="gh-token">GitHub Personal Access Token (Classic — <code>repo</code> scope)</label>
+            <input type="password" id="gh-token" class="input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-dark" onclick="saveGitHubConfig()">Save GitHub Credentials Locally</button>
+            <button type="button" class="btn btn-outline" onclick="downloadJsonBackup()">Download products.json Backup</button>
+            <button type="button" class="btn btn-outline" onclick="loadStoreDataFromSource()">↻ Reload Data from GitHub</button>
+          </div>
+        </div>
       </section>
-
-      <!-- ===================================================================== -->
-      <!-- TAB 4: GITHUB API, PAYMENT & BOT SETTINGS -->
-      <!-- ===================================================================== -->
-      <section id="tab-settings" class="tab-content space-y-8 hidden">
-        
-        <form id="settings-form" class="space-y-8">
-          
-          <!-- GitHub Auto-Publish Settings -->
-          <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div class="flex items-start justify-between pb-4 border-b border-bordercustom mb-6">
-              <div>
-                <div class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-charcoal" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                  </svg>
-                  <h3 class="font-serif text-xl font-semibold text-charcoal">GitHub Direct Cloud Publishing</h3>
-                </div>
-                <p class="text-xs text-taupe mt-1">
-                  Enables 1-click publishing of your catalog, pricing, and banners straight to your live GitHub Pages hosting via the GitHub REST API.
-                </p>
-              </div>
-              <span class="text-xs bg-gold/10 text-gold border border-gold/30 px-3 py-1 rounded-full font-mono">REST API v3</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <div>
-                <label for="gh-owner" class="block text-xs font-semibold text-charcoal mb-1">GitHub Username</label>
-                <input type="text" id="gh-owner" required
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  value="tousifraza9">
-              </div>
-
-              <div>
-                <label for="gh-repo" class="block text-xs font-semibold text-charcoal mb-1">Repository Name</label>
-                <input type="text" id="gh-repo" required
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  value="razacustomcraft">
-              </div>
-
-              <div>
-                <label for="gh-branch" class="block text-xs font-semibold text-charcoal mb-1">Branch</label>
-                <input type="text" id="gh-branch" required
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  value="main">
-              </div>
-
-              <div>
-                <label for="gh-path" class="block text-xs font-semibold text-charcoal mb-1">Data JSON File Path</label>
-                <input type="text" id="gh-path" required
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  value="data/products.json">
-              </div>
-
-              <div class="sm:col-span-2 lg:col-span-4">
-                <label for="gh-token" class="block text-xs font-semibold text-charcoal mb-1">
-                  GitHub Personal Access Token (PAT)
-                  <span class="text-[11px] font-normal text-taupe">(Stored securely in this browser's localStorage only, never exposed publicly)</span>
-                </label>
-                <input type="password" id="gh-token"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none tracking-wider"
-                  placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
-                <p class="text-[11px] text-taupe mt-1">Requires classic token with <code class="bg-cream px-1.5 py-0.5 rounded border border-bordercustom text-charcoal">repo</code> scope or fine-grained token with Contents write permissions.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Payment & Partial COD Rules -->
-          <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div class="pb-4 border-b border-bordercustom mb-6">
-              <h3 class="font-serif text-xl font-semibold text-charcoal">Payment & Partial COD Parameters</h3>
-              <p class="text-xs text-taupe mt-0.5">Control the advance deposit required for bespoke handcrafting and prepaid shipping discounts.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <div class="sm:col-span-2">
-                <label for="set-rzp-key" class="block text-xs font-semibold text-charcoal mb-1">Razorpay Key ID</label>
-                <input type="text" id="set-rzp-key"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  placeholder="rzp_live_... or rzp_test_REPLACE_WITH_YOUR_KEY">
-              </div>
-
-              <div>
-                <label for="set-cod-percent" class="block text-xs font-semibold text-charcoal mb-1">Partial COD Advance Ratio</label>
-                <select id="set-cod-percent" class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-semibold outline-none focus:border-gold">
-                  <option value="30">30% Advance (Recommended for Keepsakes)</option>
-                  <option value="50">50% Advance</option>
-                  <option value="25">25% Advance</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="set-prepaid-disc" class="block text-xs font-semibold text-charcoal mb-1">Prepaid Bonus Discount (₹)</label>
-                <input type="number" id="set-prepaid-disc" min="0" value="50"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs focus:border-gold outline-none">
-              </div>
-
-              <div>
-                <label for="set-cod-fee" class="block text-xs font-semibold text-charcoal mb-1">COD Handling Fee (₹)</label>
-                <input type="number" id="set-cod-fee" min="0" value="79"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs focus:border-gold outline-none">
-              </div>
-
-              <div>
-                <label for="set-admin-pin" class="block text-xs font-semibold text-charcoal mb-1">Change Admin Portal PIN</label>
-                <input type="text" id="set-admin-pin" maxlength="12" value="7860"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono font-bold tracking-widest focus:border-gold outline-none">
-              </div>
-            </div>
-          </div>
-
-          <!-- Telegram Bot, WhatsApp & Google Sheets -->
-          <div class="bg-ivory border border-bordercustom rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div class="pb-4 border-b border-bordercustom mb-6">
-              <h3 class="font-serif text-xl font-semibold text-charcoal">Order Notifications & WhatsApp Integration</h3>
-              <p class="text-xs text-taupe mt-0.5">Receive instant order alerts on Telegram, WhatsApp, and auto-sync into Google Sheets.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label for="set-whatsapp" class="block text-xs font-semibold text-charcoal mb-1">Artisan WhatsApp Support Number (No '+' or spaces)</label>
-                <input type="text" id="set-whatsapp" value="917434836941"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  placeholder="917434836941">
-              </div>
-
-              <div>
-                <label for="set-sheet-url" class="block text-xs font-semibold text-charcoal mb-1">Google Apps Script Webhook URL</label>
-                <input type="url" id="set-sheet-url"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  placeholder="https://script.google.com/macros/s/.../exec">
-              </div>
-
-              <div>
-                <label for="set-tg-token" class="block text-xs font-semibold text-charcoal mb-1">Telegram Bot Token (Optional)</label>
-                <input type="text" id="set-tg-token"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  placeholder="bot123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11">
-              </div>
-
-              <div>
-                <label for="set-tg-chat" class="block text-xs font-semibold text-charcoal mb-1">Telegram Chat ID (Optional)</label>
-                <input type="text" id="set-tg-chat"
-                  class="w-full px-3.5 py-2.5 bg-white border border-bordercustom rounded-lg text-xs font-mono focus:border-gold outline-none"
-                  placeholder="-100123456789">
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Save Actions -->
-          <div class="flex items-center justify-end gap-4 p-4 bg-ivory rounded-xl border border-bordercustom">
-            <button type="button" id="reset-defaults-btn" class="text-xs text-taupe hover:text-charcoal underline">
-              Restore Factory Defaults
-            </button>
-            <button type="submit" class="px-6 py-2.5 bg-gold hover:bg-gold-hover text-white text-xs sm:text-sm font-semibold rounded-lg shadow transition flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              <span>Save Settings Locally</span>
-            </button>
-          </div>
-
-        </form>
-
-      </section>
-
     </main>
-
-    <!-- Admin Footer -->
-    <footer class="bg-charcoal text-cream/70 text-xs py-5 px-4 border-t border-charcoal/80 mt-auto">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <div>
-          <span class="font-serif text-cream font-medium">Razacustomcraft Atelier Portal</span>
-          <span class="mx-2 text-gold">•</span>
-          <span>Modasa, Gujarat</span>
-        </div>
-        <div class="flex items-center gap-4 text-[11px]">
-          <span class="text-emerald-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Live LocalStorage Engine Active
-          </span>
-          <a href="track.html" target="_blank" class="hover:text-gold transition">Customer Tracking ↗</a>
-        </div>
-      </div>
-    </footer>
-
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- VANILLA JAVASCRIPT LOGIC & GITHUB CONTENTS API INTEGRATION -->
-  <!-- ========================================================================= -->
+  <div class="toast" id="toast"></div>
+
   <script>
-    // --- Initial Default Products Seed (Aligned with shop.html & product.html) ---
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 101,
-        title: "Royal Pearl & Name iPhone/Android Cover",
-        category: "covers",
-        price: 899,
-        mrp: 1199,
-        badge: "Bestseller",
-        image: "https://lh3.googleusercontent.com/aida/ALJJyrCxuiC6qoz0DTMj6A9xVOqd_I4VNXY8DRfS9of3iCi0D1YbGQjOYCqWdvbE6eN-Sx_Wo8OBMBo2N67bXKwluwfoJPK8tsHAUOu2f4oFHCXnOQsVP7RzHFWOkkCHGKEiqFsq6zlYV9vBcxyjyLiaH8USROkWppb3LVPOhzRtynOLohhDVTpNDuWXyEYzj0qlvT6gOtc70frQmVPPl__Vuc1g1kqCeeO-zXhVFvFIOiikBg",
-        desc: "Custom handcrafted mobile case laden with real hand-strung iridescent pearls, crystal resin seal, and personalized 18k gold mirrored monogram calligraphy.",
-        inStock: true,
-        featured: true
-      },
-      {
-        id: 102,
-        title: "Eternal Nikah & Wedding Keepsake Frame",
-        category: "cards",
-        price: 1499,
-        mrp: 1899,
-        badge: "Wedding Special",
-        image: "https://lh3.googleusercontent.com/aida/ALJJyrCuDGlzt0DC6b2fnQyjvKQ4MXqopP5U-1UoTl0tD7bzcdfoTHzdbfUxIfrMWTOQDdGaZ2dPkixSok4gmlUv6vCMT3rsYsWobxddvkARyf38hzOXmv0MX3l367sUCq9RvyVxkuDVDcLwKaDJQfmxzd6KpnEgGjGqs05g47bv3oxetlV11venxEkxiCtB6RiDIuW7YTgZ-563d3yy-yYAgIK4nb2srHoHvZTligFzUDdoIw",
-        desc: "Preserved acrylic wedding invitation or Nikah certificate nestled in gold leaf, dried cream flora, and ivory luster pearls in a velvet shadowbox.",
-        inStock: true,
-        featured: true
-      },
-      {
-        id: 103,
-        title: "Floral Resin & Pearl Engagement Plaque",
-        category: "frames",
-        price: 1299,
-        mrp: 1599,
-        badge: "Trending",
-        image: "https://lh3.googleusercontent.com/aida/ALJJyrCuDGlzt0DC6b2fnQyjvKQ4MXqopP5U-1UoTl0tD7bzcdfoTHzdbfUxIfrMWTOQDdGaZ2dPkixSok4gmlUv6vCMT3rsYsWobxddvkARyf38hzOXmv0MX3l367sUCq9RvyVxkuDVDcLwKaDJQfmxzd6KpnEgGjGqs05g47bv3oxetlV11venxEkxiCtB6RiDIuW7YTgZ-563d3yy-yYAgIK4nb2srHoHvZTligFzUDdoIw",
-        desc: "Round botanical resin heirloom plaque honoring bride & groom names, sacred date, and integrated ring holder.",
-        inStock: true,
-        featured: false
-      },
-      {
-        id: 104,
-        title: "Golden Monogram & Ivory Pearl Case",
-        category: "covers",
-        price: 799,
-        mrp: 1099,
-        badge: "4–6 Days Prep",
-        image: "https://lh3.googleusercontent.com/aida/ALJJyrCxuiC6qoz0DTMj6A9xVOqd_I4VNXY8DRfS9of3iCi0D1YbGQjOYCqWdvbE6eN-Sx_Wo8OBMBo2N67bXKwluwfoJPK8tsHAUOu2f4oFHCXnOQsVP7RzHFWOkkCHGKEiqFsq6zlYV9vBcxyjyLiaH8USROkWppb3LVPOhzRtynOLohhDVTpNDuWXyEYzj0qlvT6gOtc70frQmVPPl__Vuc1g1kqCeeO-zXhVFvFIOiikBg",
-        desc: "Hand-placed freshwater-style pearls with gold filigree and shock-absorbing protective bumper corners.",
-        inStock: true,
-        featured: true
-      },
-      {
-        id: 105,
-        title: "Acrylic & Gold Foil Keepsake Shaadi Card",
-        category: "cards",
-        price: 999,
-        mrp: 1299,
-        badge: "Royal Edition",
-        image: "https://lh3.googleusercontent.com/aida/ALJJyrCxuiC6qoz0DTMj6A9xVOqd_I4VNXY8DRfS9of3iCi0D1YbGQjOYCqWdvbE6eN-Sx_Wo8OBMBo2N67bXKwluwfoJPK8tsHAUOu2f4oFHCXnOQsVP7RzHFWOkkCHGKEiqFsq6zlYV9vBcxyjyLiaH8USROkWppb3LVPOhzRtynOLohhDVTpNDuWXyEYzj0qlvT6gOtc70frQmVPPl__Vuc1g1kqCeeO-zXhVFvFIOiikBg",
-        desc: "Luxury frosted acrylic invitation card featuring embossed metallic gold calligraphy, packed in an ivory velvet presentation box.",
-        inStock: true,
-        featured: false
-      },
-      {
-        id: 106,
-        title: "3D Shadow Box Wedding Memory Frame",
-        category: "frames",
-        price: 1699,
-        mrp: 2199,
-        badge: "Premium Gift",
-        image: "https://lh3.googleusercontent.com/aida/ALJJyrCuDGlzt0DC6b2fnQyjvKQ4MXqopP5U-1UoTl0tD7bzcdfoTHzdbfUxIfrMWTOQDdGaZ2dPkixSok4gmlUv6vCMT3rsYsWobxddvkARyf38hzOXmv0MX3l367sUCq9RvyVxkuDVDcLwKaDJQfmxzd6KpnEgGjGqs05g47bv3oxetlV11venxEkxiCtB6RiDIuW7YTgZ-563d3yy-yYAgIK4nb2srHoHvZTligFzUDdoIw",
-        desc: "Deep wood shadowbox with museum glass preserving couple garland petals, custom gold metallic nameplate, and pearl borders.",
-        inStock: true,
-        featured: true
-      }
-    ];
-
-    // Default Coupons
-    const DEFAULT_COUPONS = [
-      { code: "WELCOME10", type: "percent", value: 10, minOrder: 0 },
-      { code: "RAZA100", type: "flat", value: 100, minOrder: 699 }
-    ];
-
-    // Default Sample Orders
-    const DEFAULT_ORDERS = [
-      {
-        id: "RCC-1001",
-        date: "2026-10-24 11:20 AM",
-        customer: {
-          name: "Zoya Ahmed",
-          phone: "919876543210",
-          email: "zoya@example.com",
-          address: "House 42, Gulmarg Greens, Near Sindhu Bhavan, Bodakdev, Ahmedabad, Gujarat — 380054"
-        },
-        items: [
-          {
-            title: "Royal Pearl & Name Case",
-            model: "iPhone 15 Pro Max",
-            color: "Ivory Lustre",
-            name: "Zoya & Ahmed",
-            addons: ["Velvet Keepsake Box (+₹150)"],
-            price: 899,
-            qty: 1
-          }
-        ],
-        payment: {
-          mode: "partial_cod",
-          total: 1049,
-          paid: 299,
-          due: 750
-        },
-        status: "Handcrafting in Progress",
-        courier: {
-          name: "Shiprocket / Delhivery Express",
-          awb: "DEL749201948"
+    /* ============================================================
+       RAZACUSTOMCRAFT ADMIN ENGINE (Pure JS + GitHub REST API)
+       ============================================================ */
+    const DEFAULT_STORE = {
+      settings: {
+        brandName: "Razacustomcraft",
+        domain: "razacustomcraft.in",
+        announcementText: "Handcrafted in 4–6 Days | Free Shipping on Prepaid | Partial COD Available",
+        heroTitle: "Handcrafted Custom Keepsakes",
+        heroSubtitle: "Pearl Mobile Covers, Preserved Shaadi Cards & Luxury Memory Frames",
+        heroBannerImage: "",
+        whatsappNumber: "917434836941",
+        razorpayKey: "rzp_test_REPLACE_WITH_YOUR_KEY",
+        googleSheetWebhookUrl: "",
+        payments: {
+          prepaidEnabled: true,
+          prepaidDiscount: 50,
+          partialCodEnabled: true,
+          codAdvancePercent: 30,
+          codShippingFee: 79,
+          fullCodEnabled: true,
+          fullCodShippingFee: 99,
+          whatsappOrderEnabled: true
         }
       },
-      {
-        id: "RCC-4829",
-        date: "2026-10-22 04:15 PM",
-        customer: {
-          name: "Fatima Noor",
-          phone: "919825012345",
-          email: "fatima@example.com",
-          address: "102 Royal Residency, Paldi, Ahmedabad, Gujarat — 380007"
-        },
-        items: [
-          {
-            title: "Eternal Nikah & Wedding Keepsake Frame",
-            names: "Fatima & Bilal",
-            date: "14 November 2026",
-            size: "Grand 12x16 inch (+₹300)",
-            addons: ["Luxury Velvet Keepsake Box (+₹150)"],
-            price: 1949,
-            qty: 1
-          }
-        ],
-        payment: {
-          mode: "prepaid",
-          total: 1899,
-          paid: 1899,
-          due: 0
-        },
-        status: "Shipped",
-        courier: {
-          name: "Delhivery Express",
-          awb: "DEL839201192"
-        }
-      }
-    ];
-
-    // Default Settings
-    const DEFAULT_SETTINGS = {
-      adminPin: "7860",
-      announcementText: "Handcrafted to Order (4–6 Days) | Free Shipping on Prepaid Orders | Partial COD Available",
-      githubOwner: "tousifraza9",
-      githubRepo: "razacustomcraft",
-      githubBranch: "main",
-      githubPath: "data/products.json",
-      githubToken: "",
-      razorpayKey: "rzp_test_REPLACE_WITH_YOUR_KEY",
-      codAdvancePercent: "30",
-      prepaidDiscount: "50",
-      codShippingFee: "79",
-      whatsappNumber: "917434836941",
-      sheetWebhookUrl: "",
-      telegramBotToken: "",
-      telegramChatId: ""
+      categories: [
+        { id: "covers", name: "Pearl Covers", customType: "cover" },
+        { id: "cards", name: "Wedding Cards", customType: "frame" },
+        { id: "frames", name: "Memory Frames", customType: "frame" }
+      ],
+      coupons: [
+        { code: "WELCOME10", type: "percent", value: 10, minOrder: 499 }
+      ],
+      products: []
     };
 
-    // --- State Storage Helpers ---
-    function getStoredProducts() {
-      const stored = localStorage.getItem('rcc_products');
-      if (!stored) {
-        localStorage.setItem('rcc_products', JSON.stringify(DEFAULT_PRODUCTS));
-        return DEFAULT_PRODUCTS;
+    let STORE = JSON.parse(JSON.stringify(DEFAULT_STORE));
+    let LIVE_ORDERS = [];
+    let CUSTOM_REQUESTS = [];
+    let activeOrderFilter = "All";
+    let hasUnsavedChanges = false;
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function markUnsaved(flag) {
+      hasUnsavedChanges = flag;
+      const btn = document.getElementById("publish-btn");
+      btn.classList.toggle("has-unsaved", flag);
+      document.getElementById("publish-btn-text").textContent = flag ? "Publish Changes to GitHub*" : "Publish to GitHub";
+    }
+
+    function getGitHubCfg() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("rcc_admin_gh") || "{}");
+        return {
+          owner: saved.owner || "tousifraza9",
+          repo: saved.repo || "razacustomcraft",
+          branch: saved.branch || "main",
+          path: saved.path || "data/products.json",
+          token: saved.token || "",
+          pin: saved.pin || "7860"
+        };
+      } catch (e) {
+        return { owner: "tousifraza9", repo: "razacustomcraft", branch: "main", path: "data/products.json", token: "", pin: "7860" };
       }
-      try { return JSON.parse(stored); } catch(e) { return DEFAULT_PRODUCTS; }
     }
 
-    function saveStoredProducts(products) {
-      localStorage.setItem('rcc_products', JSON.stringify(products));
-      updateKpis();
+    // UTF-8 safe Base64 helpers (handles ₹ and Urdu text cleanly)
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
     }
 
-    function getStoredCoupons() {
-      const stored = localStorage.getItem('rcc_coupons');
-      if (!stored) {
-        localStorage.setItem('rcc_coupons', JSON.stringify(DEFAULT_COUPONS));
-        return DEFAULT_COUPONS;
-      }
-      try { return JSON.parse(stored); } catch(e) { return DEFAULT_COUPONS; }
-    }
-
-    function saveStoredCoupons(coupons) {
-      localStorage.setItem('rcc_coupons', JSON.stringify(coupons));
-      updateKpis();
-    }
-
-    function getStoredOrders() {
-      const stored = localStorage.getItem('rcc_orders');
-      if (!stored) {
-        localStorage.setItem('rcc_orders', JSON.stringify(DEFAULT_ORDERS));
-        return DEFAULT_ORDERS;
-      }
-      try { return JSON.parse(stored); } catch(e) { return DEFAULT_ORDERS; }
-    }
-
-    function saveStoredOrders(orders) {
-      localStorage.setItem('rcc_orders', JSON.stringify(orders));
-      updateKpis();
-    }
-
-    function getStoredSettings() {
-      const stored = localStorage.getItem('rcc_settings');
-      if (!stored) {
-        localStorage.setItem('rcc_settings', JSON.stringify(DEFAULT_SETTINGS));
-        return DEFAULT_SETTINGS;
-      }
-      try { return { ...DEFAULT_SETTINGS, ...JSON.parse(stored) }; } catch(e) { return DEFAULT_SETTINGS; }
-    }
-
-    function saveStoredSettings(settings) {
-      localStorage.setItem('rcc_settings', JSON.stringify(settings));
-    }
-
-    // --- Toast Notification ---
-    function showToast(title, message, isError = false) {
-      const toast = document.getElementById('toast');
-      const toastTitle = document.getElementById('toast-title');
-      const toastMsg = document.getElementById('toast-message');
-      const toastIcon = document.getElementById('toast-icon');
-
-      toastTitle.textContent = title;
-      toastMsg.textContent = message;
-
-      if (isError) {
-        toastIcon.innerHTML = `<svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    // ============================================================
+    // PIN AUTHENTICATION
+    // ============================================================
+    function unlockAdmin() {
+      const entered = (document.getElementById("pin-input").value || "").trim();
+      const cfg = getGitHubCfg();
+      if (entered === cfg.pin) {
+        sessionStorage.setItem("rcc_admin_unlocked", "1");
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("admin-app").classList.remove("hidden");
+        initAdminPanel();
       } else {
-        toastIcon.innerHTML = `<svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-      }
-
-      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-      setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-      }, 4000);
-    }
-
-    // --- PIN Gate / Authentication ---
-    const loginScreen = document.getElementById('admin-login-screen');
-    const mainPanel = document.getElementById('admin-main-panel');
-    const pinForm = document.getElementById('pin-login-form');
-    const pinInput = document.getElementById('admin-pin-input');
-    const loginError = document.getElementById('login-error-msg');
-    const logoutBtn = document.getElementById('admin-logout-btn');
-
-    function checkAuth() {
-      const isUnlocked = sessionStorage.getItem('rcc_admin_unlocked');
-      if (isUnlocked === 'true') {
-        loginScreen.classList.add('hidden');
-        mainPanel.classList.remove('hidden');
-        initDashboard();
-      } else {
-        loginScreen.classList.remove('hidden');
-        mainPanel.classList.add('hidden');
-        setTimeout(() => pinInput.focus(), 150);
+        document.getElementById("pin-error").classList.remove("hidden");
       }
     }
 
-    pinForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const enteredPin = pinInput.value.trim();
-      const settings = getStoredSettings();
-      const validPin = settings.adminPin || "7860";
+    function lockAdmin() {
+      sessionStorage.removeItem("rcc_admin_unlocked");
+      location.reload();
+    }
 
-      if (enteredPin === validPin || enteredPin === "7860") {
-        sessionStorage.setItem('rcc_admin_unlocked', 'true');
-        loginError.classList.add('hidden');
-        loginScreen.classList.add('hidden');
-        mainPanel.classList.remove('hidden');
-        initDashboard();
-        showToast("Authenticated", "Welcome to Razacustomcraft Atelier Portal");
-      } else {
-        loginError.classList.remove('hidden');
-        pinInput.select();
-      }
-    });
-
-    logoutBtn.addEventListener('click', () => {
-      sessionStorage.removeItem('rcc_admin_unlocked');
-      checkAuth();
-      showToast("Locked", "Admin portal session ended");
-    });
-
-    // --- Tab Navigation ---
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
-
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab-btn');
-
-        tabButtons.forEach(b => {
-          b.classList.remove('border-gold', 'text-gold');
-          b.classList.add('border-transparent', 'text-taupe');
-        });
-        btn.classList.add('border-gold', 'text-gold');
-        btn.classList.remove('border-transparent', 'text-taupe');
-
-        tabContents.forEach(c => c.classList.add('hidden'));
-        document.getElementById(`tab-${target}`).classList.remove('hidden');
+    function switchTab(tabName) {
+      ["products", "categories", "orders", "payments", "settings"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
       });
-    });
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      if (tabName === "orders" && LIVE_ORDERS.length === 0) {
+        fetchLiveOrders();
+      }
+    }
 
-    // --- KPI Counter Updater ---
+    // ============================================================
+    // INITIALIZE & LOAD LIVE DATA (GitHub API first, then local JSON)
+    // ============================================================
+    async function initAdminPanel() {
+      populateGitHubForm();
+      await loadStoreDataFromSource();
+    }
+
+    function populateGitHubForm() {
+      const cfg = getGitHubCfg();
+      document.getElementById("gh-owner").value = cfg.owner;
+      document.getElementById("gh-repo").value = cfg.repo;
+      document.getElementById("gh-branch").value = cfg.branch;
+      document.getElementById("gh-path").value = cfg.path;
+      document.getElementById("gh-token").value = cfg.token;
+      document.getElementById("gh-pin").value = cfg.pin;
+    }
+
+    async function loadStoreDataFromSource() {
+      const cfg = getGitHubCfg();
+      let loaded = null;
+
+      // 1. If GitHub token exists, fetch directly from GitHub API (zero cache delay!)
+      if (cfg.token) {
+        try {
+          const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+          const res = await fetch(url, {
+            headers: {
+              "Authorization": "token " + cfg.token,
+              "Accept": "application/vnd.github.v3+json"
+            }
+          });
+          if (res.ok) {
+            const fileObj = await res.json();
+            if (fileObj && fileObj.content) {
+              loaded = JSON.parse(base64ToUtf8(fileObj.content));
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Fallback: fetch relative data/products.json
+      if (!loaded) {
+        try {
+          const res = await fetch("data/products.json?v=" + Date.now(), { cache: "no-store" });
+          if (res.ok) loaded = await res.json();
+        } catch (e) {}
+      }
+
+      if (loaded) {
+        STORE = {
+          settings: Object.assign({}, DEFAULT_STORE.settings, loaded.settings || {}, {
+            payments: Object.assign({}, DEFAULT_STORE.settings.payments, (loaded.settings && loaded.settings.payments) || {})
+          }),
+          categories: Array.isArray(loaded.categories) && loaded.categories.length ? loaded.categories : DEFAULT_STORE.categories,
+          coupons: Array.isArray(loaded.coupons) ? loaded.coupons : [],
+          products: Array.isArray(loaded.products) ? loaded.products : []
+        };
+      }
+
+      renderAllAdminViews();
+      markUnsaved(false);
+    }
+
+    function renderAllAdminViews() {
+      updateKpis();
+      renderCategoryDropdown();
+      renderCategoriesList();
+      renderProductsList();
+      populatePaymentForm();
+      renderCouponsList();
+      populateStoreSettingsForm();
+    }
+
     function updateKpis() {
-      const products = getStoredProducts();
-      const orders = getStoredOrders();
-      const coupons = getStoredCoupons();
-
-      document.getElementById('kpi-total-prod').textContent = products.length;
-      document.getElementById('kpi-product-badge').textContent = products.length;
-      document.getElementById('table-prod-count').textContent = products.length;
-
-      const instockCount = products.filter(p => p.inStock).length;
-      document.getElementById('kpi-instock-prod').textContent = instockCount;
-
-      const featuredCount = products.filter(p => p.featured).length;
-      document.getElementById('kpi-featured-prod').textContent = featuredCount;
-
-      document.getElementById('kpi-orders-badge').textContent = orders.length;
-      document.getElementById('count-all-orders').textContent = orders.length;
-      document.getElementById('kpi-coupons-count').textContent = coupons.length;
+      document.getElementById("kpi-products").textContent = STORE.products.length;
+      document.getElementById("kpi-instock").textContent = STORE.products.filter(p => p.inStock !== false).length;
+      document.getElementById("kpi-cats").textContent = STORE.categories.length;
+      document.getElementById("kpi-orders").textContent = LIVE_ORDERS.length || "—";
     }
 
-    // =========================================================================
-    // 1. PRODUCTS & INVENTORY LOGIC
-    // =========================================================================
-    const prodTableBody = document.getElementById('admin-products-table-body');
-    const prodForm = document.getElementById('product-form');
-    const editIdInput = document.getElementById('edit-product-id');
-    const formHeading = document.getElementById('form-heading');
-    const cancelEditBtn = document.getElementById('cancel-edit-btn');
-    const saveProdText = document.getElementById('save-prod-text');
-    const prodSearchInput = document.getElementById('admin-prod-search');
+    // ============================================================
+    // 1. PRODUCTS & PER-PRODUCT PAYMENT OPTIONS
+    // ============================================================
+    function renderCategoryDropdown() {
+      const sel = document.getElementById("p-category");
+      const current = sel.value;
+      sel.innerHTML = STORE.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+      if (current && STORE.categories.some(c => c.id === current)) sel.value = current;
+    }
 
-    function renderProductsTable(filterTerm = '') {
-      const products = getStoredProducts();
-      prodTableBody.innerHTML = '';
+    function previewProdImg() {
+      const url = document.getElementById("p-image").value.trim();
+      const img = document.getElementById("p-img-preview");
+      if (url) {
+        img.src = url;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+    }
 
-      const filtered = products.filter(p => {
-        if (!filterTerm) return true;
-        const term = filterTerm.toLowerCase();
-        return p.title.toLowerCase().includes(term) || p.category.toLowerCase().includes(term);
-      });
+    function resetProductForm() {
+      document.getElementById("p-edit-id").value = "";
+      document.getElementById("prod-form-heading").textContent = "Add New Product";
+      document.getElementById("p-title").value = "";
+      document.getElementById("p-price").value = "";
+      document.getElementById("p-mrp").value = "";
+      document.getElementById("p-badge").value = "";
+      document.getElementById("p-image").value = "";
+      document.getElementById("p-desc").value = "";
+      document.getElementById("p-instock").checked = true;
+      document.getElementById("p-pay-prepaid").checked = true;
+      document.getElementById("p-pay-partial").checked = true;
+      document.getElementById("p-pay-fullcod").checked = false;
+      document.getElementById("p-img-preview").classList.add("hidden");
+    }
 
-      if (filtered.length === 0) {
-        prodTableBody.innerHTML = `
-          <tr>
-            <td colspan="6" class="py-8 text-center text-taupe">
-              No matching creations found in inventory.
-            </td>
-          </tr>
-        `;
+    function saveProduct() {
+      const editId = document.getElementById("p-edit-id").value;
+      const title = document.getElementById("p-title").value.trim();
+      const category = document.getElementById("p-category").value;
+      const price = Number(document.getElementById("p-price").value);
+      const mrp = Number(document.getElementById("p-mrp").value) || 0;
+      const badge = document.getElementById("p-badge").value.trim();
+      const image = document.getElementById("p-image").value.trim();
+      const description = document.getElementById("p-desc").value.trim();
+      const inStock = document.getElementById("p-instock").checked;
+
+      const payPrepaid = document.getElementById("p-pay-prepaid").checked;
+      const payPartial = document.getElementById("p-pay-partial").checked;
+      const payFullCod = document.getElementById("p-pay-fullcod").checked;
+
+      if (!title) { showToast("Product title is required"); return; }
+      if (!price || price <= 0) { showToast("Valid selling price is required"); return; }
+      if (!image) { showToast("Product image URL is required"); return; }
+      if (!payPrepaid && !payPartial && !payFullCod) {
+        showToast("Select at least 1 payment option for this product!");
         return;
       }
 
-      filtered.forEach(p => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-white/60 transition";
-        tr.innerHTML = `
-          <td class="py-3 px-3">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-lg bg-cream border border-bordercustom overflow-hidden shrink-0 flex items-center justify-center">
-                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'40\\' height=\\'40\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%23B8860B\\' stroke-width=\\'1.5\\'><rect width=\\'18\\' height=\\'18\\' x=\\'3\\' y=\\'3\\' rx=\\'2\\'/><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'/><path d=\\'m21 15-5-5L5 21\\'/></svg>'">
-              </div>
-              <div>
-                <h4 class="font-semibold text-charcoal text-xs sm:text-sm line-clamp-1">${p.title}</h4>
-                <div class="flex items-center gap-2 mt-0.5">
-                  <span class="text-[10px] text-taupe font-mono">ID: #${p.id}</span>
-                  ${p.featured ? '<span class="text-[10px] text-gold font-medium bg-gold/10 px-1.5 py-0.2 rounded">Homepage</span>' : ''}
-                </div>
-              </div>
-            </div>
-          </td>
-          <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
-              p.category === 'covers' ? 'bg-amber-100 text-amber-900 border border-amber-200' :
-              p.category === 'cards' ? 'bg-rose-100 text-rose-900 border border-rose-200' :
-              'bg-blue-100 text-blue-900 border border-blue-200'
-            }">
-              ${p.category}
-            </span>
-          </td>
-          <td class="py-3 px-3">
-            <div class="font-bold text-charcoal text-sm">₹${p.price}</div>
-            ${p.mrp ? `<div class="text-[11px] text-taupe line-through">₹${p.mrp}</div>` : ''}
-          </td>
-          <td class="py-3 px-3">
-            ${p.badge ? `<span class="bg-gold/10 text-gold px-2 py-0.5 rounded text-[10px] font-medium border border-gold/20 whitespace-nowrap">${p.badge}</span>` : '<span class="text-taupe/60">—</span>'}
-          </td>
-          <td class="py-3 px-3 text-center">
-            <button type="button" onclick="toggleProductStock(${p.id})"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                p.inStock 
-                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200' 
-                  : 'bg-red-100 text-red-800 border border-red-300 hover:bg-red-200'
-              }">
-              <span class="w-1.5 h-1.5 rounded-full ${p.inStock ? 'bg-emerald-600' : 'bg-red-600'}"></span>
-              <span>${p.inStock ? 'In Stock' : 'Out of Stock'}</span>
-            </button>
-          </td>
-          <td class="py-3 px-3 text-right">
-            <div class="inline-flex items-center gap-1.5">
-              <button type="button" onclick="editProduct(${p.id})"
-                class="p-1.5 rounded bg-cream hover:bg-gold/15 text-taupe hover:text-gold border border-bordercustom transition" title="Edit Product">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              </button>
-              <button type="button" onclick="deleteProduct(${p.id})"
-                class="p-1.5 rounded bg-cream hover:bg-red-100 text-taupe hover:text-red-700 border border-bordercustom transition" title="Delete Product">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              </button>
-            </div>
-          </td>
-        `;
-        prodTableBody.appendChild(tr);
-      });
-    }
-
-    prodSearchInput.addEventListener('input', (e) => {
-      renderProductsTable(e.target.value.trim());
-    });
-
-    window.toggleProductStock = function(id) {
-      const products = getStoredProducts();
-      const prod = products.find(p => p.id === id);
-      if (prod) {
-        prod.inStock = !prod.inStock;
-        saveStoredProducts(products);
-        renderProductsTable(prodSearchInput.value.trim());
-        showToast("Stock Updated", `${prod.title} is now ${prod.inStock ? 'In Stock' : 'Out of Stock'}`);
-      }
-    };
-
-    window.editProduct = function(id) {
-      const products = getStoredProducts();
-      const prod = products.find(p => p.id === id);
-      if (!prod) return;
-
-      editIdInput.value = prod.id;
-      document.getElementById('prod-title').value = prod.title;
-      document.getElementById('prod-category').value = prod.category;
-      document.getElementById('prod-price').value = prod.price;
-      document.getElementById('prod-mrp').value = prod.mrp || '';
-      document.getElementById('prod-badge').value = prod.badge || '';
-      document.getElementById('prod-image').value = prod.image;
-      document.getElementById('prod-desc').value = prod.desc;
-      document.getElementById('prod-instock').checked = prod.inStock;
-      document.getElementById('prod-featured').checked = prod.featured;
-
-      formHeading.textContent = `Edit Creation #${prod.id}`;
-      saveProdText.textContent = "Update Product";
-      cancelEditBtn.classList.remove('hidden');
-
-      // Scroll smoothly to form
-      document.getElementById('product-form').scrollIntoView({ behavior: 'smooth' });
-    };
-
-    function resetProductForm() {
-      prodForm.reset();
-      editIdInput.value = '';
-      formHeading.textContent = "Add New Creation";
-      saveProdText.textContent = "Save Product to Catalog";
-      cancelEditBtn.classList.add('hidden');
-      document.getElementById('prod-instock').checked = true;
-      document.getElementById('prod-featured').checked = true;
-    }
-
-    cancelEditBtn.addEventListener('click', resetProductForm);
-    document.getElementById('reset-form-btn').addEventListener('click', resetProductForm);
-
-    window.deleteProduct = function(id) {
-      if (!confirm(`Are you sure you want to delete product #${id}?`)) return;
-      let products = getStoredProducts();
-      products = products.filter(p => p.id !== id);
-      saveStoredProducts(products);
-      renderProductsTable(prodSearchInput.value.trim());
-      showToast("Deleted", `Product #${id} removed from catalog`);
-    };
-
-    prodForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const products = getStoredProducts();
-      const editId = editIdInput.value;
-
-      const productData = {
-        title: document.getElementById('prod-title').value.trim(),
-        category: document.getElementById('prod-category').value,
-        price: Number(document.getElementById('prod-price').value),
-        mrp: document.getElementById('prod-mrp').value ? Number(document.getElementById('prod-mrp').value) : null,
-        badge: document.getElementById('prod-badge').value.trim(),
-        image: document.getElementById('prod-image').value.trim(),
-        desc: document.getElementById('prod-desc').value.trim(),
-        inStock: document.getElementById('prod-instock').checked,
-        featured: document.getElementById('prod-featured').checked
+      const prodObj = {
+        id: editId ? Number(editId) : (STORE.products.reduce((m, p) => Math.max(m, Number(p.id) || 100), 100) + 1),
+        title,
+        category,
+        price,
+        mrp,
+        badge,
+        inStock,
+        image,
+        description,
+        paymentOptions: {
+          prepaid: payPrepaid,
+          partialCod: payPartial,
+          fullCod: payFullCod
+        }
       };
 
       if (editId) {
-        // Update existing
-        const index = products.findIndex(p => p.id === Number(editId));
-        if (index !== -1) {
-          products[index] = { ...products[index], ...productData };
-          saveStoredProducts(products);
-          showToast("Updated", `Creation #${editId} saved successfully`);
-        }
+        const idx = STORE.products.findIndex(p => Number(p.id) === Number(editId));
+        if (idx !== -1) STORE.products[idx] = prodObj;
       } else {
-        // Create new ID
-        const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 101;
-        products.push({ id: newId, ...productData });
-        saveStoredProducts(products);
-        showToast("Created", `New Creation #${newId} added to catalog`);
+        STORE.products.unshift(prodObj);
       }
 
       resetProductForm();
-      renderProductsTable(prodSearchInput.value.trim());
-    });
+      renderProductsList();
+      updateKpis();
+      markUnsaved(true);
+      showToast("Product saved! Click 'Publish to GitHub' to make it live.");
+    }
 
-    // Image URL Preview tester
-    document.getElementById('preview-img-btn').addEventListener('click', () => {
-      const url = document.getElementById('prod-image').value.trim();
-      if (!url) {
-        alert("Please enter an image URL first.");
+    function editProduct(id) {
+      const p = STORE.products.find(x => Number(x.id) === Number(id));
+      if (!p) return;
+      const po = p.paymentOptions || { prepaid: true, partialCod: true, fullCod: false };
+
+      document.getElementById("p-edit-id").value = p.id;
+      document.getElementById("prod-form-heading").textContent = "Edit Product #" + p.id;
+      document.getElementById("p-title").value = p.title || "";
+      document.getElementById("p-category").value = p.category || "";
+      document.getElementById("p-price").value = p.price || "";
+      document.getElementById("p-mrp").value = p.mrp || "";
+      document.getElementById("p-badge").value = p.badge || "";
+      document.getElementById("p-image").value = p.image || "";
+      document.getElementById("p-desc").value = p.description || "";
+      document.getElementById("p-instock").checked = p.inStock !== false;
+      document.getElementById("p-pay-prepaid").checked = po.prepaid !== false;
+      document.getElementById("p-pay-partial").checked = po.partialCod !== false;
+      document.getElementById("p-pay-fullcod").checked = po.fullCod === true;
+      previewProdImg();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleProductStock(id) {
+      const p = STORE.products.find(x => Number(x.id) === Number(id));
+      if (!p) return;
+      p.inStock = !(p.inStock !== false);
+      renderProductsList();
+      updateKpis();
+      markUnsaved(true);
+      showToast(p.inStock ? "Marked In Stock" : "Marked Out of Stock");
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Delete this product permanently?")) return;
+      STORE.products = STORE.products.filter(x => Number(x.id) !== Number(id));
+      renderProductsList();
+      updateKpis();
+      markUnsaved(true);
+      showToast("Product deleted. Click Publish to GitHub.");
+    }
+
+    function copyProductLink(id) {
+      const domain = (STORE.settings && STORE.settings.domain) || "razacustomcraft.in";
+      const link = `https://${domain}/?id=${id}`;
+      navigator.clipboard.writeText(link);
+      showToast("Direct link copied: " + link);
+    }
+
+    function renderProductsList() {
+      const wrap = document.getElementById("admin-products-list");
+      const q = (document.getElementById("admin-prod-search").value || "").trim().toLowerCase();
+      const list = STORE.products.filter(p => !q || (p.title || "").toLowerCase().includes(q));
+
+      if (!list.length) {
+        wrap.innerHTML = `<div style="color:var(--muted); font-size:13px;">No products found. Add your first product above!</div>`;
         return;
       }
-      window.open(url, '_blank');
-    });
 
-    // =========================================================================
-    // 2. ORDERS & LIVE STATUS LOGIC
-    // =========================================================================
-    const ordersListContainer = document.getElementById('admin-orders-list');
-    let currentOrderFilter = 'all';
+      wrap.innerHTML = list.map(p => {
+        const catObj = STORE.categories.find(c => c.id === p.category);
+        const po = p.paymentOptions || { prepaid: true, partialCod: true, fullCod: false };
+        const payBadges = [
+          po.prepaid !== false ? `<span class="pill pill-gold">Prepaid</span>` : "",
+          po.partialCod !== false ? `<span class="pill pill-gold">Partial COD</span>` : "",
+          po.fullCod === true ? `<span class="pill pill-gold">Full COD</span>` : ""
+        ].join("");
+
+        return `
+          <div class="prod-item">
+            <img class="prod-thumb" src="${esc(p.image)}" alt="${esc(p.title)}" />
+            <div class="prod-info">
+              <h4>${esc(p.title)}</h4>
+              <div style="font-size:13px; font-weight:700; color:var(--gold-dark); margin-bottom:4px;">
+                ₹${Number(p.price)} ${Number(p.mrp) > Number(p.price) ? `<span style="color:var(--muted); text-decoration:line-through; font-weight:400; font-size:11px;">₹${Number(p.mrp)}</span>` : ""}
+              </div>
+              <div>
+                <span class="pill pill-dark">${esc(catObj ? catObj.name : p.category)}</span>
+                <span class="pill ${p.inStock !== false ? 'pill-green' : 'pill-red'}">${p.inStock !== false ? 'In Stock' : 'Out of Stock'}</span>
+                ${payBadges}
+              </div>
+              <div class="prod-actions">
+                <button class="btn btn-outline btn-sm" onclick="editProduct(${p.id})">Edit</button>
+                <button class="btn btn-outline btn-sm" onclick="toggleProductStock(${p.id})">${p.inStock !== false ? 'Mark OOS' : 'Restock'}</button>
+                <button class="btn btn-outline btn-sm" onclick="copyProductLink(${p.id})">Copy Link</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ============================================================
+    // 2. CATEGORIES MANAGER
+    // ============================================================
+    function addCategory() {
+      const name = document.getElementById("cat-name").value.trim();
+      let id = document.getElementById("cat-id").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      const customType = document.getElementById("cat-type").value;
+
+      if (!name) { showToast("Enter category name"); return; }
+      if (!id) id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (STORE.categories.some(c => c.id === id)) { showToast("Category ID already exists"); return; }
+
+      STORE.categories.push({ id, name, customType });
+      document.getElementById("cat-name").value = "";
+      document.getElementById("cat-id").value = "";
+      renderCategoryDropdown();
+      renderCategoriesList();
+      updateKpis();
+      markUnsaved(true);
+      showToast("Category added! Click Publish to GitHub.");
+    }
+
+    function deleteCategory(id) {
+      if (STORE.categories.length <= 1) { showToast("Keep at least 1 category"); return; }
+      if (!confirm("Delete category '" + id + "'?")) return;
+      STORE.categories = STORE.categories.filter(c => c.id !== id);
+      renderCategoryDropdown();
+      renderCategoriesList();
+      updateKpis();
+      markUnsaved(true);
+    }
+
+    function renderCategoriesList() {
+      const wrap = document.getElementById("admin-categories-list");
+      wrap.innerHTML = STORE.categories.map(c => `
+        <div class="simple-list-row">
+          <div>
+            <strong>${esc(c.name)}</strong>
+            <span class="pill pill-dark">${esc(c.id)}</span>
+            <span class="pill pill-gold">${c.customType === 'cover' ? 'Phone Model Form' : 'Names & Date Form'}</span>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteCategory('${esc(c.id)}')">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    // ============================================================
+    // 3. LIVE ORDERS, TRACKING & CUSTOM PHOTO REQUESTS
+    // ============================================================
+    function setOrderSubTab(which) {
+      document.getElementById("orders-subtab").classList.toggle("hidden", which !== "orders");
+      document.getElementById("custom-subtab").classList.toggle("hidden", which !== "custom");
+      document.getElementById("btn-view-orders").className = "btn btn-sm " + (which === "orders" ? "btn-gold" : "btn-outline");
+      document.getElementById("btn-view-custom").className = "btn btn-sm " + (which === "custom" ? "btn-gold" : "btn-outline");
+    }
+
+    async function fetchLiveOrders() {
+      const webhook = (STORE.settings && STORE.settings.googleSheetWebhookUrl) || "";
+      const pin = getGitHubCfg().pin;
+      const btn = document.getElementById("refresh-orders-btn");
+
+      if (!webhook || !webhook.startsWith("http")) {
+        document.getElementById("admin-orders-list").innerHTML = `<div class="notice-box">Pehle <strong>Banner &amp; GitHub API</strong> tab mein apna Google Apps Script URL (/exec) save karein.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Loading...";
+
+      try {
+        const res = await fetch(`${webhook}?action=getOrders&pin=${encodeURIComponent(pin)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.success) {
+          LIVE_ORDERS = Array.isArray(data.orders) ? data.orders : [];
+          CUSTOM_REQUESTS = Array.isArray(data.customRequests) ? data.customRequests : [];
+          renderOrdersList();
+          renderCustomRequestsList();
+          updateKpis();
+          showToast(`Loaded ${LIVE_ORDERS.length} orders & ${CUSTOM_REQUESTS.length} custom requests`);
+        } else {
+          showToast(data.message || "PIN mismatch with Code.gs");
+        }
+      } catch (err) {
+        showToast("Could not connect to Google Apps Script");
+      }
+
+      btn.disabled = false;
+      btn.textContent = "↻ Refresh from Google Sheet";
+    }
+
+    function filterOrders(status, el) {
+      activeOrderFilter = status;
+      document.querySelectorAll("#order-status-filters .filter-pill").forEach(p => p.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderOrdersList();
+    }
 
     function renderOrdersList() {
-      const orders = getStoredOrders();
-      ordersListContainer.innerHTML = '';
+      const wrap = document.getElementById("admin-orders-list");
+      const list = activeOrderFilter === "All"
+        ? LIVE_ORDERS
+        : LIVE_ORDERS.filter(o => String(o.status || "").toLowerCase() === activeOrderFilter.toLowerCase());
 
-      const filtered = orders.filter(o => {
-        if (currentOrderFilter === 'all') return true;
-        return o.status === currentOrderFilter;
-      });
-
-      if (filtered.length === 0) {
-        ordersListContainer.innerHTML = `
-          <div class="bg-ivory border border-bordercustom rounded-2xl p-10 text-center text-taupe">
-            <svg class="w-10 h-10 mx-auto text-taupe/40 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            <p class="font-serif text-lg text-charcoal font-semibold">No Orders Found</p>
-            <p class="text-xs mt-1">No orders currently match filter "${currentOrderFilter}".</p>
-          </div>
-        `;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="notice-box">No orders found in this status.</div>`;
         return;
       }
 
-      filtered.forEach(order => {
-        const card = document.createElement('div');
-        card.className = "bg-ivory border border-bordercustom rounded-2xl p-5 sm:p-6 shadow-sm";
-        
-        // WhatsApp customer link
-        const cleanPhone = (order.customer.phone || "").replace(/\D/g, '');
-        const waLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hello ${order.customer.name}, regarding your Razacustomcraft custom order #${order.id}:`)}`;
+      const statuses = [
+        "Order Confirmed",
+        "Designing & Artwork",
+        "Handcrafting in Progress",
+        "Quality Check & Packed",
+        "Shipped"
+      ];
 
-        card.innerHTML = `
-          <!-- Order Header Bar -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-bordercustom gap-2">
-            <div class="flex items-center gap-3">
-              <span class="font-mono text-base font-bold text-gold">#${order.id}</span>
-              <span class="text-xs text-taupe">• Placed: ${order.date}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                order.payment.mode === 'prepaid' 
-                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' 
-                  : 'bg-amber-100 text-amber-900 border border-amber-200'
-              }">
-                ${order.payment.mode === 'prepaid' ? '100% Online Prepaid' : 'Partial COD (30% Adv)'}
-              </span>
-              <span class="text-xs font-mono font-bold text-charcoal">₹${order.payment.total}</span>
-            </div>
-          </div>
+      wrap.innerHTML = list.map(o => {
+        const cleanPhone = String(o.phone || "").replace(/[^0-9]/g, "");
+        const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        const waHref = `https://wa.me/${waPhone}?text=` + encodeURIComponent(`Assalamu Alaikum ${o.customerName}, aapke Razacustomcraft Order #${o.orderId} ka update: ${o.status}`);
 
-          <!-- Order Body: Customer & Customization Details -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
-            <!-- Left: Customer & Address -->
-            <div class="text-xs space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-semibold text-charcoal text-sm">${order.customer.name}</span>
-                <a href="${waLink}" target="_blank" class="inline-flex items-center gap-1 text-[11px] text-emerald-800 hover:text-emerald-900 font-medium bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.97.53 2.015.828 3.09.828 3.181 0 5.767-2.586 5.767-5.766.001-3.182-2.585-5.77-5.767-5.774zm7.397 5.769c-.002 4.075-3.321 7.395-7.396 7.395-1.294 0-2.518-.337-3.585-.929l-4.447 1.167 1.187-4.341c-.675-1.125-1.03-2.427-1.03-3.764.002-4.076 3.323-7.396 7.398-7.396 4.076 0 7.397 3.321 7.397 7.396z"/></svg>
-                  <span>Chat on WhatsApp</span>
-                </a>
-              </div>
-              <p class="text-taupe leading-relaxed"><strong class="text-charcoal">Delivery Address:</strong> ${order.customer.address}</p>
-              <div class="p-2.5 bg-white/70 rounded-lg border border-bordercustom text-[11px]">
-                <div class="flex justify-between">
-                  <span>Online Advance Paid:</span>
-                  <strong class="text-emerald-700">₹${order.payment.paid} PAID</strong>
-                </div>
-                <div class="flex justify-between mt-1">
-                  <span>Balance Due on Delivery:</span>
-                  <strong class="${order.payment.due > 0 ? 'text-amber-800 font-bold' : 'text-taupe'}">₹${order.payment.due}</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Item & Bespoke Customization -->
-            <div class="text-xs space-y-2">
-              <span class="font-semibold text-charcoal">Personalized Keepsake Details:</span>
-              <div class="space-y-2">
-                ${order.items.map(item => `
-                  <div class="p-3 bg-white rounded-xl border border-bordercustom">
-                    <div class="flex justify-between font-semibold text-charcoal">
-                      <span>${item.title}</span>
-                      <span>Qty: ${item.qty}</span>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 mt-2">
-                      ${item.model ? `<span class="bg-cream border border-bordercustom px-2 py-0.5 rounded text-[10px]">Model: <strong>${item.model}</strong></span>` : ''}
-                      ${item.color ? `<span class="bg-cream border border-bordercustom px-2 py-0.5 rounded text-[10px]">Palette: <strong>${item.color}</strong></span>` : ''}
-                      ${item.name ? `<span class="bg-cream border border-bordercustom px-2 py-0.5 rounded text-[10px]">Name: <strong>${item.name}</strong></span>` : ''}
-                      ${item.names ? `<span class="bg-cream border border-bordercustom px-2 py-0.5 rounded text-[10px]">Couple: <strong>${item.names}</strong></span>` : ''}
-                      ${item.date ? `<span class="bg-cream border border-bordercustom px-2 py-0.5 rounded text-[10px]">Date: <strong>${item.date}</strong></span>` : ''}
-                      ${item.size ? `<span class="bg-cream border border-bordercustom px-2 py-0.5 rounded text-[10px]">Size: <strong>${item.size}</strong></span>` : ''}
-                      ${item.addons ? item.addons.map(a => `<span class="bg-gold/10 text-gold border border-gold/20 px-2 py-0.5 rounded text-[10px]">${a}</span>`).join('') : ''}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom: Status & Courier Updater Form -->
-          <div class="pt-4 border-t border-bordercustom bg-white/50 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 p-4 rounded-b-2xl">
-            <form onsubmit="updateOrderStatus(event, '${order.id}')" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        return `
+          <div class="order-card">
+            <div class="order-top">
               <div>
-                <label class="block text-[11px] font-semibold text-charcoal mb-1">Crafting Stage / Status</label>
-                <select id="status-select-${order.id}" class="w-full px-2.5 py-1.5 bg-white border border-bordercustom rounded-lg text-xs font-medium outline-none focus:border-gold">
-                  <option value="Order Confirmed" ${order.status === 'Order Confirmed' ? 'selected' : ''}>1. Order Confirmed</option>
-                  <option value="Designing & Artwork" ${order.status === 'Designing & Artwork' ? 'selected' : ''}>2. Designing & Artwork</option>
-                  <option value="Handcrafting in Progress" ${order.status === 'Handcrafting in Progress' ? 'selected' : ''}>3. Handcrafting in Progress</option>
-                  <option value="Quality Check & Packed" ${order.status === 'Quality Check & Packed' ? 'selected' : ''}>4. Quality Check & Packed</option>
-                  <option value="Shipped" ${order.status === 'Shipped' ? 'selected' : ''}>5. Shipped</option>
+                <strong style="font-size:15px; color:var(--gold-dark);">#${esc(o.orderId)}</strong>
+                <span class="pill pill-dark">${esc(o.date || "")}</span>
+                <div style="font-size:13px; font-weight:700; margin-top:3px;">${esc(o.customerName)} • ${esc(o.phone)}</div>
+                <div style="font-size:12px; color:var(--muted);">${esc(o.address)}</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="pill pill-gold">${esc(o.paymentMode)}</span>
+                <div style="font-size:12px; margin-top:4px;">
+                  Total: <strong>₹${o.totalAmount}</strong> |
+                  Paid: <strong style="color:var(--green);">₹${o.paidOnline}</strong> |
+                  COD Due: <strong style="color:var(--red);">₹${o.balanceCod}</strong>
+                </div>
+                <a href="${waHref}" target="_blank" class="btn btn-outline btn-sm" style="margin-top:6px;">WhatsApp Customer</a>
+              </div>
+            </div>
+
+            <div class="order-items-box">${esc(o.itemsSummary || "No item summary")}${o.note ? "\n\nNote: " + esc(o.note) : ""}</div>
+
+            <div class="order-update-bar">
+              <div>
+                <label class="label">Order Status</label>
+                <select class="select" id="st-${esc(o.orderId)}">
+                  ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join("")}
                 </select>
               </div>
-
               <div>
-                <label class="block text-[11px] font-semibold text-charcoal mb-1">Courier Partner</label>
-                <input type="text" id="courier-name-${order.id}" value="${order.courier?.name || ''}"
-                  class="w-full px-2.5 py-1.5 bg-white border border-bordercustom rounded-lg text-xs outline-none focus:border-gold"
-                  placeholder="e.g., Delhivery Express / Shiprocket">
+                <label class="label">Courier Partner</label>
+                <input type="text" class="input" id="cr-${esc(o.orderId)}" value="${esc(o.courierName || "")}" placeholder="Delhivery / Shiprocket / India Post" />
               </div>
-
               <div>
-                <label class="block text-[11px] font-semibold text-charcoal mb-1">AWB Tracking #</label>
-                <input type="text" id="courier-awb-${order.id}" value="${order.courier?.awb || ''}"
-                  class="w-full px-2.5 py-1.5 bg-white border border-bordercustom rounded-lg text-xs font-mono outline-none focus:border-gold"
-                  placeholder="e.g., DEL749201948">
+                <label class="label">AWB Tracking No.</label>
+                <input type="text" class="input" id="awb-${esc(o.orderId)}" value="${esc(o.awbNumber || "")}" placeholder="Tracking number" />
               </div>
-
-              <div>
-                <button type="submit" class="w-full py-2 bg-gold hover:bg-gold-hover text-white text-xs font-semibold rounded-lg shadow transition flex items-center justify-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                  <span>Update & Sync</span>
-                </button>
-              </div>
-            </form>
+              <button type="button" class="btn btn-gold" onclick="syncOrderStatus('${esc(o.orderId)}', this)">Update Live</button>
+            </div>
           </div>
         `;
-
-        ordersListContainer.appendChild(card);
-      });
+      }).join("");
     }
 
-    // Status filter pill clicks
-    document.querySelectorAll('.order-filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        currentOrderFilter = pill.getAttribute('data-order-filter');
-        document.querySelectorAll('.order-filter-pill').forEach(p => {
-          p.classList.remove('bg-charcoal', 'text-cream');
-          p.classList.add('bg-ivory', 'text-taupe', 'border', 'border-bordercustom');
+    async function syncOrderStatus(orderId, btnEl) {
+      const webhook = (STORE.settings && STORE.settings.googleSheetWebhookUrl) || "";
+      const pin = getGitHubCfg().pin;
+      const status = document.getElementById("st-" + orderId).value;
+      const courierName = document.getElementById("cr-" + orderId).value.trim();
+      const awbNumber = document.getElementById("awb-" + orderId).value.trim();
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Saving...";
+
+      try {
+        const res = await fetch(webhook, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "updateStatus",
+            pin,
+            orderId,
+            status,
+            courierName,
+            awbNumber
+          })
         });
-        pill.classList.add('bg-charcoal', 'text-cream');
-        pill.classList.remove('bg-ivory', 'text-taupe', 'border', 'border-bordercustom');
-        renderOrdersList();
-      });
-    });
-
-    window.updateOrderStatus = function(e, orderId) {
-      e.preventDefault();
-      const orders = getStoredOrders();
-      const order = orders.find(o => o.id === orderId);
-      if (!order) return;
-
-      const newStatus = document.getElementById(`status-select-${orderId}`).value;
-      const courierName = document.getElementById(`courier-name-${orderId}`).value.trim();
-      const courierAwb = document.getElementById(`courier-awb-${orderId}`).value.trim();
-
-      order.status = newStatus;
-      order.courier = {
-        name: courierName || "Delhivery / Shiprocket",
-        awb: courierAwb
-      };
-
-      saveStoredOrders(orders);
-      renderOrdersList();
-      showToast("Order Updated", `Order #${orderId} set to "${newStatus}" & synced.`);
-
-      // Optional webhook push if Google Apps Script URL exists
-      const settings = getStoredSettings();
-      if (settings.sheetWebhookUrl) {
-        try {
-          fetch(settings.sheetWebhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'update_status', orderId, status: newStatus, courier: order.courier })
-          });
-        } catch(err) { console.warn("Sheet push failed:", err); }
+        const data = await res.json();
+        if (data && data.success) {
+          const item = LIVE_ORDERS.find(x => x.orderId === orderId);
+          if (item) { item.status = status; item.courierName = courierName; item.awbNumber = awbNumber; }
+          showToast(`Order #${orderId} updated to ${status}`);
+        } else {
+          showToast(data.message || "Update failed");
+        }
+      } catch (err) {
+        showToast("Network error while updating status");
       }
-    };
 
-    document.getElementById('refresh-orders-btn').addEventListener('click', () => {
-      renderOrdersList();
-      updateKpis();
-      showToast("Refreshed", "Orders reloaded from local workspace database.");
-    });
-
-    document.getElementById('load-sample-order-btn').addEventListener('click', () => {
-      const orders = getStoredOrders();
-      const randomId = "RCC-" + Math.floor(1000 + Math.random() * 9000);
-      const newOrder = {
-        id: randomId,
-        date: new Date().toLocaleString(),
-        customer: {
-          name: "Arman Sheikh",
-          phone: "919924512345",
-          email: "arman@example.com",
-          address: "Flat 402, Al-Madina Heights, Modasa, Gujarat — 383315"
-        },
-        items: [
-          {
-            title: "Golden Monogram & Ivory Pearl Case",
-            model: "Samsung S24 Ultra",
-            color: "Champagne Gold",
-            name: "A.S.",
-            addons: ["Priority Express Artisan Crafting (+₹250)"],
-            price: 1049,
-            qty: 1
-          }
-        ],
-        payment: {
-          mode: "partial_cod",
-          total: 1128,
-          paid: 338,
-          due: 790
-        },
-        status: "Order Confirmed",
-        courier: { name: "", awb: "" }
-      };
-
-      orders.unshift(newOrder);
-      saveStoredOrders(orders);
-      renderOrdersList();
-      showToast("Test Order Created", `New sample order #${randomId} added for preview`);
-    });
-
-    // =========================================================================
-    // 3. COUPONS & BANNER LOGIC
-    // =========================================================================
-    const announcementInput = document.getElementById('announcement-input');
-    const announcementPreview = document.getElementById('announcement-preview-text');
-    const announcementForm = document.getElementById('announcement-form');
-    const couponsTableBody = document.getElementById('coupons-table-body');
-    const couponForm = document.getElementById('coupon-form');
-
-    function renderCouponsTable() {
-      const coupons = getStoredCoupons();
-      couponsTableBody.innerHTML = '';
-
-      coupons.forEach((c, idx) => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-white/60 transition";
-        tr.innerHTML = `
-          <td class="py-2.5 px-3">
-            <span class="font-mono font-bold text-gold text-xs bg-gold/10 px-2 py-0.5 rounded border border-gold/20">${c.code}</span>
-          </td>
-          <td class="py-2.5 px-3">
-            ${c.type === 'percent' ? `<span class="font-semibold text-charcoal">${c.value}% Off</span>` : `<span class="font-semibold text-charcoal">Flat ₹${c.value} Off</span>`}
-          </td>
-          <td class="py-2.5 px-3 text-taupe">
-            ${c.minOrder > 0 ? `Orders above ₹${c.minOrder}` : 'No minimum'}
-          </td>
-          <td class="py-2.5 px-3 text-right">
-            <button type="button" onclick="deleteCoupon(${idx})" class="p-1 rounded bg-cream hover:bg-red-100 text-taupe hover:text-red-700 transition" title="Delete Coupon">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            </button>
-          </td>
-        `;
-        couponsTableBody.appendChild(tr);
-      });
+      btnEl.disabled = false;
+      btnEl.textContent = "Update Live";
     }
 
-    announcementInput.addEventListener('input', (e) => {
-      announcementPreview.textContent = e.target.value;
-    });
-
-    announcementForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const settings = getStoredSettings();
-      settings.announcementText = announcementInput.value.trim();
-      saveStoredSettings(settings);
-      showToast("Banner Saved", "Customer announcement header updated.");
-    });
-
-    couponForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const code = document.getElementById('new-coupon-code').value.trim().toUpperCase();
-      const type = document.getElementById('new-coupon-type').value;
-      const value = Number(document.getElementById('new-coupon-value').value);
-      const minOrder = Number(document.getElementById('new-coupon-min').value) || 0;
-
-      const coupons = getStoredCoupons();
-      if (coupons.some(c => c.code === code)) {
-        alert("Coupon code already exists!");
+    function renderCustomRequestsList() {
+      const wrap = document.getElementById("admin-custom-list");
+      if (!CUSTOM_REQUESTS.length) {
+        wrap.innerHTML = `<div class="notice-box">Abhi koi custom photo request nahi aayi hai.</div>`;
         return;
       }
-
-      coupons.push({ code, type, value, minOrder });
-      saveStoredCoupons(coupons);
-      renderCouponsTable();
-      couponForm.reset();
-      showToast("Coupon Added", `Promo code "${code}" is now active in cart & checkout`);
-    });
-
-    window.deleteCoupon = function(idx) {
-      const coupons = getStoredCoupons();
-      const removed = coupons.splice(idx, 1);
-      saveStoredCoupons(coupons);
-      renderCouponsTable();
-      showToast("Coupon Removed", `Coupon ${removed[0]?.code} deleted`);
-    };
-
-    // =========================================================================
-    // 4. SETTINGS & GITHUB CONTENTS API SYNC ENGINE
-    // =========================================================================
-    const settingsForm = document.getElementById('settings-form');
-
-    function populateSettingsUI() {
-      const s = getStoredSettings();
-      document.getElementById('gh-owner').value = s.githubOwner || "tousifraza9";
-      document.getElementById('gh-repo').value = s.githubRepo || "razacustomcraft";
-      document.getElementById('gh-branch').value = s.githubBranch || "main";
-      document.getElementById('gh-path').value = s.githubPath || "data/products.json";
-      document.getElementById('gh-token').value = s.githubToken || "";
-
-      document.getElementById('set-rzp-key').value = s.razorpayKey || "";
-      document.getElementById('set-cod-percent').value = s.codAdvancePercent || "30";
-      document.getElementById('set-prepaid-disc').value = s.prepaidDiscount || "50";
-      document.getElementById('set-cod-fee').value = s.codShippingFee || "79";
-      document.getElementById('set-admin-pin').value = s.adminPin || "7860";
-
-      document.getElementById('set-whatsapp').value = s.whatsappNumber || "917434836941";
-      document.getElementById('set-sheet-url').value = s.sheetWebhookUrl || "";
-      document.getElementById('set-tg-token').value = s.telegramBotToken || "";
-      document.getElementById('set-tg-chat').value = s.telegramChatId || "";
-
-      announcementInput.value = s.announcementText || DEFAULT_SETTINGS.announcementText;
-      announcementPreview.textContent = announcementInput.value;
+      wrap.innerHTML = CUSTOM_REQUESTS.map(r => {
+        const cleanPhone = String(r.phone || "").replace(/[^0-9]/g, "");
+        const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        const waHref = `https://wa.me/${waPhone}?text=` + encodeURIComponent(
+          `Assalamu Alaikum ${r.customerName}, humne aapki Custom Design Request (${r.requestId}) check kar li hai. Ji haan, yeh design ban sakta hai! Is ki price ₹___ rahegi.`
+        );
+        return `
+          <div class="order-card">
+            <div class="order-top">
+              <div>
+                <strong style="color:var(--gold-dark);">#${esc(r.requestId)}</strong>
+                <span class="pill pill-gold">${esc(r.category)}</span>
+                <span class="pill pill-dark">${esc(r.date)}</span>
+                <div style="font-size:13px; font-weight:700; margin-top:4px;">${esc(r.customerName)} • ${esc(r.phone)}</div>
+              </div>
+              <a href="${waHref}" target="_blank" class="btn btn-gold btn-sm">Reply &amp; Price on WhatsApp</a>
+            </div>
+            <div style="font-size:13px; color:var(--charcoal);">${esc(r.details)}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:5px;">Photo Status: ${esc(r.hasPhoto)} (Check Telegram for original photo)</div>
+          </div>
+        `;
+      }).join("");
     }
 
-    settingsForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const newSettings = {
-        githubOwner: document.getElementById('gh-owner').value.trim(),
-        githubRepo: document.getElementById('gh-repo').value.trim(),
-        githubBranch: document.getElementById('gh-branch').value.trim(),
-        githubPath: document.getElementById('gh-path').value.trim(),
-        githubToken: document.getElementById('gh-token').value.trim(),
+    // ============================================================
+    // 4. GLOBAL PAYMENT RULES & COUPONS
+    // ============================================================
+    function populatePaymentForm() {
+      const p = (STORE.settings && STORE.settings.payments) || DEFAULT_STORE.settings.payments;
+      document.getElementById("pay-prepaid-on").checked = p.prepaidEnabled !== false;
+      document.getElementById("pay-prepaid-disc").value = p.prepaidDiscount != null ? p.prepaidDiscount : 50;
+      document.getElementById("pay-rzp-key").value = STORE.settings.razorpayKey || "";
+      document.getElementById("pay-partial-on").checked = p.partialCodEnabled !== false;
+      document.getElementById("pay-cod-pct").value = String(p.codAdvancePercent || 30);
+      document.getElementById("pay-cod-fee").value = p.codShippingFee != null ? p.codShippingFee : 79;
+      document.getElementById("pay-fullcod-on").checked = p.fullCodEnabled !== false;
+      document.getElementById("pay-fullcod-fee").value = p.fullCodShippingFee != null ? p.fullCodShippingFee : 99;
+      document.getElementById("pay-wa-order-on").checked = p.whatsappOrderEnabled !== false;
+    }
 
-        razorpayKey: document.getElementById('set-rzp-key').value.trim(),
-        codAdvancePercent: document.getElementById('set-cod-percent').value,
-        prepaidDiscount: document.getElementById('set-prepaid-disc').value,
-        codShippingFee: document.getElementById('set-cod-fee').value,
-        adminPin: document.getElementById('set-admin-pin').value.trim() || "7860",
-
-        whatsappNumber: document.getElementById('set-whatsapp').value.trim(),
-        sheetWebhookUrl: document.getElementById('set-sheet-url').value.trim(),
-        telegramBotToken: document.getElementById('set-tg-token').value.trim(),
-        telegramChatId: document.getElementById('set-tg-chat').value.trim(),
-
-        announcementText: announcementInput.value.trim()
+    function savePaymentSettings() {
+      STORE.settings.razorpayKey = document.getElementById("pay-rzp-key").value.trim();
+      STORE.settings.payments = {
+        prepaidEnabled: document.getElementById("pay-prepaid-on").checked,
+        prepaidDiscount: Number(document.getElementById("pay-prepaid-disc").value) || 0,
+        partialCodEnabled: document.getElementById("pay-partial-on").checked,
+        codAdvancePercent: Number(document.getElementById("pay-cod-pct").value) || 30,
+        codShippingFee: Number(document.getElementById("pay-cod-fee").value) || 0,
+        fullCodEnabled: document.getElementById("pay-fullcod-on").checked,
+        fullCodShippingFee: Number(document.getElementById("pay-fullcod-fee").value) || 0,
+        whatsappOrderEnabled: document.getElementById("pay-wa-order-on").checked
       };
+      markUnsaved(true);
+      showToast("Payment settings updated! Click Publish to GitHub.");
+    }
 
-      saveStoredSettings(newSettings);
-      showToast("Saved", "All configuration parameters stored locally.");
-    });
+    function addCoupon() {
+      const code = document.getElementById("cp-code").value.trim().toUpperCase().replace(/\s+/g, "");
+      const type = document.getElementById("cp-type").value;
+      const value = Number(document.getElementById("cp-val").value);
+      const minOrder = Number(document.getElementById("cp-min").value) || 0;
 
-    document.getElementById('reset-defaults-btn').addEventListener('click', () => {
-      if (confirm("Reset all settings, sample products, and orders back to default?")) {
-        localStorage.removeItem('rcc_products');
-        localStorage.removeItem('rcc_coupons');
-        localStorage.removeItem('rcc_orders');
-        localStorage.removeItem('rcc_settings');
-        initDashboard();
-        showToast("Reset Complete", "Workspace restored to factory configuration.");
+      if (!code || !value || value <= 0) { showToast("Enter valid coupon code & discount value"); return; }
+      STORE.coupons = STORE.coupons.filter(c => c.code.toUpperCase() !== code);
+      STORE.coupons.push({ code, type, value, minOrder });
+
+      document.getElementById("cp-code").value = "";
+      document.getElementById("cp-val").value = "";
+      renderCouponsList();
+      markUnsaved(true);
+      showToast("Coupon added! Click Publish to GitHub.");
+    }
+
+    function deleteCoupon(code) {
+      STORE.coupons = STORE.coupons.filter(c => c.code !== code);
+      renderCouponsList();
+      markUnsaved(true);
+    }
+
+    function renderCouponsList() {
+      const wrap = document.getElementById("admin-coupons-list");
+      if (!STORE.coupons.length) {
+        wrap.innerHTML = `<div style="font-size:12px; color:var(--muted);">No active coupons.</div>`;
+        return;
       }
-    });
+      wrap.innerHTML = STORE.coupons.map(c => `
+        <div class="simple-list-row">
+          <div>
+            <strong>${esc(c.code)}</strong>
+            <span class="pill pill-green">${c.type === 'percent' ? (c.value + '% OFF') : ('₹' + c.value + ' OFF')}</span>
+            <span class="pill pill-dark">Min Order ₹${Number(c.minOrder) || 0}</span>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteCoupon('${esc(c.code)}')">Delete</button>
+        </div>
+      `).join("");
+    }
 
-    // --- GitHub REST API Auto-Publish Implementation ---
-    const ghPublishBtn = document.getElementById('github-publish-btn');
-    const ghSyncIcon = document.getElementById('gh-sync-icon');
-    const ghSyncText = document.getElementById('gh-sync-text');
+    // ============================================================
+    // 5. STORE BANNER & GITHUB API PUBLISH
+    // ============================================================
+    function populateStoreSettingsForm() {
+      const s = STORE.settings || {};
+      document.getElementById("set-ann").value = s.announcementText || "";
+      document.getElementById("set-hero-title").value = s.heroTitle || "";
+      document.getElementById("set-hero-sub").value = s.heroSubtitle || "";
+      document.getElementById("set-hero-img").value = s.heroBannerImage || "";
+      document.getElementById("set-wa").value = s.whatsappNumber || "917434836941";
+      document.getElementById("set-webhook").value = s.googleSheetWebhookUrl || "";
+    }
 
-    // UTF-8 safe base64 encoding
-    function utf8ToBase64(str) {
-      return window.btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (match, p1) {
-        return String.fromCharCode('0x' + p1);
-      }));
+    function saveStoreSettings() {
+      STORE.settings.announcementText = document.getElementById("set-ann").value.trim();
+      STORE.settings.heroTitle = document.getElementById("set-hero-title").value.trim();
+      STORE.settings.heroSubtitle = document.getElementById("set-hero-sub").value.trim();
+      STORE.settings.heroBannerImage = document.getElementById("set-hero-img").value.trim();
+      STORE.settings.whatsappNumber = document.getElementById("set-wa").value.replace(/[^0-9]/g, "") || "917434836941";
+      STORE.settings.googleSheetWebhookUrl = document.getElementById("set-webhook").value.trim();
+      markUnsaved(true);
+      showToast("Store settings saved! Click Publish to GitHub.");
+    }
+
+    function saveGitHubConfig() {
+      const cfg = {
+        owner: document.getElementById("gh-owner").value.trim() || "tousifraza9",
+        repo: document.getElementById("gh-repo").value.trim() || "razacustomcraft",
+        branch: document.getElementById("gh-branch").value.trim() || "main",
+        path: document.getElementById("gh-path").value.trim() || "data/products.json",
+        token: document.getElementById("gh-token").value.trim(),
+        pin: document.getElementById("gh-pin").value.trim() || "7860"
+      };
+      localStorage.setItem("rcc_admin_gh", JSON.stringify(cfg));
+      showToast("GitHub credentials saved safely in this browser!");
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(STORE, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "products.json";
+      a.click();
     }
 
     async function publishToGitHub() {
-      const s = getStoredSettings();
-      const token = s.githubToken || document.getElementById('gh-token').value.trim();
-
-      if (!token) {
-        alert("Please enter a GitHub Personal Access Token (PAT) under the 'GitHub, Payment & Bot API' tab before publishing.");
-        // Switch to settings tab automatically
-        document.querySelector('[data-tab-btn="settings"]').click();
-        document.getElementById('gh-token').focus();
+      // Save latest form values if currently on settings/payments tab
+      const cfg = getGitHubCfg();
+      if (!cfg.token) {
+        switchTab("settings");
+        showToast("Please enter & save your GitHub Token first!");
         return;
       }
 
-      const owner = s.githubOwner || "tousifraza9";
-      const repo = s.githubRepo || "razacustomcraft";
-      const branch = s.githubBranch || "main";
-      const path = s.githubPath || "data/products.json";
+      const btn = document.getElementById("publish-btn");
+      const txt = document.getElementById("publish-btn-text");
+      btn.disabled = true;
+      txt.textContent = "Publishing...";
 
-      // UI state: sync spinning
-      ghSyncIcon.classList.add('animate-spin');
-      ghSyncText.textContent = "Publishing...";
-      ghPublishBtn.disabled = true;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
+      const headers = {
+        "Authorization": "token " + cfg.token,
+        "Accept": "application/vnd.github.v3+json",
+        "Content-Type": "application/json"
+      };
 
       try {
-        // 1. Prepare JSON payload to commit
-        const payloadData = {
-          metadata: {
-            appName: "Razacustomcraft",
-            lastPublished: new Date().toISOString(),
-            publisher: "Razacustomcraft Atelier Portal"
-          },
-          storeConfig: {
-            announcementText: s.announcementText,
-            codAdvancePercent: Number(s.codAdvancePercent),
-            prepaidDiscount: Number(s.prepaidDiscount),
-            codShippingFee: Number(s.codShippingFee),
-            whatsappNumber: s.whatsappNumber,
-            razorpayKey: s.razorpayKey
-          },
-          coupons: getStoredCoupons(),
-          products: getStoredProducts()
-        };
-
-        const jsonString = JSON.stringify(payloadData, null, 2);
-        const base64Content = utf8ToBase64(jsonString);
-
-        // 2. Fetch existing file SHA if already exists
-        const fileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}`;
-        let fileSha = null;
-
-        const checkRes = await fetch(fileUrl, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github.v3+json'
-          }
-        });
-
-        if (checkRes.ok) {
-          const fileData = await checkRes.json();
-          fileSha = fileData.sha;
+        // Step A: Fetch current file SHA (required by GitHub API for updating)
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
         }
 
-        // 3. PUT Commit to GitHub Contents API
-        const putBody = {
-          message: `Update catalog & store config via Razacustomcraft Admin [${new Date().toLocaleDateString()}]`,
-          content: base64Content,
-          branch: branch
+        // Step B: Commit updated UTF-8 JSON
+        const jsonString = JSON.stringify(STORE, null, 2);
+        const body = {
+          message: "Update store catalog & settings via Razacustomcraft Admin",
+          content: utf8ToBase64(jsonString),
+          branch: cfg.branch
         };
-        if (fileSha) {
-          putBody.sha = fileSha;
-        }
+        if (sha) body.sha = sha;
 
-        const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(putBody)
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(body)
         });
 
-        if (!putRes.ok) {
+        if (putRes.ok) {
+          markUnsaved(false);
+          showToast("Published to GitHub! Live store updates in ~30–60 sec.");
+        } else {
           const errData = await putRes.json();
-          throw new Error(errData.message || 'GitHub API returned an error.');
+          showToast("GitHub Error: " + (errData.message || putRes.status));
         }
-
-        showToast("Published to GitHub!", `Committed ${payloadData.products.length} products to ${owner}/${repo}@${branch}:${path}`);
       } catch (err) {
-        console.error("GitHub Sync error:", err);
-        showToast("Publish Failed", err.message, true);
-        alert(`GitHub Publish Failed: ${err.message}\n\nPlease check token permissions or repository settings.`);
-      } finally {
-        ghSyncIcon.classList.remove('animate-spin');
-        ghSyncText.textContent = "Publish to GitHub";
-        ghPublishBtn.disabled = false;
+        showToast("Publish failed. Check internet & GitHub Token.");
       }
+
+      btn.disabled = false;
+      if (hasUnsavedChanges) txt.textContent = "Publish Changes to GitHub*";
+      else txt.textContent = "Publish to GitHub";
     }
 
-    ghPublishBtn.addEventListener('click', publishToGitHub);
-
-    // --- Dashboard Initializer ---
-    function initDashboard() {
-      renderProductsTable();
-      renderOrdersList();
-      renderCouponsTable();
-      populateSettingsUI();
-      updateKpis();
-    }
-
-    // On Load
-    checkAuth();
+    // Auto-unlock if already unlocked in this browser tab session
+    document.addEventListener("DOMContentLoaded", () => {
+      if (sessionStorage.getItem("rcc_admin_unlocked") === "1") {
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("admin-app").classList.remove("hidden");
+        initAdminPanel();
+      }
+    });
   </script>
 </body>
 </html>

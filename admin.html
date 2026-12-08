@@ -25,8 +25,6 @@
       --green-bg: #ecfdf3;
       --red: #b91c1c;
       --red-bg: #fef2f2;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
       --radius: 12px;
       --shadow: 0 4px 16px rgba(26, 24, 21, 0.06);
       --serif: 'Playfair Display', Georgia, serif;
@@ -102,8 +100,25 @@
       align-items: center;
       gap: 8px;
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 18px;
       color: #f3d27a;
+    }
+    .role-badge {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(243, 210, 122, 0.18);
+      color: #f3d27a;
+      border: 1px solid rgba(243, 210, 122, 0.4);
+    }
+    .role-badge.staff {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+      border-color: rgba(255, 255, 255, 0.28);
     }
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -248,6 +263,47 @@
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
 
+    /* Photo Upload Box */
+    .upload-box {
+      border: 1.5px dashed var(--gold);
+      background: var(--gold-light);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .upload-preview-lg {
+      width: 82px;
+      height: 82px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold-border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .upload-placeholder {
+      width: 82px;
+      height: 82px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .upload-status {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 5px;
+      color: var(--muted);
+    }
+    .upload-status.ok { color: var(--green); }
+    .upload-status.err { color: var(--red); }
+
     /* Payment Checkbox Cards */
     .pay-check-grid {
       display: grid;
@@ -371,7 +427,6 @@
     }
     @media (min-width: 768px) { .order-update-bar { grid-template-columns: 1.3fr 1fr 1fr auto; align-items: end; } }
 
-    /* Table */
     .simple-list-row {
       display: flex;
       align-items: center;
@@ -385,7 +440,6 @@
       background: #fff;
     }
 
-    /* Alert Banner */
     .notice-box {
       background: var(--gold-light);
       border: 1px solid var(--gold-border);
@@ -396,7 +450,6 @@
       margin-bottom: 12px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -411,13 +464,15 @@
       z-index: 200;
       display: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      text-align: center;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- 1. ADMIN PIN LOCK SCREEN -->
+  <!-- 1. ADMIN PIN LOCK SCREEN (Supports Owner PIN & Staff PIN) -->
   <section class="login-wrap" id="login-screen">
     <div class="login-card">
       <div class="crown-badge">
@@ -427,13 +482,13 @@
         </svg>
       </div>
       <h1>Razacustomcraft Admin</h1>
-      <p>Private Store Control Panel (Products, Payments, Categories &amp; Tracking)</p>
+      <p>Owner ya Staff PIN daal kar login karein</p>
       <div class="field" style="text-align:left;">
-        <label class="label" for="pin-input">Admin PIN</label>
-        <input type="password" id="pin-input" class="input" placeholder="Enter PIN (default: 7860)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <label class="label" for="pin-input">Enter PIN</label>
+        <input type="password" id="pin-input" class="input" placeholder="Owner / Staff PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
       </div>
-      <button type="button" class="btn btn-gold" style="width:100%; height:44px; margin-top:6px;" onclick="unlockAdmin()">Unlock Dashboard</button>
-      <div id="pin-error" class="hidden" style="color:var(--red); font-size:12px; font-weight:600; margin-top:10px;">Incorrect PIN. Please try again.</div>
+      <button type="button" class="btn btn-gold" style="width:100%; height:44px; margin-top:6px;" onclick="unlockAdmin()">Unlock Panel</button>
+      <div id="pin-error" class="hidden" style="color:var(--red); font-size:12px; font-weight:600; margin-top:10px;">Galat PIN hai. Dobara try karein.</div>
     </div>
   </section>
 
@@ -447,7 +502,8 @@
             <path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="12" cy="4" r="1.4" fill="#f3d27a"/>
           </svg>
-          <span>Razacustomcraft Admin</span>
+          <span>Razacustomcraft</span>
+          <span class="role-badge" id="role-badge">Owner</span>
         </div>
         <div class="top-actions">
           <a href="index.html" target="_blank" class="btn btn-ghost-light">Live Store ↗</a>
@@ -464,10 +520,10 @@
     <nav class="tabs-bar">
       <div class="tabs-inner">
         <button class="tab-btn active" data-tab="products" onclick="switchTab('products')">Products &amp; Stock</button>
-        <button class="tab-btn" data-tab="categories" onclick="switchTab('categories')">Categories</button>
         <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">Orders &amp; Tracking</button>
-        <button class="tab-btn" data-tab="payments" onclick="switchTab('payments')">Payments &amp; Coupons</button>
-        <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">Banner &amp; GitHub API</button>
+        <button class="tab-btn owner-only" data-tab="categories" onclick="switchTab('categories')">Categories</button>
+        <button class="tab-btn owner-only" data-tab="payments" onclick="switchTab('payments')">Payments &amp; Coupons</button>
+        <button class="tab-btn owner-only" data-tab="settings" onclick="switchTab('settings')">Banner &amp; GitHub API</button>
       </div>
     </nav>
 
@@ -493,7 +549,7 @@
       </section>
 
       <!-- =======================================================
-           TAB 1: PRODUCTS & PER-PRODUCT PAYMENT OPTIONS
+           TAB 1: PRODUCTS + 1-CLICK AUTO-WEBP PHOTO UPLOADER
            ======================================================= -->
       <section id="tab-products">
         <div class="card">
@@ -502,6 +558,46 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="resetProductForm()">Clear Form</button>
           </div>
           <input type="hidden" id="p-edit-id" value="" />
+
+          <!-- 1-CLICK PHOTO UPLOADER BOX -->
+          <div class="field">
+            <label class="label">Step 1: Product Photo Upload Karein *</label>
+            <div class="upload-box">
+              <div id="p-img-placeholder" class="upload-placeholder">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </div>
+              <img id="p-img-preview" class="upload-preview-lg hidden" alt="Product Preview" />
+
+              <div style="flex:1; min-width:210px;">
+                <input type="file" id="p-photo-file" accept="image/*" class="hidden" onchange="handleProductPhotoUpload(this)" />
+                <button type="button" class="btn btn-gold" id="p-upload-btn" onclick="document.getElementById('p-photo-file').click()">
+                  📷 Gallery / PC se Photo Upload Karein
+                </button>
+                <div class="upload-status" id="p-upload-status">Photo khud compress ho kar WebP mein GitHub par upload ho jayegi.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="p-image">Image Path / URL (Upload ke baad khud bhar jayega)</label>
+              <input type="text" id="p-image" class="input" placeholder="assets/images/prod_xxxx.webp" oninput="previewProdImg()" />
+            </div>
+            <div class="field" style="display:flex; align-items:flex-end;">
+              <label class="check-card" style="width:100%;">
+                <input type="checkbox" id="p-instock" checked />
+                <div>
+                  <strong>Product In Stock</strong>
+                  <span>Untick karne par store par "Out of Stock" dikhega</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
           <div class="grid-2">
             <div class="field">
               <label class="label" for="p-title">Product Title *</label>
@@ -525,24 +621,6 @@
             <div class="field">
               <label class="label" for="p-badge">Badge Text (Optional)</label>
               <input type="text" id="p-badge" class="input" placeholder="Bestseller / Wedding Special" />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label class="label" for="p-image">Product Image URL (WebP / JPG) *</label>
-              <input type="text" id="p-image" class="input" placeholder="https://... or assets/images/cover1.webp" oninput="previewProdImg()" />
-              <div class="hint">Tip: GitHub repo ke <code>assets/images/</code> mein WebP upload kar ke path likh sakte hain.</div>
-            </div>
-            <div class="field" style="display:flex; align-items:center; gap:12px;">
-              <img id="p-img-preview" class="prod-thumb hidden" alt="Preview" />
-              <label class="check-card" style="flex:1;">
-                <input type="checkbox" id="p-instock" checked />
-                <div>
-                  <strong>Product In Stock</strong>
-                  <span>Untick karne par "Out of Stock" dikhega</span>
-                </div>
-              </label>
             </div>
           </div>
 
@@ -595,43 +673,7 @@
       </section>
 
       <!-- =======================================================
-           TAB 2: CATEGORIES MANAGER
-           ======================================================= -->
-      <section id="tab-categories" class="hidden">
-        <div class="card">
-          <div class="card-head">
-            <h2>Add New Category</h2>
-          </div>
-          <div class="grid-3">
-            <div class="field">
-              <label class="label" for="cat-name">Category Name *</label>
-              <input type="text" id="cat-name" class="input" placeholder="e.g. Resin Keychains" />
-            </div>
-            <div class="field">
-              <label class="label" for="cat-id">Category Slug / ID (Auto if blank)</label>
-              <input type="text" id="cat-id" class="input" placeholder="e.g. keychains" />
-            </div>
-            <div class="field">
-              <label class="label" for="cat-type">Customization Form Style</label>
-              <select id="cat-type" class="select">
-                <option value="cover">Mobile Cover (Phone Model + Name/Note)</option>
-                <option value="frame">Shaadi Card / Frame / Gift (Names &amp; Date + Note)</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="addCategory()">Add Category</button>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>Active Store Categories</h2>
-          </div>
-          <div id="admin-categories-list"></div>
-        </div>
-      </section>
-
-      <!-- =======================================================
-           TAB 3: LIVE ORDERS, TRACKING & CUSTOM PHOTO REQUESTS
+           TAB 2: LIVE ORDERS, TRACKING & CUSTOM PHOTO REQUESTS
            ======================================================= -->
       <section id="tab-orders" class="hidden">
         <div class="card">
@@ -667,16 +709,52 @@
       </section>
 
       <!-- =======================================================
-           TAB 4: GLOBAL PAYMENT CONTROLS & COUPONS
+           TAB 3 (OWNER ONLY): CATEGORIES MANAGER
            ======================================================= -->
-      <section id="tab-payments" class="hidden">
+      <section id="tab-categories" class="hidden owner-only">
+        <div class="card">
+          <div class="card-head">
+            <h2>Add New Category</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label class="label" for="cat-name">Category Name *</label>
+              <input type="text" id="cat-name" class="input" placeholder="e.g. Resin Keychains" />
+            </div>
+            <div class="field">
+              <label class="label" for="cat-id">Category Slug / ID (Auto if blank)</label>
+              <input type="text" id="cat-id" class="input" placeholder="e.g. keychains" />
+            </div>
+            <div class="field">
+              <label class="label" for="cat-type">Customization Form Style</label>
+              <select id="cat-type" class="select">
+                <option value="cover">Mobile Cover (Phone Model + Name/Note)</option>
+                <option value="frame">Shaadi Card / Frame / Gift (Names &amp; Date + Note)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="addCategory()">Add Category</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Active Store Categories</h2>
+          </div>
+          <div id="admin-categories-list"></div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           TAB 4 (OWNER ONLY): GLOBAL PAYMENT CONTROLS & COUPONS
+           ======================================================= -->
+      <section id="tab-payments" class="hidden owner-only">
         <div class="card">
           <div class="card-head">
             <h2>Global Payment Options Control</h2>
             <button type="button" class="btn btn-gold btn-sm" onclick="savePaymentSettings()">Save Payment Rules</button>
           </div>
           <div class="notice-box">
-            Yahan se aap poori website par koi bhi payment method ON/OFF kar sakte hain. Har product ke apne payment checkboxes (Products tab) ke saath mil kar yeh checkout par kaam karta hai.
+            Yahan se aap poori website par koi bhi payment method ON/OFF kar sakte hain. Har product ke apne payment checkboxes ke saath mil kar yeh checkout par kaam karta hai.
           </div>
 
           <div class="toggle-row">
@@ -744,7 +822,6 @@
           <button type="button" class="btn btn-gold" onclick="savePaymentSettings()">Save Payment Rules</button>
         </div>
 
-        <!-- Coupons Manager -->
         <div class="card">
           <div class="card-head">
             <h2>Coupon Code Manager</h2>
@@ -780,9 +857,9 @@
       </section>
 
       <!-- =======================================================
-           TAB 5: BANNER, STORE INFO & GITHUB API SETUP
+           TAB 5 (OWNER ONLY): BANNER, PINS & GITHUB API SETUP
            ======================================================= -->
-      <section id="tab-settings" class="hidden">
+      <section id="tab-settings" class="hidden owner-only">
         <div class="card">
           <div class="card-head">
             <h2>Store Banner &amp; Contact Settings</h2>
@@ -802,31 +879,36 @@
               <input type="text" id="set-hero-sub" class="input" />
             </div>
           </div>
+
           <div class="grid-2">
             <div class="field">
-              <label class="label" for="set-hero-img">Custom Promo Banner Image URL (Optional)</label>
-              <input type="text" id="set-hero-img" class="input" placeholder="Leave blank for Royal Gold text banner" />
-              <div class="hint">Agar aap Canva se banaya hua banner lagana chahein to uska URL yahan dalein.</div>
+              <label class="label" for="set-hero-img">Custom Promo Banner Image (Optional)</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="set-hero-img" class="input" placeholder="Leave blank for Royal Gold text banner" />
+                <input type="file" id="banner-photo-file" accept="image/*" class="hidden" onchange="handleBannerPhotoUpload(this)" />
+                <button type="button" class="btn btn-outline btn-sm" id="banner-upload-btn" style="white-space:nowrap;" onclick="document.getElementById('banner-photo-file').click()">Upload</button>
+              </div>
+              <div class="hint" id="banner-upload-status">Canva se banaya hua banner seedha WebP mein upload kar sakte hain.</div>
             </div>
             <div class="field">
               <label class="label" for="set-wa">WhatsApp Business Number (with 91)</label>
               <input type="text" id="set-wa" class="input" placeholder="917434836941" />
             </div>
           </div>
+
           <div class="field">
             <label class="label" for="set-webhook">Google Apps Script Web App URL (/exec)</label>
             <input type="text" id="set-webhook" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
-            <div class="hint">Yeh URL Orders, Custom Photo Requests aur Live Tracking sab ko Google Sheet &amp; Telegram se jodta hai.</div>
           </div>
           <button type="button" class="btn btn-gold" onclick="saveStoreSettings()">Save Store Info</button>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h2>GitHub Auto-Publish API (Stored Privately in Your Browser)</h2>
+            <h2>GitHub API &amp; Owner/Staff PINs (Stored Privately in Browser)</h2>
           </div>
           <div class="notice-box">
-            <strong>Security:</strong> Aapka GitHub Token sirf aapke is browser mein save hota hai, kabhi <code>products.json</code> mein upload nahi hota.
+            <strong>Staff Device Setup:</strong> Jis phone/PC par aap apne operator ko kaam dena chahte hain, wahan ek baar Owner PIN se login kar ke yeh GitHub Token aur Staff PIN save karein, phir <strong>Lock</strong> kar dein. Uske baad operator sirf Staff PIN se login karega aur usko yeh tab bilkul nahi dikhega.
           </div>
           <div class="grid-2">
             <div class="field">
@@ -838,7 +920,7 @@
               <input type="text" id="gh-repo" class="input" value="razacustomcraft" />
             </div>
           </div>
-          <div class="grid-3">
+          <div class="grid-2">
             <div class="field">
               <label class="label" for="gh-branch">Branch</label>
               <input type="text" id="gh-branch" class="input" value="main" />
@@ -847,9 +929,15 @@
               <label class="label" for="gh-path">Database File Path</label>
               <input type="text" id="gh-path" class="input" value="data/products.json" />
             </div>
+          </div>
+          <div class="grid-2">
             <div class="field">
-              <label class="label" for="gh-pin">Admin PIN (Match Code.gs)</label>
+              <label class="label" for="gh-pin">Owner PIN (Full Control — Match Code.gs)</label>
               <input type="text" id="gh-pin" class="input" value="7860" />
+            </div>
+            <div class="field">
+              <label class="label" for="gh-staff-pin">Staff PIN (Only Products &amp; Orders — Blank = Off)</label>
+              <input type="text" id="gh-staff-pin" class="input" value="1234" placeholder="e.g. 1234" />
             </div>
           </div>
           <div class="field">
@@ -857,7 +945,7 @@
             <input type="password" id="gh-token" class="input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="btn btn-dark" onclick="saveGitHubConfig()">Save GitHub Credentials Locally</button>
+            <button type="button" class="btn btn-dark" onclick="saveGitHubConfig()">Save Credentials &amp; PINs Locally</button>
             <button type="button" class="btn btn-outline" onclick="downloadJsonBackup()">Download products.json Backup</button>
             <button type="button" class="btn btn-outline" onclick="loadStoreDataFromSource()">↻ Reload Data from GitHub</button>
           </div>
@@ -870,7 +958,8 @@
 
   <script>
     /* ============================================================
-       RAZACUSTOMCRAFT ADMIN ENGINE (Pure JS + GitHub REST API)
+       RAZACUSTOMCRAFT ADMIN ENGINE
+       Includes: 1-Click Auto-WebP GitHub Photo Upload + Owner/Staff Roles
        ============================================================ */
     const DEFAULT_STORE = {
       settings: {
@@ -910,6 +999,8 @@
     let CUSTOM_REQUESTS = [];
     let activeOrderFilter = "All";
     let hasUnsavedChanges = false;
+    let CURRENT_ROLE = "owner"; // "owner" | "staff"
+    const LOCAL_IMG_PREVIEWS = {}; // Instant preview cache during GitHub Pages 30-60s deploy
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -924,14 +1015,14 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window._t);
-      window._t = setTimeout(() => t.classList.remove("show"), 2800);
+      window._t = setTimeout(() => t.classList.remove("show"), 3200);
     }
 
     function markUnsaved(flag) {
       hasUnsavedChanges = flag;
       const btn = document.getElementById("publish-btn");
       btn.classList.toggle("has-unsaved", flag);
-      document.getElementById("publish-btn-text").textContent = flag ? "Publish Changes to GitHub*" : "Publish to GitHub";
+      document.getElementById("publish-btn-text").textContent = flag ? "Publish Changes*" : "Publish to GitHub";
     }
 
     function getGitHubCfg() {
@@ -943,14 +1034,22 @@
           branch: saved.branch || "main",
           path: saved.path || "data/products.json",
           token: saved.token || "",
-          pin: saved.pin || "7860"
+          pin: saved.pin || "7860",
+          staffPin: saved.staffPin !== undefined ? saved.staffPin : "1234"
         };
       } catch (e) {
-        return { owner: "tousifraza9", repo: "razacustomcraft", branch: "main", path: "data/products.json", token: "", pin: "7860" };
+        return {
+          owner: "tousifraza9",
+          repo: "razacustomcraft",
+          branch: "main",
+          path: "data/products.json",
+          token: "",
+          pin: "7860",
+          staffPin: "1234"
+        };
       }
     }
 
-    // UTF-8 safe Base64 helpers (handles ₹ and Urdu text cleanly)
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
@@ -965,29 +1064,56 @@
     }
 
     // ============================================================
-    // PIN AUTHENTICATION
+    // 2-LEVEL PIN AUTHENTICATION (Owner vs Staff)
     // ============================================================
     function unlockAdmin() {
       const entered = (document.getElementById("pin-input").value || "").trim();
       const cfg = getGitHubCfg();
-      if (entered === cfg.pin) {
-        sessionStorage.setItem("rcc_admin_unlocked", "1");
+      let matchedRole = null;
+
+      if (entered && entered === cfg.pin) {
+        matchedRole = "owner";
+      } else if (entered && cfg.staffPin && entered === cfg.staffPin) {
+        matchedRole = "staff";
+      }
+
+      if (matchedRole) {
+        CURRENT_ROLE = matchedRole;
+        sessionStorage.setItem("rcc_admin_role", matchedRole);
+        document.getElementById("pin-error").classList.add("hidden");
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("admin-app").classList.remove("hidden");
+        applyRolePermissions();
         initAdminPanel();
       } else {
         document.getElementById("pin-error").classList.remove("hidden");
       }
     }
 
+    function applyRolePermissions() {
+      const isOwner = CURRENT_ROLE === "owner";
+      const badge = document.getElementById("role-badge");
+      badge.textContent = isOwner ? "Owner" : "Staff";
+      badge.classList.toggle("staff", !isOwner);
+
+      document.querySelectorAll(".owner-only").forEach(el => {
+        el.classList.toggle("hidden", !isOwner);
+      });
+      switchTab("products");
+    }
+
     function lockAdmin() {
-      sessionStorage.removeItem("rcc_admin_unlocked");
+      sessionStorage.removeItem("rcc_admin_role");
       location.reload();
     }
 
     function switchTab(tabName) {
-      ["products", "categories", "orders", "payments", "settings"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+      if (CURRENT_ROLE !== "owner" && ["categories", "payments", "settings"].includes(tabName)) {
+        tabName = "products";
+      }
+      ["products", "orders", "categories", "payments", "settings"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tabName);
       });
       document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
@@ -998,7 +1124,153 @@
     }
 
     // ============================================================
-    // INITIALIZE & LOAD LIVE DATA (GitHub API first, then local JSON)
+    // 1-CLICK AUTO-WEBP COMPRESSION & DIRECT GITHUB IMAGE UPLOAD
+    // ============================================================
+    function compressImageFile(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file"));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let dataUrl = canvas.toDataURL("image/webp", quality);
+            let ext = "webp";
+            if (!dataUrl.startsWith("data:image/webp")) {
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+              ext = "jpg";
+            }
+            const base64 = dataUrl.split(",")[1];
+            const kb = Math.round((base64.length * 3) / 4 / 1024);
+            resolve({ dataUrl, base64, ext, kb });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageToGitHubRepo(file, prefix, maxDim) {
+      const cfg = getGitHubCfg();
+      if (!cfg.token) {
+        throw new Error(
+          CURRENT_ROLE === "owner"
+            ? "Pehle 'Banner & GitHub API' tab mein GitHub Token save karein."
+            : "GitHub Token set nahi hai. Owner se ek baar device setup karwayein."
+        );
+      }
+
+      const compressed = await compressImageFile(file, maxDim, 0.80);
+      const fileName = `${prefix}_${Date.now()}.${compressed.ext}`;
+      const relPath = `assets/images/${fileName}`;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${relPath}`;
+
+      const res = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          "Authorization": "token " + cfg.token,
+          "Accept": "application/vnd.github.v3+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: `Upload ${fileName} via Razacustomcraft Admin`,
+          content: compressed.base64,
+          branch: cfg.branch
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || ("GitHub upload error " + res.status));
+      }
+
+      LOCAL_IMG_PREVIEWS[relPath] = compressed.dataUrl;
+      return { relPath, dataUrl: compressed.dataUrl, kb: compressed.kb, ext: compressed.ext.toUpperCase() };
+    }
+
+    async function handleProductPhotoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const btn = document.getElementById("p-upload-btn");
+      const status = document.getElementById("p-upload-status");
+      btn.disabled = true;
+      btn.textContent = "Uploading Photo...";
+      status.className = "upload-status";
+      status.textContent = "Photo compress aur GitHub par upload ho rahi hai...";
+
+      try {
+        const result = await uploadImageToGitHubRepo(file, "prod", 900);
+        document.getElementById("p-image").value = result.relPath;
+        showProductPreviewImage(result.dataUrl);
+        status.className = "upload-status ok";
+        status.textContent = `✓ Uploaded! (${result.kb} KB ${result.ext}) — Ab baaki details bhar kar Save Product dabayein.`;
+        showToast("Photo uploaded to GitHub!");
+      } catch (err) {
+        status.className = "upload-status err";
+        status.textContent = "Upload fail: " + err.message;
+        showToast(err.message);
+      }
+
+      input.value = "";
+      btn.disabled = false;
+      btn.textContent = "📷 Gallery / PC se Photo Upload Karein";
+    }
+
+    async function handleBannerPhotoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const btn = document.getElementById("banner-upload-btn");
+      const status = document.getElementById("banner-upload-status");
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      try {
+        const result = await uploadImageToGitHubRepo(file, "banner", 1400);
+        document.getElementById("set-hero-img").value = result.relPath;
+        status.style.color = "var(--green)";
+        status.textContent = `✓ Banner uploaded (${result.kb} KB ${result.ext}). Save Store Info & Publish dabayein.`;
+        showToast("Banner photo uploaded!");
+      } catch (err) {
+        status.style.color = "var(--red)";
+        status.textContent = "Upload fail: " + err.message;
+        showToast(err.message);
+      }
+
+      input.value = "";
+      btn.disabled = false;
+      btn.textContent = "Upload";
+    }
+
+    function showProductPreviewImage(src) {
+      const img = document.getElementById("p-img-preview");
+      const ph = document.getElementById("p-img-placeholder");
+      if (src) {
+        img.src = LOCAL_IMG_PREVIEWS[src] || src;
+        img.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+    }
+
+    // ============================================================
+    // INITIALIZE & LOAD LIVE DATA
     // ============================================================
     async function initAdminPanel() {
       populateGitHubForm();
@@ -1013,13 +1285,13 @@
       document.getElementById("gh-path").value = cfg.path;
       document.getElementById("gh-token").value = cfg.token;
       document.getElementById("gh-pin").value = cfg.pin;
+      document.getElementById("gh-staff-pin").value = cfg.staffPin;
     }
 
     async function loadStoreDataFromSource() {
       const cfg = getGitHubCfg();
       let loaded = null;
 
-      // 1. If GitHub token exists, fetch directly from GitHub API (zero cache delay!)
       if (cfg.token) {
         try {
           const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
@@ -1038,7 +1310,6 @@
         } catch (e) {}
       }
 
-      // 2. Fallback: fetch relative data/products.json
       if (!loaded) {
         try {
           const res = await fetch("data/products.json?v=" + Date.now(), { cache: "no-store" });
@@ -1090,13 +1361,7 @@
 
     function previewProdImg() {
       const url = document.getElementById("p-image").value.trim();
-      const img = document.getElementById("p-img-preview");
-      if (url) {
-        img.src = url;
-        img.classList.remove("hidden");
-      } else {
-        img.classList.add("hidden");
-      }
+      showProductPreviewImage(url);
     }
 
     function resetProductForm() {
@@ -1112,7 +1377,9 @@
       document.getElementById("p-pay-prepaid").checked = true;
       document.getElementById("p-pay-partial").checked = true;
       document.getElementById("p-pay-fullcod").checked = false;
-      document.getElementById("p-img-preview").classList.add("hidden");
+      document.getElementById("p-upload-status").className = "upload-status";
+      document.getElementById("p-upload-status").textContent = "Photo khud compress ho kar WebP mein GitHub par upload ho jayegi.";
+      showProductPreviewImage("");
     }
 
     function saveProduct() {
@@ -1130,11 +1397,11 @@
       const payPartial = document.getElementById("p-pay-partial").checked;
       const payFullCod = document.getElementById("p-pay-fullcod").checked;
 
-      if (!title) { showToast("Product title is required"); return; }
-      if (!price || price <= 0) { showToast("Valid selling price is required"); return; }
-      if (!image) { showToast("Product image URL is required"); return; }
+      if (!image) { showToast("Pehle product ki photo upload karein"); return; }
+      if (!title) { showToast("Product ka naam (Title) likhein"); return; }
+      if (!price || price <= 0) { showToast("Sahi Selling Price dalein"); return; }
       if (!payPrepaid && !payPartial && !payFullCod) {
-        showToast("Select at least 1 payment option for this product!");
+        showToast("Kam se kam 1 payment option tick karein!");
         return;
       }
 
@@ -1166,7 +1433,7 @@
       renderProductsList();
       updateKpis();
       markUnsaved(true);
-      showToast("Product saved! Click 'Publish to GitHub' to make it live.");
+      showToast("Product saved! Upar 'Publish Changes*' dabayein.");
     }
 
     function editProduct(id) {
@@ -1187,7 +1454,7 @@
       document.getElementById("p-pay-prepaid").checked = po.prepaid !== false;
       document.getElementById("p-pay-partial").checked = po.partialCod !== false;
       document.getElementById("p-pay-fullcod").checked = po.fullCod === true;
-      previewProdImg();
+      showProductPreviewImage(p.image || "");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1202,12 +1469,12 @@
     }
 
     function deleteProduct(id) {
-      if (!confirm("Delete this product permanently?")) return;
+      if (!confirm("Is product ko permanently delete karein?")) return;
       STORE.products = STORE.products.filter(x => Number(x.id) !== Number(id));
       renderProductsList();
       updateKpis();
       markUnsaved(true);
-      showToast("Product deleted. Click Publish to GitHub.");
+      showToast("Product deleted. Publish to GitHub dabayein.");
     }
 
     function copyProductLink(id) {
@@ -1223,13 +1490,14 @@
       const list = STORE.products.filter(p => !q || (p.title || "").toLowerCase().includes(q));
 
       if (!list.length) {
-        wrap.innerHTML = `<div style="color:var(--muted); font-size:13px;">No products found. Add your first product above!</div>`;
+        wrap.innerHTML = `<div style="color:var(--muted); font-size:13px;">Koi product nahi mila. Upar se naya product add karein!</div>`;
         return;
       }
 
       wrap.innerHTML = list.map(p => {
         const catObj = STORE.categories.find(c => c.id === p.category);
         const po = p.paymentOptions || { prepaid: true, partialCod: true, fullCod: false };
+        const imgSrc = LOCAL_IMG_PREVIEWS[p.image] || p.image;
         const payBadges = [
           po.prepaid !== false ? `<span class="pill pill-gold">Prepaid</span>` : "",
           po.partialCod !== false ? `<span class="pill pill-gold">Partial COD</span>` : "",
@@ -1238,7 +1506,7 @@
 
         return `
           <div class="prod-item">
-            <img class="prod-thumb" src="${esc(p.image)}" alt="${esc(p.title)}" />
+            <img class="prod-thumb" src="${esc(imgSrc)}" alt="${esc(p.title)}" />
             <div class="prod-info">
               <h4>${esc(p.title)}</h4>
               <div style="font-size:13px; font-weight:700; color:var(--gold-dark); margin-bottom:4px;">
@@ -1262,7 +1530,7 @@
     }
 
     // ============================================================
-    // 2. CATEGORIES MANAGER
+    // 2. CATEGORIES MANAGER (Owner Only)
     // ============================================================
     function addCategory() {
       const name = document.getElementById("cat-name").value.trim();
@@ -1280,7 +1548,7 @@
       renderCategoriesList();
       updateKpis();
       markUnsaved(true);
-      showToast("Category added! Click Publish to GitHub.");
+      showToast("Category added! Publish to GitHub dabayein.");
     }
 
     function deleteCategory(id) {
@@ -1319,11 +1587,11 @@
 
     async function fetchLiveOrders() {
       const webhook = (STORE.settings && STORE.settings.googleSheetWebhookUrl) || "";
-      const pin = getGitHubCfg().pin;
+      const apiPin = getGitHubCfg().pin; // Always uses Owner/Code.gs PIN internally
       const btn = document.getElementById("refresh-orders-btn");
 
       if (!webhook || !webhook.startsWith("http")) {
-        document.getElementById("admin-orders-list").innerHTML = `<div class="notice-box">Pehle <strong>Banner &amp; GitHub API</strong> tab mein apna Google Apps Script URL (/exec) save karein.</div>`;
+        document.getElementById("admin-orders-list").innerHTML = `<div class="notice-box">Google Apps Script URL set nahi hai.</div>`;
         return;
       }
 
@@ -1331,7 +1599,7 @@
       btn.textContent = "Loading...";
 
       try {
-        const res = await fetch(`${webhook}?action=getOrders&pin=${encodeURIComponent(pin)}&t=${Date.now()}`);
+        const res = await fetch(`${webhook}?action=getOrders&pin=${encodeURIComponent(apiPin)}&t=${Date.now()}`);
         const data = await res.json();
         if (data && data.success) {
           LIVE_ORDERS = Array.isArray(data.orders) ? data.orders : [];
@@ -1428,7 +1696,7 @@
 
     async function syncOrderStatus(orderId, btnEl) {
       const webhook = (STORE.settings && STORE.settings.googleSheetWebhookUrl) || "";
-      const pin = getGitHubCfg().pin;
+      const apiPin = getGitHubCfg().pin;
       const status = document.getElementById("st-" + orderId).value;
       const courierName = document.getElementById("cr-" + orderId).value.trim();
       const awbNumber = document.getElementById("awb-" + orderId).value.trim();
@@ -1442,7 +1710,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "updateStatus",
-            pin,
+            pin: apiPin,
             orderId,
             status,
             courierName,
@@ -1496,7 +1764,7 @@
     }
 
     // ============================================================
-    // 4. GLOBAL PAYMENT RULES & COUPONS
+    // 4. GLOBAL PAYMENT RULES & COUPONS (Owner Only)
     // ============================================================
     function populatePaymentForm() {
       const p = (STORE.settings && STORE.settings.payments) || DEFAULT_STORE.settings.payments;
@@ -1524,7 +1792,7 @@
         whatsappOrderEnabled: document.getElementById("pay-wa-order-on").checked
       };
       markUnsaved(true);
-      showToast("Payment settings updated! Click Publish to GitHub.");
+      showToast("Payment settings updated! Publish to GitHub dabayein.");
     }
 
     function addCoupon() {
@@ -1541,7 +1809,7 @@
       document.getElementById("cp-val").value = "";
       renderCouponsList();
       markUnsaved(true);
-      showToast("Coupon added! Click Publish to GitHub.");
+      showToast("Coupon added! Publish to GitHub dabayein.");
     }
 
     function deleteCoupon(code) {
@@ -1589,7 +1857,7 @@
       STORE.settings.whatsappNumber = document.getElementById("set-wa").value.replace(/[^0-9]/g, "") || "917434836941";
       STORE.settings.googleSheetWebhookUrl = document.getElementById("set-webhook").value.trim();
       markUnsaved(true);
-      showToast("Store settings saved! Click Publish to GitHub.");
+      showToast("Store settings saved! Publish to GitHub dabayein.");
     }
 
     function saveGitHubConfig() {
@@ -1599,10 +1867,11 @@
         branch: document.getElementById("gh-branch").value.trim() || "main",
         path: document.getElementById("gh-path").value.trim() || "data/products.json",
         token: document.getElementById("gh-token").value.trim(),
-        pin: document.getElementById("gh-pin").value.trim() || "7860"
+        pin: document.getElementById("gh-pin").value.trim() || "7860",
+        staffPin: document.getElementById("gh-staff-pin").value.trim()
       };
       localStorage.setItem("rcc_admin_gh", JSON.stringify(cfg));
-      showToast("GitHub credentials saved safely in this browser!");
+      showToast("GitHub credentials & PINs saved safely in this browser!");
     }
 
     function downloadJsonBackup() {
@@ -1614,11 +1883,14 @@
     }
 
     async function publishToGitHub() {
-      // Save latest form values if currently on settings/payments tab
       const cfg = getGitHubCfg();
       if (!cfg.token) {
-        switchTab("settings");
-        showToast("Please enter & save your GitHub Token first!");
+        if (CURRENT_ROLE === "owner") {
+          switchTab("settings");
+          showToast("Pehle GitHub Token enter aur save karein!");
+        } else {
+          showToast("GitHub Token set nahi hai — Owner se device setup karwayein.");
+        }
         return;
       }
 
@@ -1635,7 +1907,6 @@
       };
 
       try {
-        // Step A: Fetch current file SHA (required by GitHub API for updating)
         let sha = null;
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
         if (getRes.ok) {
@@ -1643,10 +1914,9 @@
           sha = existing.sha;
         }
 
-        // Step B: Commit updated UTF-8 JSON
         const jsonString = JSON.stringify(STORE, null, 2);
         const body = {
-          message: "Update store catalog & settings via Razacustomcraft Admin",
+          message: `Update catalog via Admin (${CURRENT_ROLE})`,
           content: utf8ToBase64(jsonString),
           branch: cfg.branch
         };
@@ -1660,25 +1930,26 @@
 
         if (putRes.ok) {
           markUnsaved(false);
-          showToast("Published to GitHub! Live store updates in ~30–60 sec.");
+          showToast("Published! Live website 30–60 sec mein update ho jayegi.");
         } else {
           const errData = await putRes.json();
           showToast("GitHub Error: " + (errData.message || putRes.status));
         }
       } catch (err) {
-        showToast("Publish failed. Check internet & GitHub Token.");
+        showToast("Publish fail hua. Internet aur GitHub Token check karein.");
       }
 
       btn.disabled = false;
-      if (hasUnsavedChanges) txt.textContent = "Publish Changes to GitHub*";
-      else txt.textContent = "Publish to GitHub";
+      txt.textContent = hasUnsavedChanges ? "Publish Changes*" : "Publish to GitHub";
     }
 
-    // Auto-unlock if already unlocked in this browser tab session
     document.addEventListener("DOMContentLoaded", () => {
-      if (sessionStorage.getItem("rcc_admin_unlocked") === "1") {
+      const savedRole = sessionStorage.getItem("rcc_admin_role");
+      if (savedRole === "owner" || savedRole === "staff") {
+        CURRENT_ROLE = savedRole;
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("admin-app").classList.remove("hidden");
+        applyRolePermissions();
         initAdminPanel();
       }
     });

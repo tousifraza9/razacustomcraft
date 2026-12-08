@@ -53,38 +53,6 @@
   ],
   "products": [
     {
-      "id": 105,
-      "title": "new",
-      "category": "covers",
-      "price": 555,
-      "mrp": 888,
-      "badge": "",
-      "inStock": true,
-      "image": "assets/images/prod_1796720901301.webp",
-      "description": "vghf",
-      "paymentOptions": {
-        "prepaid": true,
-        "partialCod": true,
-        "fullCod": true
-      }
-    },
-    {
-      "id": 101,
-      "title": "Royal Pearl & Name Mobile Cover",
-      "category": "covers",
-      "price": 899,
-      "mrp": 1199,
-      "badge": "Bestseller",
-      "inStock": true,
-      "image": "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=800&q=80",
-      "description": "Hand-embellished pearl phone cover customized with your exact mobile model, pearl shade, and custom name.",
-      "paymentOptions": {
-        "prepaid": true,
-        "partialCod": true,
-        "fullCod": false
-      }
-    },
-    {
       "id": 102,
       "title": "Eternal Nikah & Shaadi Keepsake Frame",
       "category": "cards",
@@ -97,22 +65,6 @@
       "paymentOptions": {
         "prepaid": true,
         "partialCod": true,
-        "fullCod": false
-      }
-    },
-    {
-      "id": 103,
-      "title": "Floral Resin & Pearl Memory Plaque",
-      "category": "frames",
-      "price": 1299,
-      "mrp": 1699,
-      "badge": "Trending",
-      "inStock": true,
-      "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-      "description": "Crystal-clear resin and pearl keepsake frame with couple initials, special date, and royal gold rim.",
-      "paymentOptions": {
-        "prepaid": true,
-        "partialCod": false,
         "fullCod": false
       }
     },

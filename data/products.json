@@ -8,7 +8,7 @@
     "heroBannerImage": "",
     "whatsappNumber": "917434836941",
     "razorpayKey": "rzp_test_REPLACE_WITH_YOUR_KEY",
-    "googleSheetWebhookUrl": "YAHAN_APNA_WEB_APP_URL_PASTE_KAREIN",
+    "googleSheetWebhookUrl": "https://script.google.com/macros/s/AKfycbzSZKo-FZmZWHbJxetwJd6rHj7kLLCWdd-AMXyNC_moEWQ2LQ3OhApIbC0OtMzIm_Ph/exec",
     "payments": {
       "prepaidEnabled": true,
       "prepaidDiscount": 50,

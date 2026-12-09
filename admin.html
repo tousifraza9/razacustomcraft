@@ -1919,8 +1919,93 @@
       return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
     }
 
+    function buildProductSharePages() {
+      const rawDomain = String((STORE.settings && STORE.settings.domain) || "razacustomcraft.in")
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/+$/, "");
+      const base = "https://" + rawDomain;
+      const brand = String((STORE.settings && STORE.settings.brandName) || "Razacustomcraft").trim();
+
+      const htmlEsc = s => String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+      const pages = [];
+      (STORE.products || []).forEach(p => {
+        if (!p || p.id == null) return;
+        const safeId = String(p.id).trim();
+        if (!safeId) return;
+
+        const fileSlug = safeId.replace(/[^a-zA-Z0-9_-]/g, "_");
+        const name = String(p.name || p.title || "Custom Keepsake").trim();
+        const priceVal = p.price != null ? p.price : (p.salePrice != null ? p.salePrice : "");
+        const title = priceVal !== "" ? `${name} — ₹${priceVal} | ${brand}` : `${name} | ${brand}`;
+        const rawDesc = String(p.description || p.desc || p.shortDesc || `Handcrafted ${name} by ${brand}. Order online now.`)
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 160);
+
+        let rawImg = "";
+        if (Array.isArray(p.images) && p.images.length) rawImg = p.images[0];
+        else if (p.image) rawImg = p.image;
+        else if (p.img) rawImg = p.img;
+        else if (p.thumb) rawImg = p.thumb;
+        else if (p.photo) rawImg = p.photo;
+        rawImg = String(rawImg || "").trim();
+
+        let imgUrl = "";
+        if (rawImg) {
+          imgUrl = /^https?:\/\//i.test(rawImg) ? rawImg : `${base}/${rawImg.replace(/^\/+/, "")}`;
+          imgUrl = imgUrl.replace(/ /g, "%20");
+        }
+
+        const shareUrl = `${base}/p/${fileSlug}.html`;
+        const targetUrl = `${base}/?id=${encodeURIComponent(safeId)}`;
+
+        const imgMeta = imgUrl
+          ? `  <meta property="og:image" content="${htmlEsc(imgUrl)}" />\n  <meta name="twitter:image" content="${htmlEsc(imgUrl)}" />\n`
+          : "";
+
+        const redirectTag = "<scr" + "ipt>window.location.replace(" + JSON.stringify(targetUrl) + ");</scr" + "ipt>";
+
+        const html =
+          `<!DOCTYPE html>\n` +
+          `<html lang="en">\n` +
+          `<head>\n` +
+          `  <meta charset="UTF-8" />\n` +
+          `  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n` +
+          `  <title>${htmlEsc(title)}</title>\n` +
+          `  <meta name="description" content="${htmlEsc(rawDesc)}" />\n` +
+          `  <link rel="canonical" href="${htmlEsc(targetUrl)}" />\n` +
+          `  <meta property="og:type" content="product" />\n` +
+          `  <meta property="og:site_name" content="${htmlEsc(brand)}" />\n` +
+          `  <meta property="og:title" content="${htmlEsc(title)}" />\n` +
+          `  <meta property="og:description" content="${htmlEsc(rawDesc)}" />\n` +
+          `  <meta property="og:url" content="${htmlEsc(shareUrl)}" />\n` +
+          imgMeta +
+          `  <meta name="twitter:card" content="summary_large_image" />\n` +
+          `  <meta name="twitter:title" content="${htmlEsc(title)}" />\n` +
+          `  <meta name="twitter:description" content="${htmlEsc(rawDesc)}" />\n` +
+          `</head>\n` +
+          `<body style="font-family:sans-serif;text-align:center;padding:40px;color:#333;">\n` +
+          `  <p>Opening ${htmlEsc(name)}...</p>\n` +
+          `  <p><a href="${htmlEsc(targetUrl)}">Click here if not redirected</a></p>\n` +
+          `  ${redirectTag}\n` +
+          `</body>\n` +
+          `</html>\n`;
+
+        pages.push({ path: `p/${fileSlug}.html`, content: html });
+      });
+
+      return pages;
+    }
+
     async function commitFileToGitHub(cfg, filePath, textContent, commitMsg) {
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${filePath}`;
+      const cleanPath = String(filePath).replace(/^\/+/, "");
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath}`;
       const headers = {
         "Authorization": "token " + cfg.token,
         "Accept": "application/vnd.github.v3+json",
@@ -1953,6 +2038,60 @@
       }
     }
 
+    async function commitMultipleFilesToGitHub(cfg, files, commitMsg) {
+      const repoBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`;
+      const headers = {
+        "Authorization": "token " + cfg.token,
+        "Accept": "application/vnd.github.v3+json",
+        "Content-Type": "application/json"
+      };
+
+      const refRes = await fetch(`${repoBase}/git/ref/heads/${encodeURIComponent(cfg.branch)}?t=${Date.now()}`, { headers });
+      if (!refRes.ok) throw new Error("Branch ref fetch failed (" + refRes.status + ")");
+      const refData = await refRes.json();
+      const latestCommitSha = refData.object.sha;
+
+      const commitRes = await fetch(`${repoBase}/git/commits/${latestCommitSha}`, { headers });
+      if (!commitRes.ok) throw new Error("Commit fetch failed (" + commitRes.status + ")");
+      const commitData = await commitRes.json();
+      const baseTreeSha = commitData.tree.sha;
+
+      const treeRes = await fetch(`${repoBase}/git/trees`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          base_tree: baseTreeSha,
+          tree: files.map(f => ({
+            path: String(f.path).replace(/^\/+/, ""),
+            mode: "100644",
+            type: "blob",
+            content: f.content
+          }))
+        })
+      });
+      if (!treeRes.ok) throw new Error("Tree create failed (" + treeRes.status + ")");
+      const newTree = await treeRes.json();
+
+      const newCommitRes = await fetch(`${repoBase}/git/commits`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          message: commitMsg,
+          tree: newTree.sha,
+          parents: [latestCommitSha]
+        })
+      });
+      if (!newCommitRes.ok) throw new Error("Commit create failed (" + newCommitRes.status + ")");
+      const newCommit = await newCommitRes.json();
+
+      const updateRefRes = await fetch(`${repoBase}/git/refs/heads/${encodeURIComponent(cfg.branch)}`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ sha: newCommit.sha })
+      });
+      if (!updateRefRes.ok) throw new Error("Branch update failed (" + updateRefRes.status + ")");
+    }
+
     async function publishToGitHub() {
       const cfg = getGitHubCfg();
       if (!cfg.token) {
@@ -1971,34 +2110,30 @@
       txt.textContent = "Publishing...";
 
       try {
-        // 1. Update data/products.json
-        await commitFileToGitHub(
-          cfg,
-          cfg.path,
-          JSON.stringify(STORE, null, 2),
-          `Update catalog via Admin (${CURRENT_ROLE})`
-        );
+        const sharePages = buildProductSharePages();
+        const allFiles = [
+          { path: cfg.path, content: JSON.stringify(STORE, null, 2) },
+          { path: "sitemap.xml", content: buildSitemapXml() },
+          ...sharePages
+        ];
 
-        // 2. Auto-update sitemap.xml in repo root
-        let sitemapOk = true;
         try {
-          txt.textContent = "Updating Sitemap...";
-          await commitFileToGitHub(
+          await commitMultipleFilesToGitHub(
             cfg,
-            "sitemap.xml",
-            buildSitemapXml(),
-            `Auto-update sitemap.xml via Admin (${CURRENT_ROLE})`
+            allFiles,
+            `Publish store, sitemap & ${sharePages.length} share pages (${CURRENT_ROLE})`
           );
-        } catch (smErr) {
-          sitemapOk = false;
+          markUnsaved(false);
+          showToast(`Published! Store, sitemap aur ${sharePages.length} share pages update ho gaye.`);
+        } catch (batchErr) {
+          // Safe fallback: agar batch commit fail ho to store & sitemap normally save honge
+          await commitFileToGitHub(cfg, cfg.path, JSON.stringify(STORE, null, 2), `Update catalog via Admin (${CURRENT_ROLE})`);
+          try {
+            await commitFileToGitHub(cfg, "sitemap.xml", buildSitemapXml(), `Auto-update sitemap.xml (${CURRENT_ROLE})`);
+          } catch (_) {}
+          markUnsaved(false);
+          showToast("Store published! (Share pages skip hue: " + batchErr.message + ")");
         }
-
-        markUnsaved(false);
-        showToast(
-          sitemapOk
-            ? "Published! Store aur sitemap.xml dono update ho gaye (30–60 sec mein live)."
-            : "Store published! (sitemap.xml update skip hua)"
-        );
       } catch (err) {
         showToast("GitHub Error: " + err.message);
       }
@@ -2006,7 +2141,6 @@
       btn.disabled = false;
       txt.textContent = hasUnsavedChanges ? "Publish Changes*" : "Publish to GitHub";
     }
-
     document.addEventListener("DOMContentLoaded", () => {
       const savedRole = sessionStorage.getItem("rcc_admin_role");
       if (savedRole === "owner" || savedRole === "staff") {

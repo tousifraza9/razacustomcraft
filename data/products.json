@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 130,
+      "title": "Handmade Pink Tulip Rhinestone & Pearl Mosaic Canvas Wall Art",
+      "category": "rhinstone-frames",
+      "price": 1999,
+      "mrp": 2500,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796809572115.webp",
+      "description": "Handmade 3D pink tulip canvas art crafted with sparkling rhinestones and pastel beads. Adds soft charm and elegance to bedrooms and cosy corners.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 129,
       "title": "Handmade White Pearl & Gold Rhinestone Chevron Design Luxury Phone Case",
       "category": "covers",

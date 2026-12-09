@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 119,
+      "title": "Elegant Nikah Keepsake Frame",
+      "category": "frames",
+      "price": 1599,
+      "mrp": 1900,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796807851920.webp",
+      "description": "A luxury Nikah frame with beautiful rhinestone detailing, made to cherish special memories.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 118,
       "title": "Elegant Pearl Decor Diary",
       "category": "rhinstone-notebook",

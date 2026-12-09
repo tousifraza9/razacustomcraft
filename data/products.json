@@ -94,16 +94,16 @@
   "products": [
     {
       "id": 111,
-      "title": "dfvgb",
-      "category": "covers",
-      "price": 1,
-      "mrp": 10,
-      "badge": "",
+      "title": "Rhinestone vase",
+      "category": "elegant-rhinstone-vase",
+      "price": 1200,
+      "mrp": 1350,
+      "badge": "Best seller",
       "inStock": true,
-      "image": "assets/images/prod_1796789858273.webp",
-      "description": "dcv",
+      "image": "assets/images/prod_1796790003718.webp",
+      "description": "Handmade craft",
       "paymentOptions": {
-        "prepaid": true,
+        "prepaid": false,
         "partialCod": true,
         "fullCod": false
       }

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 116,
+      "title": "Umrah Mubarak Personalized Frame",
+      "category": "frames",
+      "price": 699,
+      "mrp": 1000,
+      "badge": "Best seller",
+      "inStock": true,
+      "image": "assets/images/prod_1796807580387.webp",
+      "description": "A beautiful personalized Umrah Mubarak frame, a special gift to celebrate a blessed journey.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 115,
       "title": "Rhinestone Wall Art Collection",
       "category": "rhinstone-frames",

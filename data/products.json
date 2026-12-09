@@ -40,6 +40,11 @@
       "id": "calligraphy-frames",
       "name": "Calligraphy Frames",
       "customType": "frame"
+    },
+    {
+      "id": "handmade-rhinstone-water-bottle",
+      "name": "Handmade Rhinstone Water Bottle",
+      "customType": "frame"
     }
   ],
   "coupons": [

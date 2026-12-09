@@ -45,6 +45,11 @@
       "id": "handmade-rhinstone-water-bottle",
       "name": "Handmade Rhinstone Water Bottle",
       "customType": "frame"
+    },
+    {
+      "id": "rhinstone-frames",
+      "name": "Rhinstone frames",
+      "customType": "frame"
     }
   ],
   "coupons": [

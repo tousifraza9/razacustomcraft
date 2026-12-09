@@ -1478,11 +1478,14 @@
       showToast("Product deleted. Publish to GitHub dabayein.");
     }
 
-    function copyProductLink(id) {
-      const domain = (STORE.settings && STORE.settings.domain) || "razacustomcraft.in";
-      const link = `https://${domain}/?id=${id}`;
+   function copyProductLink(id) {
+      const domain = String((STORE.settings && STORE.settings.domain) || "razacustomcraft.in")
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/+$/, "");
+      const fileSlug = String(id).trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const link = `https://${domain}/p/${fileSlug}.html`;
       navigator.clipboard.writeText(link);
-      showToast("Direct link copied: " + link);
+      showToast("Share link copied: " + link);
     }
 
     function renderProductsList() {

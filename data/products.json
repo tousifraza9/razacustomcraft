@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 128,
+      "title": "Personalized Baby Name Frame",
+      "category": "frames",
+      "price": 999,
+      "mrp": 1500,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808996724.webp",
+      "description": "Personalized Baby Name Frame\nCustomized with baby's name and birth details. A perfect gift to cherish special memories.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 127,
       "title": "Sparkling Rhinestone Mini Bottle",
       "category": "handmade-rhinstone-water-bottle",

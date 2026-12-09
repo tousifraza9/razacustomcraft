@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 143,
+      "title": "Pink Crystal Heart Keychain",
+      "category": "elegant-keychains",
+      "price": 300,
+      "mrp": 420,
+      "badge": "Most Loved",
+      "inStock": true,
+      "image": "assets/images/prod_1796833324909.webp",
+      "description": "Glamorous pink rhinestone heart keychain finished with a sleek gold clasp. Ideal for bags and keys.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 142,
       "title": "Pearl & Crystal Daisy bottle",
       "category": "handmade-rhinstone-water-bottle",

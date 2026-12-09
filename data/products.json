@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 131,
+      "title": "Custom A-Z Initial Red & Silver Bling Phone Case",
+      "category": "covers",
+      "price": 999,
+      "mrp": 1300,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796809707183.webp",
+      "description": "Handmade deep red rhinestone phone cover customised with any sparkling silver letter (A–Z) of your choice. Built on a clear cushioned bumper case for personalised glam and everyday protection.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 130,
       "title": "Handmade Pink Tulip Rhinestone & Pearl Mosaic Canvas Wall Art",
       "category": "rhinstone-frames",

@@ -55,6 +55,11 @@
       "id": "rhinstone-notebook",
       "name": "Rhinstone Notebook",
       "customType": "frame"
+    },
+    {
+      "id": "elegant-rhinstone-vase",
+      "name": "Elegant Rhinstone Vase",
+      "customType": "frame"
     }
   ],
   "coupons": [

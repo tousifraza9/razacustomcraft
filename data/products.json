@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 127,
+      "title": "Sparkling Rhinestone Mini Bottle",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 1200,
+      "mrp": 1550,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808888313.webp",
+      "description": "Sparkling Rhinestone Mini Bottle\nStylish handmade mini bottle available in three beautiful colours.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 126,
       "title": "Elegant Pearl Canvas Art",
       "category": "rhinstone-frames",

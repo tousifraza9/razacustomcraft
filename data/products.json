@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 129,
+      "title": "Handmade White Pearl & Gold Rhinestone Chevron Design Luxury Phone Case",
+      "category": "covers",
+      "price": 1000,
+      "mrp": 1250,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796809393548.webp",
+      "description": "Handcrafted white pearl and gold rhinestone chevron phone cover for a classy, royal look. Perfect for weddings, festive outfits, and everyday aesthetic style.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 128,
       "title": "Personalized Baby Name Frame",
       "category": "frames",

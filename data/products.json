@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 137,
+      "title": "Black & Silver Bling Phone Cover",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1250,
+      "badge": "Bestseller",
+      "inStock": true,
+      "image": "assets/images/prod_1796831760674.webp",
+      "description": "Handmade black crystal phone cover with a sparkling silver emblem. Available for all phone models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 136,
       "title": "Hot Pink Rhinestone 'LOVE' Canvas Art",
       "category": "rhinstone-frames",

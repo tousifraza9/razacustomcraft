@@ -50,6 +50,11 @@
       "id": "rhinstone-frames",
       "name": "Rhinstone frames",
       "customType": "frame"
+    },
+    {
+      "id": "rhinstone-notebook",
+      "name": "Rhinstone Notebook",
+      "customType": "frame"
     }
   ],
   "coupons": [

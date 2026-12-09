@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 136,
+      "title": "Hot Pink Rhinestone 'LOVE' Canvas Art",
+      "category": "rhinstone-frames",
+      "price": 1099,
+      "mrp": 1250,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796829317600.webp",
+      "description": "Bold handmade 'LOVE' canvas decor studded with sparkling hot pink rhinestones and glossy pearl accents. Ideal for shelves, bedrooms, and dressing corners.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 135,
       "title": "'Mashallah' Wall Frame",
       "category": "rhinstone-frames",

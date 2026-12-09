@@ -65,6 +65,11 @@
       "id": "name-frame",
       "name": "Name Frame",
       "customType": "frame"
+    },
+    {
+      "id": "elegant-keychains",
+      "name": "Elegant Keychains",
+      "customType": "frame"
     }
   ],
   "coupons": [

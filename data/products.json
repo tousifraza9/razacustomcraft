@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 124,
+      "title": "Elegant Pink Tulip Rhinestone Frame",
+      "category": "rhinstone-frames",
+      "price": 1599,
+      "mrp": 2000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808573211.webp",
+      "description": "Elegant Pink Tulip Rhinestone Frame\nBeautiful handmade floral art, perfect for home decor and gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 123,
       "title": "Hajj Mubarak Customised Frame",
       "category": "frames",

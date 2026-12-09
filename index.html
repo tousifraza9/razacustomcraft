@@ -2315,10 +2315,35 @@
 
     document.addEventListener("DOMContentLoaded", loadStoreData);
   </script>
-  <!-- ============================================================
-       FULLSCREEN PRODUCT IMAGE ZOOM LIGHTBOX (AMAZON/FLIPKART STYLE)
+<!-- ============================================================
+       FULLSCREEN PRODUCT IMAGE ZOOM LIGHTBOX (HOMEPAGE + POPUP)
        ============================================================ -->
   <style>
+    .prod-img-box { position: relative; }
+    .rcc-card-zoom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(20, 20, 20, 0.68);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .rcc-card-zoom:hover {
+      background: rgba(0, 0, 0, 0.88);
+      transform: scale(1.06);
+    }
     #pm-img { cursor: zoom-in; }
     #pm-zoom-hint {
       position: absolute;
@@ -2328,14 +2353,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
       background: rgba(20, 20, 20, 0.72);
       color: #fff;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.2px;
       cursor: zoom-in;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
@@ -2499,7 +2523,10 @@
       const prevBtn = document.getElementById("rcc-lb-prev");
       const nextBtn = document.getElementById("rcc-lb-next");
 
+      const EXPAND_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>`;
+
       let gallery = [];
+      let currentTitle = "";
       let idx = 0;
       let scale = 1, tx = 0, ty = 0;
       let dragging = false, pinching = false, moved = false;
@@ -2534,33 +2561,54 @@
         if (!gallery.length) return;
         idx = (newIdx + gallery.length) % gallery.length;
         lbImg.src = gallery[idx];
-        const baseTitle = (document.getElementById("pm-title")?.textContent || "").trim();
-        lbTitle.textContent = gallery.length > 1 ? `${baseTitle} (${idx + 1}/${gallery.length})` : baseTitle;
+        lbTitle.textContent = gallery.length > 1 ? `${currentTitle} (${idx + 1}/${gallery.length})` : currentTitle;
         prevBtn.classList.toggle("show", gallery.length > 1);
         nextBtn.classList.toggle("show", gallery.length > 1);
         setZoom(1, false);
       }
 
-      function openLightbox() {
-        const pmImg = document.getElementById("pm-img");
-        const src = pmImg ? (pmImg.getAttribute("src") || pmImg.src || "").trim() : "";
-        if (!src) return;
-
+      function openLightboxWithData(prod, fallbackSrc, fallbackTitle) {
         const imgs = [];
-        if (typeof currentModalProduct !== "undefined" && currentModalProduct) {
-          if (Array.isArray(currentModalProduct.images)) {
-            currentModalProduct.images.forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
+        if (prod) {
+          if (Array.isArray(prod.images)) {
+            prod.images.forEach(u => { if (u && !imgs.includes(u)) imgs.push(u); });
           }
-          if (currentModalProduct.image && !imgs.includes(currentModalProduct.image)) {
-            imgs.unshift(currentModalProduct.image);
+          if (prod.image && !imgs.includes(prod.image)) {
+            imgs.unshift(prod.image);
           }
         }
-        if (!imgs.length) imgs.push(src);
+        if (!imgs.length && fallbackSrc) imgs.push(fallbackSrc);
+        if (!imgs.length) return;
 
         gallery = imgs;
-        const startIdx = imgs.indexOf(src);
+        currentTitle = (prod && (prod.title || prod.name)) || fallbackTitle || "";
+        const startIdx = fallbackSrc ? imgs.indexOf(fallbackSrc) : 0;
         showSlide(startIdx >= 0 ? startIdx : 0);
         lb.classList.add("open");
+      }
+
+      function openLightboxFromModal() {
+        const pmImg = document.getElementById("pm-img");
+        const rawSrc = pmImg ? (pmImg.getAttribute("src") || pmImg.src || "").trim() : "";
+        const title = (document.getElementById("pm-title")?.textContent || "").trim();
+        const prod = (typeof currentModalProduct !== "undefined") ? currentModalProduct : null;
+        openLightboxWithData(prod, rawSrc, title);
+      }
+
+      function openLightboxFromCard(box) {
+        const img = box.querySelector("img");
+        if (!img) return;
+        const rawSrc = (img.getAttribute("src") || img.src || "").trim();
+        const alt = (img.getAttribute("alt") || "").trim();
+
+        let prod = null;
+        if (typeof STORE !== "undefined" && Array.isArray(STORE.products)) {
+          const oc = box.getAttribute("onclick") || "";
+          const m = oc.match(/openProductModal\((\d+)\)/);
+          if (m) prod = STORE.products.find(p => Number(p.id) === Number(m[1]));
+          if (!prod) prod = STORE.products.find(p => p.image === rawSrc || p.title === alt);
+        }
+        openLightboxWithData(prod, rawSrc, alt);
       }
 
       function closeLightbox() {
@@ -2568,11 +2616,30 @@
         setZoom(1, false);
       }
 
-      // Attach click + floating Zoom badge to #pm-img automatically
-      function attachTrigger() {
+      // Add square fullscreen icon to every homepage product card automatically
+      function attachCardIcons() {
+        document.querySelectorAll(".prod-img-box:not([data-rcc-zoom])").forEach(box => {
+          box.setAttribute("data-rcc-zoom", "1");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rcc-card-zoom";
+          btn.title = "View Full Image";
+          btn.setAttribute("aria-label", "View Full Image");
+          btn.innerHTML = EXPAND_SVG;
+          btn.addEventListener("click", e => {
+            e.preventDefault();
+            e.stopPropagation();
+            openLightboxFromCard(box);
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      // Attach click + Zoom button inside Product Popup modal
+      function attachModalTrigger() {
         const pmImg = document.getElementById("pm-img");
         if (!pmImg) return;
-        pmImg.addEventListener("click", openLightbox);
+        pmImg.addEventListener("click", openLightboxFromModal);
 
         const wrap = pmImg.parentElement;
         if (wrap && !document.getElementById("pm-zoom-hint")) {
@@ -2583,8 +2650,8 @@
           badge.type = "button";
           badge.id = "pm-zoom-hint";
           badge.setAttribute("aria-label", "View full screen");
-          badge.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Zoom</span>`;
-          badge.addEventListener("click", e => { e.stopPropagation(); openLightbox(); });
+          badge.innerHTML = `${EXPAND_SVG}<span>Zoom</span>`;
+          badge.addEventListener("click", e => { e.stopPropagation(); openLightboxFromModal(); });
           wrap.appendChild(badge);
         }
       }
@@ -2710,10 +2777,21 @@
         else if (e.key === "ArrowRight" && gallery.length > 1) showSlide(idx + 1);
       });
 
+      function initZoom() {
+        attachModalTrigger();
+        attachCardIcons();
+        const obs = new MutationObserver(() => {
+          if (document.querySelector(".prod-img-box:not([data-rcc-zoom])")) {
+            attachCardIcons();
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+      }
+
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", attachTrigger);
+        document.addEventListener("DOMContentLoaded", initZoom);
       } else {
-        attachTrigger();
+        initZoom();
       }
     })();
   </script>

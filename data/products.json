@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 126,
+      "title": "Elegant Pearl Canvas Art",
+      "category": "rhinstone-frames",
+      "price": 1600,
+      "mrp": 2000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808753248.webp",
+      "description": "Elegant Pearl Canvas Art\nUnique handmade pearl artwork, perfect for modern home decor.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 125,
       "title": "Luxury Pearl Decorative Vase",
       "category": "rhinstone-frames",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 139,
+      "title": "Blue Abstract Crystal Phone Cover",
+      "category": "covers",
+      "price": 1199,
+      "mrp": 1500,
+      "badge": "Trending",
+      "inStock": true,
+      "image": "assets/images/prod_1796832057689.webp",
+      "description": "Handmade royal blue bling cover with vibrant gold, pink, and peach crystal circles. Custom models available.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 138,
       "title": "Pink Crystal Bow Mug",
       "category": "covers",

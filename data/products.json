@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 112,
+      "title": "Stainless steel",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 2500,
+      "mrp": 2800,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796801000608.webp",
+      "description": "Handmade rhinestone art",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 111,
       "title": "Rhinstone Tasbeeh",
       "category": "luxury-sparkle-tasbeeh-counter",

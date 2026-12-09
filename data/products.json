@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 138,
+      "title": "Pink Crystal Bow Mug",
+      "category": "covers",
+      "price": 550,
+      "mrp": 699,
+      "badge": "Gift Pick",
+      "inStock": true,
+      "image": "assets/images/prod_1796831879476.webp",
+      "description": "Handcrafted white ceramic mug featuring a sparkling pink and silver rhinestone bow. Perfect for gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 137,
       "title": "Black & Silver Bling Phone Cover",
       "category": "covers",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 120,
+      "title": "Hasbunallahu Wa Ni'mal Wakeel Islamic Canvas",
+      "category": "calligraphy-frames",
+      "price": 1200,
+      "mrp": 1699,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796807995651.webp",
+      "description": "Beautiful Islamic calligraphy canvas with a minimal and elegant design.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 119,
       "title": "Elegant Nikah Keepsake Frame",
       "category": "frames",

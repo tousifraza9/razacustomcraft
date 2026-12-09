@@ -53,6 +53,22 @@
   ],
   "products": [
     {
+      "id": 106,
+      "title": "Nikah frame",
+      "category": "cards",
+      "price": 1200,
+      "mrp": 1350,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796786009428.webp",
+      "description": "Beautifully handcrafted frame",
+      "paymentOptions": {
+        "prepaid": false,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 105,
       "title": "Rhinestone mobile cover",
       "category": "covers",

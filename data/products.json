@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 125,
+      "title": "Luxury Pearl Decorative Vase",
+      "category": "rhinstone-frames",
+      "price": 1799,
+      "mrp": 2200,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808654552.webp",
+      "description": "Luxury Pearl Decorative Vase\nBeautifully handcrafted with elegant pearl detailing for a classy home decor look.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 124,
       "title": "Elegant Pink Tulip Rhinestone Frame",
       "category": "rhinstone-frames",

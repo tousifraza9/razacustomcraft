@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 122,
+      "title": "Bride Special Pearl Tumbler",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 1699,
+      "mrp": 2000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808189055.webp",
+      "description": "Elegant handmade pearl tumbler, specially designed for brides and bridal gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 121,
       "title": "Personalized Nikah Mubarak Frame",
       "category": "calligraphy-frames",

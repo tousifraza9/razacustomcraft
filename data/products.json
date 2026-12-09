@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 109,
+      "title": "Rhinestone frame",
+      "category": "rhinstone-frames",
+      "price": 1100,
+      "mrp": 1300,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796789457269.webp",
+      "description": "Handmade craft",
+      "paymentOptions": {
+        "prepaid": false,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 108,
       "title": "Nikah frame",
       "category": "frames",

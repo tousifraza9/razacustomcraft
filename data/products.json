@@ -83,22 +83,6 @@
         "partialCod": true,
         "fullCod": false
       }
-    },
-    {
-      "id": 104,
-      "title": "Golden Monogram Ivory Pearl Case",
-      "category": "covers",
-      "price": 799,
-      "mrp": 1099,
-      "badge": "4–6 Days Prep",
-      "inStock": true,
-      "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80",
-      "description": "Delicate hand-placed ivory pearls with a golden monogram initial for all major iPhone and Android models.",
-      "paymentOptions": {
-        "prepaid": true,
-        "partialCod": true,
-        "fullCod": true
-      }
     }
   ]
 }

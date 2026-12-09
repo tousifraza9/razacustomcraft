@@ -53,6 +53,22 @@
   ],
   "products": [
     {
+      "id": 105,
+      "title": "Rhinestone mobile cover",
+      "category": "covers",
+      "price": 1399,
+      "mrp": 1500,
+      "badge": "Best seller",
+      "inStock": true,
+      "image": "assets/images/prod_1796785769785.webp",
+      "description": "Handmade craft",
+      "paymentOptions": {
+        "prepaid": false,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 102,
       "title": "Eternal Nikah & Shaadi Keepsake Frame",
       "category": "cards",

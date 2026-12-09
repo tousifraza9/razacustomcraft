@@ -1883,6 +1883,76 @@
       a.click();
     }
 
+    function buildSitemapXml() {
+      const rawDomain = String((STORE.settings && STORE.settings.domain) || "razacustomcraft.in")
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/+$/, "");
+      const base = "https://" + rawDomain;
+      const today = new Date().toISOString().split("T")[0];
+      const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      const urls = [
+        { loc: `${base}/`, freq: "weekly", prio: "1.0" }
+      ];
+
+      (STORE.categories || []).forEach(c => {
+        if (c && c.id) {
+          urls.push({ loc: `${base}/?cat=${encodeURIComponent(c.id)}`, freq: "weekly", prio: "0.8" });
+        }
+      });
+
+      (STORE.products || []).forEach(p => {
+        if (p && p.id != null) {
+          urls.push({ loc: `${base}/?id=${encodeURIComponent(p.id)}`, freq: "monthly", prio: "0.7" });
+        }
+      });
+
+      const body = urls.map(u =>
+        `  <url>\n` +
+        `    <loc>${xmlEsc(u.loc)}</loc>\n` +
+        `    <lastmod>${today}</lastmod>\n` +
+        `    <changefreq>${u.freq}</changefreq>\n` +
+        `    <priority>${u.prio}</priority>\n` +
+        `  </url>`
+      ).join("\n");
+
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+    }
+
+    async function commitFileToGitHub(cfg, filePath, textContent, commitMsg) {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${filePath}`;
+      const headers = {
+        "Authorization": "token " + cfg.token,
+        "Accept": "application/vnd.github.v3+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = null;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const body = {
+        message: commitMsg,
+        content: utf8ToBase64(textContent),
+        branch: cfg.branch
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || ("HTTP " + putRes.status));
+      }
+    }
+
     async function publishToGitHub() {
       const cfg = getGitHubCfg();
       if (!cfg.token) {
@@ -1900,44 +1970,37 @@
       btn.disabled = true;
       txt.textContent = "Publishing...";
 
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
-      const headers = {
-        "Authorization": "token " + cfg.token,
-        "Accept": "application/vnd.github.v3+json",
-        "Content-Type": "application/json"
-      };
-
       try {
-        let sha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
+        // 1. Update data/products.json
+        await commitFileToGitHub(
+          cfg,
+          cfg.path,
+          JSON.stringify(STORE, null, 2),
+          `Update catalog via Admin (${CURRENT_ROLE})`
+        );
+
+        // 2. Auto-update sitemap.xml in repo root
+        let sitemapOk = true;
+        try {
+          txt.textContent = "Updating Sitemap...";
+          await commitFileToGitHub(
+            cfg,
+            "sitemap.xml",
+            buildSitemapXml(),
+            `Auto-update sitemap.xml via Admin (${CURRENT_ROLE})`
+          );
+        } catch (smErr) {
+          sitemapOk = false;
         }
 
-        const jsonString = JSON.stringify(STORE, null, 2);
-        const body = {
-          message: `Update catalog via Admin (${CURRENT_ROLE})`,
-          content: utf8ToBase64(jsonString),
-          branch: cfg.branch
-        };
-        if (sha) body.sha = sha;
-
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers,
-          body: JSON.stringify(body)
-        });
-
-        if (putRes.ok) {
-          markUnsaved(false);
-          showToast("Published! Live website 30–60 sec mein update ho jayegi.");
-        } else {
-          const errData = await putRes.json();
-          showToast("GitHub Error: " + (errData.message || putRes.status));
-        }
+        markUnsaved(false);
+        showToast(
+          sitemapOk
+            ? "Published! Store aur sitemap.xml dono update ho gaye (30–60 sec mein live)."
+            : "Store published! (sitemap.xml update skip hua)"
+        );
       } catch (err) {
-        showToast("Publish fail hua. Internet aur GitHub Token check karein.");
+        showToast("GitHub Error: " + err.message);
       }
 
       btn.disabled = false;

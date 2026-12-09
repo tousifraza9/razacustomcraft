@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 145,
+      "title": "Couple frame",
+      "category": "frames",
+      "price": 550,
+      "mrp": 700,
+      "badge": "Bestseller",
+      "inStock": true,
+      "image": "assets/images/prod_1796835650430.webp",
+      "description": "Best for gifting",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 144,
       "title": "Lemon Stripe Bling Phone Cover",
       "category": "covers",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 146,
+      "title": "Nikah frame",
+      "category": "frames",
+      "price": 550,
+      "mrp": 680,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796836010398.webp",
+      "description": "Best for gifting 🎁",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 145,
       "title": "Couple frame",
       "category": "frames",

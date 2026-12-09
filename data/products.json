@@ -60,6 +60,11 @@
       "id": "elegant-rhinstone-vase",
       "name": "Elegant Rhinstone Vase",
       "customType": "frame"
+    },
+    {
+      "id": "name-frame",
+      "name": "Name Frame",
+      "customType": "frame"
     }
   ],
   "coupons": [

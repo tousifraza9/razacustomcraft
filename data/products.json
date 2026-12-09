@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 142,
+      "title": "Pearl & Crystal Daisy bottle",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 1200,
+      "mrp": 1500,
+      "badge": "Limited Edition",
+      "inStock": true,
+      "image": "assets/images/prod_1796833078035.webp",
+      "description": "Handmade white pearl-beaded bottle decorated with shimmering crystal daisies. Stylish and gift-ready.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 141,
       "title": "Rainbow & Pearl Cloud Phone Cover",
       "category": "elegant-keychains",

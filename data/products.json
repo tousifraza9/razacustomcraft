@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 110,
+      "title": "ff",
+      "category": "frames",
+      "price": 1,
+      "mrp": 1555,
+      "badge": "",
+      "inStock": true,
+      "image": "assets/images/prod_1796789588452.webp",
+      "description": "",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 109,
       "title": "Rhinestone frame",
       "category": "rhinstone-frames",

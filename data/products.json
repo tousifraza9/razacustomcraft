@@ -53,6 +53,22 @@
   ],
   "products": [
     {
+      "id": 107,
+      "title": "Elegant Handmade Phone Cover",
+      "category": "covers",
+      "price": 1000,
+      "mrp": 1150,
+      "badge": "Best seller",
+      "inStock": true,
+      "image": "assets/images/prod_1796786215875.webp",
+      "description": "Beautifully handcrafted with premium rhinestones, customised with your favourite design, name and phone model",
+      "paymentOptions": {
+        "prepaid": false,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 106,
       "title": "Nikah frame",
       "category": "cards",

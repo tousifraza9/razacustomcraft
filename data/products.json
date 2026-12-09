@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 123,
+      "title": "Hajj Mubarak Customised Frame",
+      "category": "frames",
+      "price": 699,
+      "mrp": 800,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808291550.webp",
+      "description": "Elegant Hajj Mubarak frame, customized with names and special memories.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 122,
       "title": "Bride Special Pearl Tumbler",
       "category": "handmade-rhinstone-water-bottle",

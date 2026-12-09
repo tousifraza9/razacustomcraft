@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 117,
+      "title": "Luxury Pearl Rhinestone Notebook",
+      "category": "rhinstone-notebook",
+      "price": 600,
+      "mrp": 850,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796807686490.webp",
+      "description": "Beautifully handcrafted notebook decorated with pearls and sparkling stones.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 116,
       "title": "Umrah Mubarak Personalized Frame",
       "category": "frames",

@@ -85,22 +85,6 @@
       }
     },
     {
-      "id": 102,
-      "title": "Eternal Nikah & Shaadi Keepsake Frame",
-      "category": "cards",
-      "price": 1499,
-      "mrp": 1899,
-      "badge": "Wedding Special",
-      "inStock": true,
-      "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
-      "description": "Preserve your Nikah or wedding invitation card with hand-placed pearls, gold accents, and couple names.",
-      "paymentOptions": {
-        "prepaid": true,
-        "partialCod": true,
-        "fullCod": false
-      }
-    },
-    {
       "id": 104,
       "title": "Golden Monogram Ivory Pearl Case",
       "category": "covers",

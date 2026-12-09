@@ -1527,6 +1527,28 @@
     }
     function openMenuDrawer() { document.getElementById("menu-drawer").classList.add("open"); }
     function closeMenuDrawer() { document.getElementById("menu-drawer").classList.remove("open"); }
+    function shareProduct(productId) {
+      const prod = (STORE.products || []).find(p => Number(p.id) === Number(productId));
+      if (!prod) return;
+      const rawDomain = String((STORE.settings && STORE.settings.domain) || window.location.host || "razacustomcraft.in")
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/+$/, "");
+      const fileSlug = String(prod.id).trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const shareUrl = `https://${rawDomain}/p/${fileSlug}.html`;
+      const title = prod.title || prod.name || "Custom Keepsake";
+      const shareText = `${title} (₹${Number(prod.price)}) — Razacustomcraft`;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isMobile && navigator.share) {
+        navigator.share({ title: shareText, text: shareText, url: shareUrl }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => { if (typeof showToast === "function") showToast("Share link copy ho gaya! WhatsApp par paste karein."); })
+          .catch(() => prompt("Copy share link:", shareUrl));
+      } else {
+        prompt("Copy share link:", shareUrl);
+      }
+    }
 
     // ============================================================
     // PRODUCT POPUP MODAL (2-Box Simple Customization)

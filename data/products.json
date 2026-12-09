@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 121,
+      "title": "Personalized Nikah Mubarak Frame",
+      "category": "calligraphy-frames",
+      "price": 1500,
+      "mrp": 1800,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796808092947.webp",
+      "description": "A beautiful personalized Nikah frame, perfect for celebrating a new beginning.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 120,
       "title": "Hasbunallahu Wa Ni'mal Wakeel Islamic Canvas",
       "category": "calligraphy-frames",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 132,
+      "title": "Pink Crystal & Pearl Floral Phone Case",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1250,
+      "badge": "Best seller",
+      "inStock": true,
+      "image": "assets/images/prod_1796809934224.webp",
+      "description": "Dazzling handmade pink crystal phone cover featuring a white pearl flower motif. Edge-to-edge sparkle for effortless daily glam and gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 131,
       "title": "Custom A-Z Initial Red & Silver Bling Phone Case",
       "category": "covers",

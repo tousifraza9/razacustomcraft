@@ -94,16 +94,16 @@
   "products": [
     {
       "id": 110,
-      "title": "ff",
-      "category": "frames",
-      "price": 1,
-      "mrp": 1555,
-      "badge": "",
+      "title": "Rhinestone frame",
+      "category": "rhinstone-frames",
+      "price": 899,
+      "mrp": 1100,
+      "badge": "Best seller",
       "inStock": true,
-      "image": "assets/images/prod_1796789588452.webp",
-      "description": "",
+      "image": "assets/images/prod_1796789614785.webp",
+      "description": "Beautifully Handmade rhinestone frame",
       "paymentOptions": {
-        "prepaid": true,
+        "prepaid": false,
         "partialCod": true,
         "fullCod": false
       }

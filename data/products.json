@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 144,
+      "title": "Lemon Stripe Bling Phone Cover",
+      "category": "covers",
+      "price": 1250,
+      "mrp": 1500,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796833419491.webp",
+      "description": "Fresh blue and silver striped rhinestone cover with a sparkling yellow lemon slice.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 143,
       "title": "Pink Crystal Heart Keychain",
       "category": "elegant-keychains",

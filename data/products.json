@@ -53,6 +53,22 @@
   ],
   "products": [
     {
+      "id": 108,
+      "title": "Nikah frame",
+      "category": "frames",
+      "price": 799,
+      "mrp": 1000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796786341213.webp",
+      "description": "Best gift for couples",
+      "paymentOptions": {
+        "prepaid": false,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 107,
       "title": "Elegant Handmade Phone Cover",
       "category": "covers",

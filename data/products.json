@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 113,
+      "title": "Calligraphy with panting frame",
+      "category": "calligraphy-frames",
+      "price": 699,
+      "mrp": 800,
+      "badge": "Best seller",
+      "inStock": true,
+      "image": "assets/images/prod_1796806795488.webp",
+      "description": "Hand  calligraphy",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 112,
       "title": "Stainless steel",
       "category": "handmade-rhinstone-water-bottle",

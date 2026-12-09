@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 115,
+      "title": "Rhinestone Wall Art Collection",
+      "category": "rhinstone-frames",
+      "price": 2999,
+      "mrp": 4000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796807431180.webp",
+      "description": "Beautiful 3-piece handmade rhinestone wall art, perfect for elegant home decoration.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 114,
       "title": "Premium Couple frame",
       "category": "frames",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 134,
+      "title": "Set of 4 Silver Pearl 'LOVE' Wall Frames",
+      "category": "rhinstone-frames",
+      "price": 2999,
+      "mrp": 3500,
+      "badge": "Set of 4",
+      "inStock": true,
+      "image": "assets/images/prod_1796828412711.webp",
+      "description": "Coordinated set of 4 silver-framed wall decor pieces spelling 'LOVE' in shimmering silver beads and crystals. Brings modern luxury to any wall.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 133,
       "title": "Rose-Pink Pearl 'LOVE' Heart Wall Frame",
       "category": "rhinstone-frames",

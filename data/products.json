@@ -35,6 +35,11 @@
       "id": "frames",
       "name": "Memory Frames",
       "customType": "frame"
+    },
+    {
+      "id": "calligraphy-frames",
+      "name": "Calligraphy Frames",
+      "customType": "frame"
     }
   ],
   "coupons": [

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 114,
+      "title": "Premium Couple frame",
+      "category": "frames",
+      "price": 1599,
+      "mrp": 1800,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796806976848.webp",
+      "description": "Best for gifting",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 113,
       "title": "Calligraphy with panting frame",
       "category": "calligraphy-frames",

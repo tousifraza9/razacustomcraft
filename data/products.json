@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 118,
+      "title": "Elegant Pearl Decor Diary",
+      "category": "rhinstone-notebook",
+      "price": 899,
+      "mrp": 1200,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796807784583.webp",
+      "description": "A stylish handmade diary with elegant pearl and rhinestone detailing.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 117,
       "title": "Luxury Pearl Rhinestone Notebook",
       "category": "rhinstone-notebook",

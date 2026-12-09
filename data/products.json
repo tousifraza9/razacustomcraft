@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 111,
+      "title": "dfvgb",
+      "category": "covers",
+      "price": 1,
+      "mrp": 10,
+      "badge": "",
+      "inStock": true,
+      "image": "assets/images/prod_1796789858273.webp",
+      "description": "dcv",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": false
+      }
+    },
+    {
       "id": 110,
       "title": "Rhinestone frame",
       "category": "rhinstone-frames",

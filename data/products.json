@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 141,
+      "title": "Rainbow & Pearl Cloud Phone Cover",
+      "category": "elegant-keychains",
+      "price": 1250,
+      "mrp": 1500,
+      "badge": "Cute Pick",
+      "inStock": true,
+      "image": "assets/images/prod_1796832259901.webp",
+      "description": "Handmade vibrant rainbow rhinestone cover with white pearl clouds on a shimmering crystal base.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 140,
       "title": "Pink Flower Crystal Keychain",
       "category": "elegant-keychains",

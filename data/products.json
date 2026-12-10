@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 149,
+      "title": "Rhinstone moni bottle",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 1099,
+      "mrp": 1400,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796873699522.webp",
+      "description": "Handmade rhinestone mini stainless steel bottle",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 148,
       "title": "Mini tumbler keychains",
       "category": "elegant-keychains",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 158,
+      "title": "Handmade Coquette Pearl Bow Clear Phone Case",
+      "category": "covers",
+      "price": 399,
+      "mrp": 500,
+      "badge": "Bestseller",
+      "inStock": true,
+      "image": "assets/images/prod_1796910004653.webp",
+      "description": "Handcrafted clear case with a faux pearl border and delicate pearl bow centerpiece. Classy, lightweight, and protective.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 157,
       "title": "Custom Crystal Initial Ceramic Mug",
       "category": "covers",

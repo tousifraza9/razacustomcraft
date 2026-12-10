@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 150,
+      "title": "Baby name  frame",
+      "category": "frames",
+      "price": 699,
+      "mrp": 1000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796874041181.webp",
+      "description": "Best for gifting baby name and date frame",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 149,
       "title": "Rhinstone moni bottle with charm",
       "category": "handmade-rhinstone-water-bottle",

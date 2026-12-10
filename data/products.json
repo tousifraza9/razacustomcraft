@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 156,
+      "title": "Pearl notebook",
+      "category": "rhinstone-notebook",
+      "price": 999,
+      "mrp": 1250,
+      "badge": "Special Edition",
+      "inStock": true,
+      "image": "assets/images/prod_1796891053131.webp",
+      "description": "Pearl notebook best gift for doctors",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 155,
       "title": "Royal Velvet Pearl Allah & Muhammad Wall Art (Set of 2)",
       "category": "calligraphy-frames",

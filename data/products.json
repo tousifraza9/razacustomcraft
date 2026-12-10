@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 162,
+      "title": "Coquette 3D Pearl Bows & Rhinestone Border Clear Phone Case",
+      "category": "covers",
+      "price": 799,
+      "mrp": 1250,
+      "badge": "Trending Now",
+      "inStock": true,
+      "image": "assets/images/prod_1796911367069.webp",
+      "description": "Pastel lavender case featuring 3D silver rhinestone bows, metallic pearl accents, and a sparkling crystal camera frame.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 161,
       "title": "Personalized Arabic Name  Bow Keepsake Frame",
       "category": "frames",

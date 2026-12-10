@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 157,
+      "title": "Custom Crystal Initial Ceramic Mug",
+      "category": "covers",
+      "price": 450,
+      "mrp": 580,
+      "badge": "All Names Available",
+      "inStock": true,
+      "image": "assets/images/prod_1796891549267.webp",
+      "description": "Handcrafted white ceramic mug decorated with sparkling crystal rhinestones. Available in all names—a classy, personalized gift for coffee and tea lovers.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 156,
       "title": "Pearl notebook",
       "category": "rhinstone-notebook",

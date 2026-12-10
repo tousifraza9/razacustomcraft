@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 148,
+      "title": "Mini tumbler keychains",
+      "category": "elegant-keychains",
+      "price": 550,
+      "mrp": 770,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796873526087.webp",
+      "description": "Beautiful tumbler keychains with charm",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 147,
       "title": "Rhinestone cover",
       "category": "covers",

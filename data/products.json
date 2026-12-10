@@ -11,7 +11,7 @@
     "googleSheetWebhookUrl": "https://script.google.com/macros/s/AKfycbzSZKo-FZmZWHbJxetwJd6rHj7kLLCWdd-AMXyNC_moEWQ2LQ3OhApIbC0OtMzIm_Ph/exec",
     "payments": {
       "prepaidEnabled": true,
-      "prepaidDiscount": 50,
+      "prepaidDiscount": 0,
       "partialCodEnabled": true,
       "codAdvancePercent": 30,
       "codShippingFee": 79,

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 151,
+      "title": "Hand calligraphy frame",
+      "category": "calligraphy-frames",
+      "price": 699,
+      "mrp": 980,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796874223422.webp",
+      "description": "Hand calligraphy frame ماشاء اللہ",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 150,
       "title": "Baby name  frame",
       "category": "frames",

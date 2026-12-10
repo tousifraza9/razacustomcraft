@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 155,
+      "title": "Royal Velvet Pearl Allah & Muhammad Wall Art (Set of 2)",
+      "category": "calligraphy-frames",
+      "price": 1699,
+      "mrp": 2000,
+      "badge": "Set of 2",
+      "inStock": true,
+      "image": "assets/images/prod_1796878576787.webp",
+      "description": "Handcrafted Allah & Muhammad pearl calligraphy on plush velvet. A royal Set of 2 for home decor & gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 154,
       "title": "Silver Waves – Handcrafted Crystal Textured Wall Art",
       "category": "rhinstone-frames",

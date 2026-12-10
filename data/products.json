@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 153,
+      "title": "Bast gift for doctor",
+      "category": "rhinstone-frames",
+      "price": 750,
+      "mrp": 1000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1796874637262.webp",
+      "description": "Rhinestone frame best for gifting",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 152,
       "title": "Name bottle",
       "category": "handmade-rhinstone-water-bottle",

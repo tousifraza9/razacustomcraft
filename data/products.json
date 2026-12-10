@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 159,
+      "title": "Custom Hand-Beaded Arabic Initial & Floral Pearl Name Frame",
+      "category": "covers",
+      "price": 800,
+      "mrp": 1000,
+      "badge": "Customizable",
+      "inStock": true,
+      "image": "assets/images/prod_1796910119492.webp",
+      "description": "Handmade white frame featuring a custom gold-beaded Arabic/Urdu initial, personalized name, and pearl floral corners. A thoughtful keepsake gift.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 158,
       "title": "Handmade Coquette Pearl Bow Clear Phone Case",
       "category": "covers",

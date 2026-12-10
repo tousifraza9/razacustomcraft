@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 161,
+      "title": "Personalized Arabic Name  Bow Keepsake Frame",
+      "category": "frames",
+      "price": 799,
+      "mrp": 1200,
+      "badge": "Custom Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1796911187630.webp",
+      "description": "Personalized keepsake frame with a  bow, rhinestone arch, English and Arabic/Urdu name,  and custom date. Ideal for newborns and birthdays.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 160,
       "title": "Luxury 3D Crystal Flower & Rhinestone Glitter Phone Case",
       "category": "covers",

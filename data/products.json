@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 147,
+      "title": "Rhinestone cover",
+      "category": "covers",
+      "price": 850,
+      "mrp": 1300,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796873286708.webp",
+      "description": "Handmade rhinestone mobile cover",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 146,
       "title": "Nikah frame",
       "category": "frames",

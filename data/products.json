@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 152,
+      "title": "Name bottle",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 899,
+      "mrp": 1200,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796874397598.webp",
+      "description": "Name bottle stainless steel",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 151,
       "title": "Hand calligraphy frame",
       "category": "calligraphy-frames",

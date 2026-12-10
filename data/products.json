@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 154,
+      "title": "Silver Waves – Handcrafted Crystal Textured Wall Art",
+      "category": "rhinstone-frames",
+      "price": 1699,
+      "mrp": 2000,
+      "badge": "Luxury Edition",
+      "inStock": true,
+      "image": "assets/images/prod_1796877649847.webp",
+      "description": "Handcrafted textured white wall art with sparkling silver crystals in a sleek white frame—effortless luxury for modern spaces.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 153,
       "title": "Bast gift for doctor",
       "category": "rhinstone-frames",

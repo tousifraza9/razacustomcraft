@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 160,
+      "title": "Luxury 3D Crystal Flower & Rhinestone Glitter Phone Case",
+      "category": "covers",
+      "price": 599,
+      "mrp": 800,
+      "badge": "Luxury Edition",
+      "inStock": true,
+      "image": "assets/images/prod_1796911059499.webp",
+      "description": "Sparkling glitter case adorned with 3D crystal flowers and a full rhinestone border and camera rim for effortless everyday glam.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 159,
       "title": "Custom Hand-Beaded Arabic Initial & Floral Pearl Name Frame",
       "category": "covers",

@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 169,
+      "title": "Pink & Red Heart Rhinestone Acrylic Bookmark",
+      "category": "handmade-bookmark",
+      "price": 350,
+      "mrp": 500,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1797001698154.webp",
+      "description": "Handcrafted scalloped acrylic bookmark covered in shimmering pink rhinestones with a bold red crystal heart in the center and a matching pink tassel.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 168,
       "title": "Pearl Butterfly Wing Crystal Phone Cover",
       "category": "covers",

@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 163,
+      "title": "Multi-Color Chevron Rhinestone Phone Cover",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1199,
+      "badge": "Trending",
+      "inStock": true,
+      "image": "assets/images/prod_1796988650497.webp",
+      "description": "Handmade phone cover featuring a sparkling multi-color zig-zag rhinestone pattern lined with delicate gold beads for a bold, glamorous look.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 162,
       "title": "Coquette 3D Pearl Bows & Rhinestone Border Clear Phone Case",
       "category": "covers",

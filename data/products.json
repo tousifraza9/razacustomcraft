@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 164,
+      "title": "Pastel Pink Star Rhinestone Diary",
+      "category": "rhinstone-notebook",
+      "price": 699,
+      "mrp": 1000,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1796993099640.webp",
+      "description": "Cute pastel pink handmade diary decorated with colorful sparkling rhinestone star outlines, perfect for daily journaling or gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 163,
       "title": "Multi-Color Chevron Rhinestone Phone Cover",
       "category": "covers",

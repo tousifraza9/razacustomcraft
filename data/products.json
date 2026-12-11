@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 168,
+      "title": "Pearl Butterfly Wing Crystal Phone Cover",
+      "category": "covers",
+      "price": 550,
+      "mrp": 720,
+      "badge": "Luxury Pick",
+      "inStock": true,
+      "image": "assets/images/prod_1797000165823.webp",
+      "description": "Elegant phone cover featuring a soft white pearl butterfly wing outlined in shimmering silver crystals with a matching sparkling camera frame.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 167,
       "title": "Handmade Pearl & Rhinestone Striped Bookmark",
       "category": "handmade-bookmark",

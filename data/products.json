@@ -75,6 +75,11 @@
       "id": "luxury-sparkle-tasbeeh-counter",
       "name": "Luxury Sparkle Tasbeeh Counter",
       "customType": "frame"
+    },
+    {
+      "id": "handmade-bookmark",
+      "name": "Handmade Bookmark",
+      "customType": "cover"
     }
   ],
   "coupons": [

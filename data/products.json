@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 166,
+      "title": "Purple Allahu Akbar Rhinestone Calligraphy Art",
+      "category": "rhinstone-notebook",
+      "price": 999,
+      "mrp": 1250,
+      "badge": "Islamic Art",
+      "inStock": true,
+      "image": "assets/images/prod_1796993373940.webp",
+      "description": "Two-tone lavender and deep purple handmade Islamic wall art featuring Allahu Akbar calligraphy crafted with radiant iridescent crystals.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 165,
       "title": "Midnight Blue & Pearl Wave Phone Cover",
       "category": "rhinstone-notebook",

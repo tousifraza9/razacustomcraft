@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 167,
+      "title": "Handmade Pearl & Rhinestone Striped Bookmark",
+      "category": "handmade-bookmark",
+      "price": 300,
+      "mrp": 450,
+      "badge": "Custom Colors",
+      "inStock": true,
+      "image": "assets/images/prod_1796999934125.webp",
+      "description": "Sparkling acrylic bookmarks handcrafted with vibrant rhinestone and white pearl border patterns, finished with colorful matching silk tassels.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 166,
       "title": "Purple Allahu Akbar Rhinestone Calligraphy Art",
       "category": "rhinstone-notebook",

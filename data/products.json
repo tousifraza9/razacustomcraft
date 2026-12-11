@@ -93,6 +93,22 @@
   ],
   "products": [
     {
+      "id": 165,
+      "title": "Midnight Blue & Pearl Wave Phone Cover",
+      "category": "rhinstone-notebook",
+      "price": 920,
+      "mrp": 1200,
+      "badge": "Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1796993253976.webp",
+      "description": "Hand-embellished phone case designed with flowing waves of deep blue rhinestones, sparkling white crystals, and glossy pearls.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 164,
       "title": "Pastel Pink Star Rhinestone Diary",
       "category": "rhinstone-notebook",

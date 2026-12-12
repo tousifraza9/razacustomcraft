@@ -2795,5 +2795,176 @@
       }
     })();
   </script>
+  <!-- ============================================================
+       TRAFFIC ANALYTICS & ABANDONED CHECKOUT TRACKER (SILENT)
+       ============================================================ -->
+  <script>
+    (() => {
+      function getWebhookUrl() {
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.googleSheetWebhookUrl) {
+            const url = String(STORE.settings.googleSheetWebhookUrl).trim();
+            if (url.startsWith("http")) return url;
+          }
+        } catch (_) {}
+        return "";
+      }
+
+      function sendTrackerPost(payload) {
+        const url = getWebhookUrl();
+        if (!url) return;
+        try {
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        } catch (_) {}
+      }
+
+      // 1. Unique Visit Tracking (1 baar per browser session)
+      function trackVisitOnce() {
+        if (sessionStorage.getItem("rcc_visit_sent")) return;
+        sessionStorage.setItem("rcc_visit_sent", "1");
+        sendTrackerPost({ action: "trackEvent", eventType: "visit" });
+      }
+
+      // 2. Product View & Checkout Start Hooks
+      function hookStoreEvents() {
+        if (typeof window.openProductModal === "function" && !window.__rccPvHooked) {
+          window.__rccPvHooked = true;
+          const origOpen = window.openProductModal;
+          window.openProductModal = function (productId) {
+            try {
+              const key = "rcc_pv_" + String(productId);
+              if (!sessionStorage.getItem(key)) {
+                sessionStorage.setItem(key, "1");
+                sendTrackerPost({ action: "trackEvent", eventType: "product_view" });
+              }
+            } catch (_) {}
+            return origOpen.apply(this, arguments);
+          };
+        }
+
+        if (typeof window.renderCheckoutView === "function" && !window.__rccCkHooked) {
+          window.__rccCkHooked = true;
+          const origCk = window.renderCheckoutView;
+          window.renderCheckoutView = function () {
+            try {
+              const hasCart = typeof cart !== "undefined" && Array.isArray(cart) && cart.length > 0;
+              if (hasCart && !sessionStorage.getItem("rcc_ck_sent")) {
+                sessionStorage.setItem("rcc_ck_sent", "1");
+                sendTrackerPost({ action: "trackEvent", eventType: "checkout_start" });
+              }
+            } catch (_) {}
+            return origCk.apply(this, arguments);
+          };
+        }
+      }
+
+      // 3. Abandoned Checkout Capture (10-digit phone enter hote hi)
+      let abTimer = null;
+      let lastAbSig = "";
+
+      function getCartInfo() {
+        if (typeof cart === "undefined" || !Array.isArray(cart) || !cart.length) {
+          return { summary: "", total: 0 };
+        }
+        let total = 0;
+        const parts = cart.map(item => {
+          const qty = Number(item.qty || item.quantity) || 1;
+          const unit = Number(item.unitTotal || item.price) || 0;
+          total += unit * qty;
+          return `${item.title || "Item"} (x${qty})`;
+        });
+        return { summary: parts.join(", "), total };
+      }
+
+      function extractCleanIndianPhone(raw) {
+        let digits = String(raw || "").replace(/[^0-9]/g, "");
+        if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+        if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+        return /^[6-9][0-9]{9}$/.test(digits) ? digits : "";
+      }
+
+      function isExcludedInput(el) {
+        let node = el;
+        while (node && node !== document.body) {
+          const id = String(node.id || "");
+          if (/custom|track|search|pm-|admin/i.test(id)) return true;
+          node = node.parentElement;
+        }
+        return false;
+      }
+
+      function captureAbandoned(sourceEl, immediate) {
+        if (!sourceEl || isExcludedInput(sourceEl)) return;
+        const info = getCartInfo();
+        if (!info.summary) return;
+
+        const scope = sourceEl.closest("form, .modal, .modal-box, .drawer, [id*='checkout'], [id*='cart']") || document.body;
+        const inputs = Array.from(scope.querySelectorAll("input")).filter(inp => !isExcludedInput(inp));
+
+        let phoneVal = "";
+        let nameVal = "";
+
+        for (const inp of inputs) {
+          const hint = `${inp.id || ""} ${inp.name || ""} ${inp.placeholder || ""} ${inp.type || ""}`;
+          if (!phoneVal && (inp.type === "tel" || /phone|mobile|whatsapp|contact/i.test(hint))) {
+            const p = extractCleanIndianPhone(inp.value);
+            if (p) phoneVal = p;
+          }
+          if (!nameVal && /name/i.test(hint) && !/coupon|city|state|address|house|street|pin/i.test(hint)) {
+            const n = String(inp.value || "").trim();
+            if (n.length >= 2) nameVal = n;
+          }
+        }
+
+        if (!phoneVal) return;
+
+        const sig = `${phoneVal}|${nameVal}|${info.summary}|${info.total}`;
+        if (sig === lastAbSig) return;
+
+        clearTimeout(abTimer);
+        const sendNow = () => {
+          const latestCart = getCartInfo();
+          if (!latestCart.summary) return;
+          lastAbSig = sig;
+          sendTrackerPost({
+            action: "saveAbandoned",
+            customerName: nameVal || "Customer",
+            phone: phoneVal,
+            cartSummary: latestCart.summary,
+            totalValue: latestCart.total
+          });
+        };
+
+        if (immediate) sendNow();
+        else abTimer = setTimeout(sendNow, 3500);
+      }
+
+      document.addEventListener("input", e => {
+        if (e.target && e.target.tagName === "INPUT") captureAbandoned(e.target, false);
+      }, true);
+
+      document.addEventListener("blur", e => {
+        if (e.target && e.target.tagName === "INPUT") captureAbandoned(e.target, true);
+      }, true);
+
+      // Wait until STORE loads, then start tracking
+      let tries = 0;
+      const bootTimer = setInterval(() => {
+        tries++;
+        hookStoreEvents();
+        if (getWebhookUrl()) {
+          clearInterval(bootTimer);
+          trackVisitOnce();
+        } else if (tries > 40) {
+          clearInterval(bootTimer);
+        }
+      }, 350);
+    })();
+  </script>
 </body>
 </html>

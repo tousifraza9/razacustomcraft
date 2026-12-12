@@ -2155,5 +2155,556 @@
       }
     });
   </script>
+  <!-- ============================================================
+       TRAFFIC ANALYTICS & ABANDONED CHECKOUT DASHBOARD (OWNER + STAFF)
+       ============================================================ -->
+  <style>
+    #tab-traffic.hidden { display: none !important; }
+    .trf-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    .trf-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .trf-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .trf-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #d4af37;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .trf-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .trf-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .trf-card {
+      background: #fff;
+      border: 1px solid #e7e1d5;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .trf-card-label {
+      font-size: 12px;
+      color: #6b6b6b;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .trf-card-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.1;
+    }
+    .trf-card-sub {
+      font-size: 12px;
+      color: #777;
+      margin-top: 6px;
+    }
+    .trf-section {
+      background: #fff;
+      border: 1px solid #e7e1d5;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .trf-sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .trf-sec-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .trf-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .trf-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #dcd3c1;
+      background: #faf8f3;
+      color: #333;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .trf-pill.active {
+      background: #b8860b;
+      border-color: #b8860b;
+      color: #fff;
+    }
+    .trf-lead-list {
+      display: grid;
+      gap: 10px;
+    }
+    .trf-lead {
+      border: 1px solid #ece6da;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fffdf9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .trf-lead-main {
+      flex: 1 1 260px;
+      min-width: 220px;
+    }
+    .trf-lead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .trf-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .trf-b-pending { background: #fff3cd; color: #856404; }
+    .trf-b-contacted { background: #d1ecf1; color: #0c5460; }
+    .trf-b-ordered { background: #d4edda; color: #155724; }
+    .trf-b-closed { background: #e9ecef; color: #495057; }
+    .trf-lead-meta {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .trf-lead-items {
+      font-size: 13px;
+      color: #222;
+      font-weight: 500;
+    }
+    .trf-lead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .trf-act-wa {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #25d366;
+      color: #fff !important;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .trf-act-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d5cebe;
+      background: #fff;
+      color: #333;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .trf-act-btn:hover { background: #f4efe3; }
+    .trf-table-wrap { overflow-x: auto; }
+    .trf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .trf-table th, .trf-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #eee8dc;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .trf-table th {
+      background: #faf7f0;
+      font-size: 12px;
+      color: #555;
+      font-weight: 700;
+    }
+    .trf-empty {
+      text-align: center;
+      padding: 24px 12px;
+      color: #777;
+      font-size: 13px;
+    }
+  </style>
+
+  <script>
+    (() => {
+      let ANALYTICS_DATA = null;
+      let activeLeadFilter = "Pending";
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function toast(msg) {
+        if (typeof showToast === "function") showToast(msg);
+      }
+
+      function getWebhookUrl() {
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.googleSheetWebhookUrl) {
+            return String(STORE.settings.googleSheetWebhookUrl).trim();
+          }
+        } catch (_) {}
+        const inp = document.querySelector("input[id*='webhook' i], input[id*='sheet' i]");
+        return inp ? inp.value.trim() : "";
+      }
+
+      function getAnalyticsPin() {
+        const saved = localStorage.getItem("rcc_analytics_pin");
+        if (saved) return saved;
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings) {
+            const s = STORE.settings;
+            const p = s.adminPin || s.apiPin || s.ordersPin || s.sheetPin;
+            if (p) return String(p).trim();
+          }
+        } catch (_) {}
+        const pinInp = document.querySelector("input[id*='pin' i]");
+        if (pinInp && pinInp.value && pinInp.value.trim()) return pinInp.value.trim();
+        return "7860";
+      }
+
+      function buildTrafficTabDom() {
+        if (document.getElementById("tab-traffic")) return;
+
+        // 1. Add Tab Button next to Orders tab (visible to both Owner & Staff)
+        const ordersBtn = document.querySelector('.tab-btn[data-tab="orders"]');
+        if (ordersBtn && !document.querySelector('.tab-btn[data-tab="traffic"]')) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("data-tab", "traffic");
+          btn.textContent = "📊 Traffic & Leads";
+          btn.addEventListener("click", () => window.switchTab("traffic"));
+          ordersBtn.insertAdjacentElement("afterend", btn);
+        }
+
+        // 2. Add Tab Section right after #tab-orders
+        const ordersSec = document.getElementById("tab-orders");
+        if (ordersSec) {
+          const sec = document.createElement("section");
+          sec.id = "tab-traffic";
+          sec.className = "hidden";
+          sec.innerHTML = `
+            <div class="trf-wrap">
+              <div class="trf-head">
+                <h2>📊 Live Traffic &amp; Abandoned Checkouts</h2>
+                <button type="button" class="trf-btn" id="trf-refresh-btn">↻ Refresh Analytics</button>
+              </div>
+
+              <div class="trf-kpis">
+                <div class="trf-card">
+                  <div class="trf-card-label">Aaj ke Visitors (Today)</div>
+                  <div class="trf-card-val" id="trf-today-v">--</div>
+                  <div class="trf-card-sub" id="trf-today-sub">Product Views: -- &bull; Checkout: --</div>
+                </div>
+                <div class="trf-card">
+                  <div class="trf-card-label">Kal ke Visitors (Yesterday)</div>
+                  <div class="trf-card-val" id="trf-yest-v">--</div>
+                  <div class="trf-card-sub" id="trf-yest-sub">Product Views: -- &bull; Checkout: --</div>
+                </div>
+                <div class="trf-card">
+                  <div class="trf-card-label">Is Mahine ka Traffic (Month)</div>
+                  <div class="trf-card-val" id="trf-month-v">--</div>
+                  <div class="trf-card-sub" id="trf-total-sub">All-Time Visits: --</div>
+                </div>
+                <div class="trf-card">
+                  <div class="trf-card-label">Pending Abandoned Leads</div>
+                  <div class="trf-card-val" id="trf-ab-count" style="color:#b8860b;">--</div>
+                  <div class="trf-card-sub" id="trf-ab-val">Potential Value: ₹0</div>
+                </div>
+              </div>
+
+              <div class="trf-section">
+                <div class="trf-sec-head">
+                  <h3>🛒 Bina Order Kiye Gaye Customers (Abandoned Checkout)</h3>
+                  <div class="trf-pills" id="trf-lead-filters">
+                    <button type="button" class="trf-pill active" data-f="Pending">Pending</button>
+                    <button type="button" class="trf-pill" data-f="Contacted">Contacted</button>
+                    <button type="button" class="trf-pill" data-f="Ordered">Ordered</button>
+                    <button type="button" class="trf-pill" data-f="All">All</button>
+                  </div>
+                </div>
+                <div id="trf-leads-box" class="trf-lead-list">
+                  <div class="trf-empty">Refresh dabayein ya tab open karein...</div>
+                </div>
+              </div>
+
+              <div class="trf-section">
+                <div class="trf-sec-head">
+                  <h3>📅 Pichhle 14 Din ka Daily Traffic</h3>
+                </div>
+                <div class="trf-table-wrap">
+                  <table class="trf-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Unique Visits</th>
+                        <th>Product Views</th>
+                        <th>Checkout Starts</th>
+                        <th>Checkout Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody id="trf-daily-tbody">
+                      <tr><td colspan="5" class="trf-empty">Loading...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+          ordersSec.insertAdjacentElement("afterend", sec);
+
+          document.getElementById("trf-refresh-btn").addEventListener("click", () => fetchTrafficAnalytics(false));
+
+          document.querySelectorAll("#trf-lead-filters .trf-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+              activeLeadFilter = pill.getAttribute("data-f");
+              document.querySelectorAll("#trf-lead-filters .trf-pill").forEach(p => p.classList.remove("active"));
+              pill.classList.add("active");
+              renderAbandonedList();
+            });
+          });
+        }
+      }
+
+      async function fetchTrafficAnalytics(silent) {
+        const webhook = getWebhookUrl();
+        if (!webhook || !webhook.startsWith("http")) {
+          toast("Google Sheet Webhook URL set nahi hai!");
+          return;
+        }
+        const btn = document.getElementById("trf-refresh-btn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Loading...";
+        }
+
+        try {
+          const pin = getAnalyticsPin();
+          const res = await fetch(`${webhook}?action=getAnalytics&pin=${encodeURIComponent(pin)}&t=${Date.now()}`);
+          const data = await res.json();
+
+          if (data && data.success) {
+            ANALYTICS_DATA = data;
+            renderAnalyticsUi();
+            if (!silent) toast("Traffic & Leads updated!");
+          } else if (data && /pin/i.test(String(data.message || ""))) {
+            const entered = prompt("Google Apps Script Admin/Staff PIN enter karein:", pin);
+            if (entered && entered.trim()) {
+              localStorage.setItem("rcc_analytics_pin", entered.trim());
+              if (btn) { btn.disabled = false; btn.textContent = "↻ Refresh Analytics"; }
+              return fetchTrafficAnalytics(false);
+            }
+          } else {
+            toast((data && data.message) || "Code.gs v3 deploy check karein");
+          }
+        } catch (err) {
+          toast("Analytics load error: Apps Script check karein");
+        }
+
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "↻ Refresh Analytics";
+        }
+      }
+
+      function renderAnalyticsUi() {
+        if (!ANALYTICS_DATA) return;
+        const tr = ANALYTICS_DATA.traffic || {};
+        const td = tr.today || { visits: 0, productViews: 0, checkoutStarts: 0 };
+        const yd = tr.yesterday || { visits: 0, productViews: 0, checkoutStarts: 0 };
+        const mo = tr.month || { visits: 0, productViews: 0, checkoutStarts: 0 };
+        const tot = tr.total || { visits: 0, productViews: 0, checkoutStarts: 0 };
+        const leads = Array.isArray(ANALYTICS_DATA.abandoned) ? ANALYTICS_DATA.abandoned : [];
+
+        document.getElementById("trf-today-v").textContent = td.visits;
+        document.getElementById("trf-today-sub").textContent = `Product Views: ${td.productViews} • Checkout: ${td.checkoutStarts}`;
+        document.getElementById("trf-yest-v").textContent = yd.visits;
+        document.getElementById("trf-yest-sub").textContent = `Product Views: ${yd.productViews} • Checkout: ${yd.checkoutStarts}`;
+        document.getElementById("trf-month-v").textContent = mo.visits;
+        document.getElementById("trf-total-sub").textContent = `All-Time Visits: ${tot.visits}`;
+
+        const pendingLeads = leads.filter(l => String(l.status || "").trim() === "Pending");
+        const pendingVal = pendingLeads.reduce((sum, l) => sum + (Number(l.totalValue) || 0), 0);
+        document.getElementById("trf-ab-count").textContent = pendingLeads.length;
+        document.getElementById("trf-ab-val").textContent = `Potential Value: ₹${pendingVal}`;
+
+        renderAbandonedList();
+        renderDailyTable(Array.isArray(tr.recentDays) ? tr.recentDays : []);
+      }
+
+      function renderAbandonedList() {
+        const box = document.getElementById("trf-leads-box");
+        if (!box || !ANALYTICS_DATA) return;
+        const leads = Array.isArray(ANALYTICS_DATA.abandoned) ? ANALYTICS_DATA.abandoned : [];
+
+        const filtered = leads.filter(l => {
+          const st = String(l.status || "Pending");
+          if (activeLeadFilter === "All") return true;
+          if (activeLeadFilter === "Ordered") return st.startsWith("Ordered");
+          return st === activeLeadFilter;
+        });
+
+        if (!filtered.length) {
+          box.innerHTML = `<div class="trf-empty">Is filter (${escHtml(activeLeadFilter)}) mein koi abandoned checkout nahi hai.</div>`;
+          return;
+        }
+
+        box.innerHTML = filtered.map(l => {
+          const st = String(l.status || "Pending");
+          let badgeClass = "trf-b-pending";
+          if (st === "Contacted") badgeClass = "trf-b-contacted";
+          else if (st.startsWith("Ordered")) badgeClass = "trf-b-ordered";
+          else if (st === "Closed") badgeClass = "trf-b-closed";
+
+          const digits = String(l.phone || "").replace(/[^0-9]/g, "");
+          const waNum = digits.length === 10 ? "91" + digits : digits;
+          const waMsg = `Assalamu Alaikum ${l.customerName || ""}, aapne Razacustomcraft par ${l.cartSummary || "custom product"} dekha tha. Kya customization ya order complete karne mein koi help chahiye?`;
+          const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+
+          const isDone = st.startsWith("Ordered");
+          const actionBtns = isDone ? "" : `
+            <a class="trf-act-wa" href="${waUrl}" target="_blank" rel="noopener">💬 WhatsApp</a>
+            ${st !== "Contacted" ? `<button type="button" class="trf-act-btn" onclick="window.__rccSetLeadStatus('${escHtml(l.leadId)}','Contacted')">✓ Contacted</button>` : ""}
+            ${st !== "Closed" ? `<button type="button" class="trf-act-btn" onclick="window.__rccSetLeadStatus('${escHtml(l.leadId)}','Closed')">✕ Close</button>` : ""}
+          `;
+
+          return `
+            <div class="trf-lead">
+              <div class="trf-lead-main">
+                <div class="trf-lead-top">
+                  <strong>${escHtml(l.customerName || "Customer")}</strong>
+                  <span style="color:#555;font-size:13px;">📞 ${escHtml(l.phone)}</span>
+                  <span class="trf-badge ${badgeClass}">${escHtml(st)}</span>
+                </div>
+                <div class="trf-lead-meta">🆔 ${escHtml(l.leadId)} &bull; 🕒 ${escHtml(l.date)} &bull; 💰 <strong>₹${Number(l.totalValue) || 0}</strong></div>
+                <div class="trf-lead-items">🛍️ ${escHtml(l.cartSummary || "Cart item")}</div>
+              </div>
+              <div class="trf-lead-actions">${actionBtns}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderDailyTable(days) {
+        const tbody = document.getElementById("trf-daily-tbody");
+        if (!tbody) return;
+        if (!days.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="trf-empty">Abhi koi daily traffic record nahi hai.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = days.map(d => {
+          const rate = d.visits > 0 ? Math.round((d.checkoutStarts / d.visits) * 100) + "%" : "0%";
+          return `
+            <tr>
+              <td><strong>${escHtml(d.date)}</strong></td>
+              <td>${Number(d.visits) || 0}</td>
+              <td>${Number(d.productViews) || 0}</td>
+              <td>${Number(d.checkoutStarts) || 0}</td>
+              <td>${rate}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      window.__rccSetLeadStatus = async function (leadId, newStatus) {
+        const webhook = getWebhookUrl();
+        if (!webhook) return;
+        try {
+          const res = await fetch(webhook, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "updateAbandonedStatus",
+              pin: getAnalyticsPin(),
+              leadId: leadId,
+              status: newStatus
+            })
+          });
+          const data = await res.json();
+          if (data && data.success) {
+            if (ANALYTICS_DATA && Array.isArray(ANALYTICS_DATA.abandoned)) {
+              const target = ANALYTICS_DATA.abandoned.find(x => x.leadId === leadId);
+              if (target) target.status = newStatus;
+              renderAnalyticsUi();
+            }
+            toast(`Lead ${leadId} marked ${newStatus}`);
+          } else {
+            toast((data && data.message) || "Status update failed");
+          }
+        } catch (_) {
+          toast("Network error updating lead");
+        }
+      };
+
+      function hookSwitchTab() {
+        if (typeof window.switchTab !== "function" || window.__rccTrafficHooked) return;
+        window.__rccTrafficHooked = true;
+        const origSwitch = window.switchTab;
+        window.switchTab = function (tabName) {
+          origSwitch(tabName);
+          const sec = document.getElementById("tab-traffic");
+          if (sec) sec.classList.toggle("hidden", tabName !== "traffic");
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          if (tabName === "traffic" && !ANALYTICS_DATA) {
+            fetchTrafficAnalytics(true);
+          }
+        };
+      }
+
+      function initTrafficDashboard() {
+        buildTrafficTabDom();
+        hookSwitchTab();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initTrafficDashboard);
+      } else {
+        initTrafficDashboard();
+      }
+    })();
+  </script>
 </body>
 </html>

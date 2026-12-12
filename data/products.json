@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 170,
+      "title": "2-Piece Kaaba  sharif & Allah Muhammad Calligraphy Canvas Wall Art",
+      "category": "calligraphy-frames",
+      "price": 1199,
+      "mrp": 1500,
+      "badge": "Premium Set of 2 🤍",
+      "inStock": true,
+      "image": "assets/images/prod_1797049380657.webp",
+      "description": "Elegant Islamic Wall Art featuring the Holy Kaaba with beautiful Arabic calligraphy of Allah and Muhammad. 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 169,
       "title": "Pink & Red Heart Rhinestone Acrylic Bookmark",
       "category": "handmade-bookmark",

@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 171,
+      "title": "Personalized Couple Frame",
+      "category": "frames",
+      "price": 450,
+      "mrp": 600,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1797097765192.webp",
+      "description": "Beautiful customized couple frame with elegant calligraphy, names, special date and rose detailing. Perfect for gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 170,
       "title": "2-Piece Kaaba  sharif & Allah Muhammad Calligraphy Canvas Wall Art",
       "category": "calligraphy-frames",

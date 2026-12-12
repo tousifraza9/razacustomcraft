@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 172,
+      "title": "Personalized Nikah Frame",
+      "category": "frames",
+      "price": 699,
+      "mrp": 899,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1797097857475.webp",
+      "description": "Elegant customized Nikah certificate frame with couple names, wedding details and beautiful floral design. A special keepsake for your memorable day.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 171,
       "title": "Personalized Couple Frame",
       "category": "frames",

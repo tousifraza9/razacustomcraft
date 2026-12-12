@@ -2706,5 +2706,841 @@
       }
     })();
   </script>
+  <!-- ============================================================
+       A4 BULK SHIPPING LABEL + MINI BILL PRINT (4 PER PAGE)
+       ============================================================ -->
+  <style>
+    #tab-labels.hidden { display: none !important; }
+    .lbl-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+    }
+    .lbl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .lbl-head h2 { margin: 0; font-size: 19px; font-weight: 700; }
+    .lbl-card {
+      background: #fff;
+      border: 1px solid #e7e1d5;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .lbl-sender-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .lbl-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid #d6cebe;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fffdf9;
+    }
+    .lbl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lbl-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .lbl-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #dcd3c1;
+      background: #faf8f3;
+      color: #333;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lbl-pill.active { background: #b8860b; border-color: #b8860b; color: #fff; }
+    .lbl-actions-sticky {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #faf6ec;
+      border: 1px solid #e4d4ad;
+      margin-bottom: 14px;
+    }
+    .lbl-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #c9a227;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lbl-btn-gold {
+      background: #b8860b;
+      border-color: #9e7207;
+      color: #fff;
+    }
+    .lbl-btn-light {
+      background: #fff;
+      border-color: #d5cebe;
+      color: #222;
+    }
+    .lbl-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .lbl-list { display: grid; gap: 8px; }
+    .lbl-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid #ece6da;
+      border-radius: 10px;
+      background: #fffdf9;
+      cursor: pointer;
+    }
+    .lbl-row.selected {
+      border-color: #b8860b;
+      background: #fffaf0;
+    }
+    .lbl-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #b8860b;
+      cursor: pointer;
+    }
+    .lbl-row-body { flex: 1; min-width: 0; }
+    .lbl-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .lbl-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .lbl-t-prepaid { background: #d4edda; color: #155724; }
+    .lbl-t-cod { background: #fff3cd; color: #856404; }
+    .lbl-t-status { background: #e8eef5; color: #224466; }
+    .lbl-meta { font-size: 12px; color: #555; margin-bottom: 3px; }
+    .lbl-items-txt { font-size: 12px; color: #222; white-space: pre-line; }
+    .lbl-empty { text-align: center; padding: 26px 12px; color: #777; font-size: 13px; }
+  </style>
+
+  <script>
+    (() => {
+      let LBL_ORDERS = [];
+      let LBL_SELECTED = new Set();
+      let LBL_FILTER = "Active";
+      let LBL_SEARCH = "";
+
+      const CODE39 = {
+        "0": "nnnwwnwnn", "1": "wnnwnnnnw", "2": "nnwwnnnnw", "3": "wnwwnnnnn",
+        "4": "nnnwwnnnw", "5": "wnnwwnnnn", "6": "nnwwwnnnn", "7": "nnnwnnwnw",
+        "8": "wnnwnnwnn", "9": "nnwwnnwnn", "A": "wnnnnwnnw", "B": "nnwnnwnnw",
+        "C": "wnwnnwnnn", "D": "nnnnwwnnw", "E": "wnnnwwnnn", "F": "nnwnwwnnn",
+        "G": "nnnnnwwnw", "H": "wnnnnwwnn", "I": "nnwnnwwnn", "J": "nnnnwwwnn",
+        "K": "wnnnnnnww", "L": "nnwnnnnww", "M": "wnwnnnnwn", "N": "nnnnwnnww",
+        "O": "wnnnwnnwn", "P": "nnwnwnnwn", "Q": "nnnnnnwww", "R": "wnnnnnwwn",
+        "S": "nnwnnnwwn", "T": "nnnnwnwwn", "U": "wwnnnnnnw", "V": "nwwnnnnnw",
+        "W": "wwwnnnnnn", "X": "nwnnwnnnw", "Y": "wwnnwnnnn", "Z": "nwwnwnnnn",
+        "-": "nwnnnnwnw", ".": "wwnnnnwnn", " ": "nwwnnnwnn", "*": "nwnnwnwnn"
+      };
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function toast(msg) {
+        if (typeof showToast === "function") showToast(msg);
+      }
+
+      function buildBarcodeSvg(rawCode) {
+        const clean = String(rawCode || "").toUpperCase().replace(/[^0-9A-Z\-. ]/g, "").trim();
+        if (!clean) return "";
+        const full = `*${clean}*`;
+        const narrow = 1.4;
+        const wide = 3.5;
+        let x = 4;
+        const rects = [];
+
+        for (let c = 0; c < full.length; c++) {
+          const pat = CODE39[full[c]];
+          if (!pat) continue;
+          for (let i = 0; i < 9; i++) {
+            const w = pat[i] === "w" ? wide : narrow;
+            if (i % 2 === 0) {
+              rects.push(`<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="28" fill="#000"/>`);
+            }
+            x += w;
+          }
+          x += narrow;
+        }
+        const totalW = Math.ceil(x + 4);
+        return `<svg viewBox="0 0 ${totalW} 28" preserveAspectRatio="none" style="width:100%;max-width:210px;height:28px;display:block;margin:2px auto 0;">${rects.join("")}</svg>`;
+      }
+
+      function getWebhookUrl() {
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.googleSheetWebhookUrl) {
+            return String(STORE.settings.googleSheetWebhookUrl).trim();
+          }
+        } catch (_) {}
+        const inp = document.querySelector("input[id*='webhook' i], input[id*='sheet' i]");
+        return inp ? inp.value.trim() : "";
+      }
+
+      function getPin() {
+        const saved = localStorage.getItem("rcc_analytics_pin");
+        if (saved) return saved;
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings) {
+            const s = STORE.settings;
+            const p = s.adminPin || s.apiPin || s.ordersPin || s.sheetPin;
+            if (p) return String(p).trim();
+          }
+        } catch (_) {}
+        const pinInp = document.querySelector("input[id*='pin' i]");
+        if (pinInp && pinInp.value && pinInp.value.trim()) return pinInp.value.trim();
+        return "7860";
+      }
+
+      function loadSenderCfg() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("rcc_sender_cfg") || "null");
+          if (saved && typeof saved === "object") return saved;
+        } catch (_) {}
+        const brand = (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.brandName) || "Razacustomcraft";
+        const phone = (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.whatsappNumber) || "";
+        return {
+          name: brand,
+          phone: phone,
+          address: "Modasa, Gujarat - 383315"
+        };
+      }
+
+      function saveSenderCfg() {
+        const cfg = {
+          name: (document.getElementById("lbl-from-name")?.value || "").trim() || "Razacustomcraft",
+          phone: (document.getElementById("lbl-from-phone")?.value || "").trim(),
+          address: (document.getElementById("lbl-from-addr")?.value || "").trim()
+        };
+        localStorage.setItem("rcc_sender_cfg", JSON.stringify(cfg));
+        toast("Return address save ho gaya!");
+      }
+
+      function buildLabelsTabDom() {
+        if (document.getElementById("tab-labels")) return;
+
+        const anchorBtn =
+          document.querySelector('.tab-btn[data-tab="traffic"]') ||
+          document.querySelector('.tab-btn[data-tab="orders"]');
+        if (anchorBtn && !document.querySelector('.tab-btn[data-tab="labels"]')) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("data-tab", "labels");
+          btn.textContent = "🖨️ Print Labels";
+          btn.addEventListener("click", () => window.switchTab("labels"));
+          anchorBtn.insertAdjacentElement("afterend", btn);
+        }
+
+        const anchorSec =
+          document.getElementById("tab-traffic") ||
+          document.getElementById("tab-orders");
+        if (!anchorSec) return;
+
+        const sender = loadSenderCfg();
+        const sec = document.createElement("section");
+        sec.id = "tab-labels";
+        sec.className = "hidden";
+        sec.innerHTML = `
+          <div class="lbl-wrap">
+            <div class="lbl-head">
+              <h2>🖨️ A4 Bulk Shipping Labels &amp; Mini Bills (4 / Page)</h2>
+              <button type="button" class="lbl-btn" id="lbl-refresh-btn">↻ Reload Orders</button>
+            </div>
+
+            <div class="lbl-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:13px;">📦 Return Address (FROM — Label par print hoga)</strong>
+                <button type="button" class="lbl-btn lbl-btn-light" id="lbl-save-sender" style="padding:5px 11px;font-size:12px;">💾 Save Address</button>
+              </div>
+              <div class="lbl-sender-grid">
+                <input type="text" id="lbl-from-name" class="lbl-input" placeholder="Shop / Brand Name" value="${esc(sender.name)}" />
+                <input type="text" id="lbl-from-phone" class="lbl-input" placeholder="Return Phone Number" value="${esc(sender.phone)}" />
+                <input type="text" id="lbl-from-addr" class="lbl-input" placeholder="Full Return Address with PIN" value="${esc(sender.address)}" />
+              </div>
+            </div>
+
+            <div class="lbl-actions-sticky">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <strong id="lbl-sel-count" style="font-size:13px;">Selected: 0 orders</strong>
+                <button type="button" class="lbl-btn lbl-btn-light" id="lbl-sel-all" style="padding:5px 10px;font-size:12px;">Select All Shown</button>
+                <button type="button" class="lbl-btn lbl-btn-light" id="lbl-sel-none" style="padding:5px 10px;font-size:12px;">Clear</button>
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="lbl-hide-price" style="accent-color:#b8860b;" />
+                  Hide Price (Gift)
+                </label>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="lbl-btn lbl-btn-gold" id="lbl-print-full">🖨️ Print Labels + Bills (4/A4)</button>
+                <button type="button" class="lbl-btn" id="lbl-print-bill">🧾 Only Mini Bills (Shiprocket)</button>
+              </div>
+            </div>
+
+            <div class="lbl-card">
+              <div class="lbl-bar">
+                <div class="lbl-pills" id="lbl-filters">
+                  <button type="button" class="lbl-pill active" data-f="Active">Pending / Ready</button>
+                  <button type="button" class="lbl-pill" data-f="Shipped">Shipped</button>
+                  <button type="button" class="lbl-pill" data-f="Delivered">Delivered</button>
+                  <button type="button" class="lbl-pill" data-f="All">All Orders</button>
+                </div>
+                <input type="text" id="lbl-search" class="lbl-input" placeholder="Search Order ID, Name, Phone..." style="max-width:250px;" />
+              </div>
+              <div id="lbl-list" class="lbl-list">
+                <div class="lbl-empty">Orders load ho rahe hain...</div>
+              </div>
+            </div>
+          </div>
+        `;
+        anchorSec.insertAdjacentElement("afterend", sec);
+
+        document.getElementById("lbl-refresh-btn").addEventListener("click", () => fetchOrdersForLabels(true));
+        document.getElementById("lbl-save-sender").addEventListener("click", saveSenderCfg);
+        document.getElementById("lbl-sel-all").addEventListener("click", selectAllVisible);
+        document.getElementById("lbl-sel-none").addEventListener("click", () => {
+          LBL_SELECTED.clear();
+          renderLabelsList();
+        });
+        document.getElementById("lbl-print-full").addEventListener("click", () => openPrintSheet("full"));
+        document.getElementById("lbl-print-bill").addEventListener("click", () => openPrintSheet("bill"));
+        document.getElementById("lbl-search").addEventListener("input", e => {
+          LBL_SEARCH = (e.target.value || "").trim().toLowerCase();
+          renderLabelsList();
+        });
+
+        document.querySelectorAll("#lbl-filters .lbl-pill").forEach(pill => {
+          pill.addEventListener("click", () => {
+            LBL_FILTER = pill.getAttribute("data-f");
+            document.querySelectorAll("#lbl-filters .lbl-pill").forEach(p => p.classList.remove("active"));
+            pill.classList.add("active");
+            renderLabelsList();
+          });
+        });
+      }
+
+      async function fetchOrdersForLabels(forceRemote) {
+        if (!forceRemote && typeof LIVE_ORDERS !== "undefined" && Array.isArray(LIVE_ORDERS) && LIVE_ORDERS.length > 0) {
+          LBL_ORDERS = LIVE_ORDERS.slice();
+          renderLabelsList();
+          return;
+        }
+
+        const webhook = getWebhookUrl();
+        if (!webhook || !webhook.startsWith("http")) {
+          toast("Google Sheet Webhook URL set nahi hai!");
+          return;
+        }
+
+        const btn = document.getElementById("lbl-refresh-btn");
+        if (btn) { btn.disabled = true; btn.textContent = "Loading..."; }
+
+        try {
+          const pin = getPin();
+          const res = await fetch(`${webhook}?action=getOrders&pin=${encodeURIComponent(pin)}&t=${Date.now()}`);
+          const data = await res.json();
+          if (data && data.success) {
+            LBL_ORDERS = Array.isArray(data.orders) ? data.orders : [];
+            renderLabelsList();
+            if (forceRemote) toast(`${LBL_ORDERS.length} orders load ho gaye`);
+          } else if (data && /pin/i.test(String(data.message || ""))) {
+            const entered = prompt("Orders load karne ke liye Admin PIN enter karein:", pin);
+            if (entered && entered.trim()) {
+              localStorage.setItem("rcc_analytics_pin", entered.trim());
+              if (btn) { btn.disabled = false; btn.textContent = "↻ Reload Orders"; }
+              return fetchOrdersForLabels(true);
+            }
+          } else {
+            toast((data && data.message) || "Orders load nahi ho sake");
+          }
+        } catch (_) {
+          toast("Google Apps Script connect nahi ho raha");
+        }
+
+        if (btn) { btn.disabled = false; btn.textContent = "↻ Reload Orders"; }
+      }
+
+      function getFilteredOrders() {
+        return LBL_ORDERS.filter(o => {
+          const st = String(o.status || "Order Confirmed").toLowerCase();
+          if (LBL_FILTER === "Active" && (st.includes("delivered") || st.includes("cancel"))) return false;
+          if (LBL_FILTER === "Shipped" && !st.includes("ship") && !st.includes("dispatch")) return false;
+          if (LBL_FILTER === "Delivered" && !st.includes("deliver")) return false;
+
+          if (LBL_SEARCH) {
+            const hay = `${o.orderId} ${o.customerName} ${o.phone} ${o.awbNumber} ${o.courierName} ${o.address}`.toLowerCase();
+            if (!hay.includes(LBL_SEARCH)) return false;
+          }
+          return true;
+        });
+      }
+
+      function updateSelectionCounter() {
+        const el = document.getElementById("lbl-sel-count");
+        if (!el) return;
+        const n = LBL_SELECTED.size;
+        const sheets = Math.ceil(n / 4);
+        el.textContent = n ? `Selected: ${n} orders (${sheets} A4 ${sheets > 1 ? "Sheets" : "Sheet"})` : "Selected: 0 orders";
+      }
+
+      function selectAllVisible() {
+        getFilteredOrders().forEach(o => LBL_SELECTED.add(String(o.orderId)));
+        renderLabelsList();
+      }
+
+      function renderLabelsList() {
+        const box = document.getElementById("lbl-list");
+        if (!box) return;
+        const list = getFilteredOrders();
+        updateSelectionCounter();
+
+        if (!list.length) {
+          box.innerHTML = `<div class="lbl-empty">Is filter mein koi order nahi mila.</div>`;
+          return;
+        }
+
+        box.innerHTML = list.map(o => {
+          const id = String(o.orderId);
+          const checked = LBL_SELECTED.has(id);
+          const codDue = Number(o.balanceCod) || 0;
+          const payBadge = codDue > 0
+            ? `<span class="lbl-tag lbl-t-cod">COD ₹${codDue}</span>`
+            : `<span class="lbl-tag lbl-t-prepaid">PREPAID</span>`;
+          const courierTxt = (o.courierName || o.awbNumber)
+            ? ` • 🚚 ${esc(o.courierName || "Courier")}${o.awbNumber ? ` (${esc(o.awbNumber)})` : ""}`
+            : "";
+
+          return `
+            <label class="lbl-row ${checked ? "selected" : ""}">
+              <input type="checkbox" data-oid="${esc(id)}" ${checked ? "checked" : ""} />
+              <div class="lbl-row-body">
+                <div class="lbl-row-top">
+                  <strong>#${esc(id)}</strong>
+                  <span>${esc(o.customerName)}</span>
+                  <span style="color:#555;font-size:12px;">📞 ${esc(o.phone)}</span>
+                  ${payBadge}
+                  <span class="lbl-tag lbl-t-status">${esc(o.status || "Confirmed")}</span>
+                </div>
+                <div class="lbl-meta">📍 ${esc(o.address || "No address")}${courierTxt}</div>
+                <div class="lbl-items-txt">${esc((o.itemsSummary || "").slice(0, 180))}</div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        box.querySelectorAll('input[type="checkbox"][data-oid]').forEach(cb => {
+          cb.addEventListener("change", () => {
+            const oid = cb.getAttribute("data-oid");
+            if (cb.checked) LBL_SELECTED.add(oid);
+            else LBL_SELECTED.delete(oid);
+            cb.closest(".lbl-row")?.classList.toggle("selected", cb.checked);
+            updateSelectionCounter();
+          });
+        });
+      }
+
+      function buildSingleCardHtml(o, mode, sender, hidePrice) {
+        const codDue = Number(o.balanceCod) || 0;
+        const paidOnline = Number(o.paidOnline) || 0;
+        const totalAmt = Number(o.totalAmount) || 0;
+        const hasAwb = Boolean(String(o.awbNumber || "").trim());
+        const courierName = String(o.courierName || "").trim();
+        const barcodeHtml = hasAwb ? buildBarcodeSvg(o.awbNumber) : "";
+
+        const addrHighlighted = esc(o.address || "").replace(
+          /\b(\d{6})\b/g,
+          "<strong style='font-size:12px;text-decoration:underline;'>$1</strong>"
+        );
+
+        const priceRowHtml = hidePrice
+          ? `<div class="p-gift">🎁 GIFT ORDER — Price Hidden</div>`
+          : `<div class="p-money">
+               <span>Total: <b>₹${totalAmt}</b></span>
+               <span>Paid: <b>₹${paidOnline}</b></span>
+               <span>COD Due: <b>₹${codDue}</b></span>
+             </div>`;
+
+        if (mode === "bill") {
+          return `
+            <div class="card card-bill">
+              <div class="top-brand">
+                <div>
+                  <div class="brand-name">${esc(sender.name)}</div>
+                  <div class="brand-sub">Handcrafted Keepsakes &bull; razacustomcraft.in</div>
+                </div>
+                <div class="bill-pill">PACKING SLIP</div>
+              </div>
+              <div class="meta-grid">
+                <div><b>Order ID:</b> #${esc(o.orderId)}</div>
+                <div><b>Date:</b> ${esc(String(o.date || "").split(" ")[0])}</div>
+                <div><b>Customer:</b> ${esc(o.customerName)}</div>
+                <div><b>Phone:</b> ${esc(o.phone)}</div>
+              </div>
+              ${(courierName || hasAwb) ? `<div class="courier-mini">🚚 <b>${esc(courierName || "Courier")}:</b> ${esc(o.awbNumber || "Booked")}</div>` : ""}
+              <div class="bill-items-box">
+                <div class="sec-lbl">ITEMS &amp; CUSTOMIZATION</div>
+                <div class="items-pre">${esc(o.itemsSummary || "Custom Craft Order")}</div>
+                ${o.note ? `<div class="note-line"><b>Note:</b> ${esc(o.note)}</div>` : ""}
+              </div>
+              <div class="bill-foot">
+                ${priceRowHtml}
+                <div class="thanks">Thank you for supporting handmade craft! Support: ${esc(sender.phone || "razacustomcraft.in")}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const modeBadge = codDue > 0
+          ? `<div class="pay-badge cod">COD: ₹${codDue}</div>`
+          : `<div class="pay-badge prepaid">PREPAID</div>`;
+
+        const trackSection = hasAwb
+          ? `<div class="track-box">
+               <div class="track-head"><span>${esc(courierName || "COURIER")}</span><b>AWB: ${esc(o.awbNumber)}</b></div>
+               ${barcodeHtml}
+             </div>`
+          : `<div class="track-box track-empty">
+               <span>${esc(courierName || "INDIA POST / COURIER BARCODE AREA")}</span>
+             </div>`;
+
+        return `
+          <div class="card">
+            <div class="lbl-top">
+              <div>
+                <div class="brand-name">${esc(sender.name)}</div>
+                <div class="oid-txt">Order #${esc(o.orderId)} &bull; ${esc(String(o.date || "").split(" ")[0])}</div>
+              </div>
+              ${modeBadge}
+            </div>
+
+            ${trackSection}
+
+            <div class="to-box">
+              <div class="sec-lbl">SHIP TO (DELIVER TO):</div>
+              <div class="to-name">${esc(o.customerName)}</div>
+              <div class="to-addr">${addrHighlighted}</div>
+              <div class="to-phone">📞 Ph: ${esc(o.phone)}</div>
+            </div>
+
+            <div class="from-box">
+              <b>FROM:</b> ${esc(sender.name)}${sender.phone ? ` (${esc(sender.phone)})` : ""} — ${esc(sender.address)}
+            </div>
+
+            <div class="cut-line"><span>✂ MINI BILL / PACKING SLIP (KEEP INSIDE BOX)</span></div>
+
+            <div class="mini-slip">
+              <div class="mini-items">${esc(o.itemsSummary || "Custom Craft Item")}</div>
+              ${o.note ? `<div class="note-line"><b>Note:</b> ${esc(o.note)}</div>` : ""}
+              ${priceRowHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function openPrintSheet(mode) {
+        const chosen = LBL_ORDERS.filter(o => LBL_SELECTED.has(String(o.orderId)));
+        if (!chosen.length) {
+          toast("Pehle kam se kam 1 order tick (select) karein!");
+          return;
+        }
+
+        const sender = {
+          name: (document.getElementById("lbl-from-name")?.value || "").trim() || "Razacustomcraft",
+          phone: (document.getElementById("lbl-from-phone")?.value || "").trim(),
+          address: (document.getElementById("lbl-from-addr")?.value || "").trim()
+        };
+        const hidePrice = Boolean(document.getElementById("lbl-hide-price")?.checked);
+
+        const pagesHtml = [];
+        for (let i = 0; i < chosen.length; i += 4) {
+          const chunk = chosen.slice(i, i + 4);
+          const cards = chunk.map(o => buildSingleCardHtml(o, mode, sender, hidePrice)).join("");
+          pagesHtml.push(`<div class="a4-sheet">${cards}</div>`);
+        }
+
+        const win = window.open("", "_blank");
+        if (!win) {
+          toast("Popup blocked hai — browser mein popup allow karein.");
+          return;
+        }
+
+        const docTitle = mode === "bill" ? "Razacustomcraft Mini Bills (A4)" : "Razacustomcraft Shipping Labels (A4)";
+        const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>${esc(docTitle)}</title>
+  <style>
+    @page { size: A4 portrait; margin: 5mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+      background: #e9e9e9;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 13px;
+    }
+    .no-print button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #d4af37;
+      color: #111;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .a4-sheet {
+      width: 200mm;
+      height: 285mm;
+      margin: 10px auto;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3mm;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+    .card {
+      border: 1.3px dashed #333;
+      padding: 3.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #fff;
+    }
+    .lbl-top, .top-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      border-bottom: 1.5px solid #111;
+      padding-bottom: 2.5mm;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; }
+    .brand-sub, .oid-txt { font-size: 10px; color: #333; margin-top: 1px; }
+    .pay-badge {
+      padding: 3px 8px;
+      border: 1.5px solid #111;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border-radius: 4px;
+    }
+    .pay-badge.cod { background: #111; color: #fff; }
+    .pay-badge.prepaid { background: #f2f2f2; color: #111; }
+    .bill-pill {
+      padding: 2px 7px;
+      border: 1px solid #111;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 3px;
+    }
+    .track-box {
+      border: 1px solid #222;
+      padding: 2mm;
+      margin: 2mm 0;
+      border-radius: 3px;
+      text-align: center;
+    }
+    .track-empty {
+      min-height: 11mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #666;
+      border-style: dotted;
+    }
+    .track-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      margin-bottom: 1px;
+    }
+    .to-box {
+      border: 1.2px solid #111;
+      border-radius: 4px;
+      padding: 2.5mm;
+      margin-bottom: 2mm;
+    }
+    .sec-lbl { font-size: 8.5px; font-weight: 800; color: #444; letter-spacing: 0.4px; margin-bottom: 2px; }
+    .to-name { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+    .to-addr { font-size: 10.5px; line-height: 1.32; margin-bottom: 3px; word-break: break-word; }
+    .to-phone { font-size: 11.5px; font-weight: 800; }
+    .from-box {
+      font-size: 9px;
+      line-height: 1.3;
+      color: #222;
+      padding-bottom: 2mm;
+    }
+    .cut-line {
+      border-top: 1.2px dashed #444;
+      text-align: center;
+      margin: 1mm 0 1.5mm;
+      position: relative;
+      height: 10px;
+    }
+    .cut-line span {
+      background: #fff;
+      padding: 0 5px;
+      font-size: 8px;
+      font-weight: 700;
+      color: #333;
+      position: relative;
+      top: -6px;
+    }
+    .mini-slip { flex: 1; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .mini-items, .items-pre {
+      font-size: 9.5px;
+      line-height: 1.28;
+      white-space: pre-line;
+      overflow: hidden;
+      max-height: 24mm;
+    }
+    .card-bill .items-pre { max-height: 62mm; font-size: 10.5px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 8px;
+      font-size: 10px;
+      padding: 2.5mm 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .courier-mini {
+      font-size: 10px;
+      background: #f5f5f5;
+      padding: 4px 6px;
+      border-radius: 3px;
+      margin-top: 2mm;
+    }
+    .bill-items-box { flex: 1; padding: 2.5mm 0; overflow: hidden; }
+    .note-line { font-size: 9px; color: #333; margin-top: 3px; }
+    .p-money {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #111;
+      padding-top: 2mm;
+      margin-top: 2mm;
+      font-size: 10px;
+    }
+    .p-gift {
+      border-top: 1px solid #111;
+      padding-top: 2mm;
+      margin-top: 2mm;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .thanks {
+      font-size: 8.5px;
+      text-align: center;
+      color: #444;
+      margin-top: 2mm;
+      border-top: 1px dotted #999;
+      padding-top: 1.5mm;
+    }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .a4-sheet { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <span>${esc(docTitle)} &bull; ${chosen.length} Orders (${pagesHtml.length} A4 Page)</span>
+    <button type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+  ${pagesHtml.join("")}
+</body>
+</html>`;
+
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        win.focus();
+        setTimeout(() => { try { win.print(); } catch (_) {} }, 350);
+      }
+
+      function hookLabelsSwitchTab() {
+        if (typeof window.switchTab !== "function" || window.__rccLabelsHooked) return;
+        window.__rccLabelsHooked = true;
+        const origSwitch = window.switchTab;
+        window.switchTab = function (tabName) {
+          origSwitch(tabName);
+          const sec = document.getElementById("tab-labels");
+          if (sec) sec.classList.toggle("hidden", tabName !== "labels");
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          if (tabName === "labels") {
+            fetchOrdersForLabels(false);
+          }
+        };
+      }
+
+      function initLabelsTab() {
+        buildLabelsTabDom();
+        hookLabelsSwitchTab();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLabelsTab);
+      } else {
+        initLabelsTab();
+      }
+    })();
+  </script>
 </body>
 </html>

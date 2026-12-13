@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 177,
+      "title": "Handmade Black & Silver Star Rhinestone Phone Cover – Sparkle Bling Case8999",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1200,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1797144389775.webp",
+      "description": "Make a bold statement with this hand-studded black rhinestone phone case featuring shimmering silver star motifs. Crafted with high-shine crystals for a luxe, eye-catching sparkle and durable grip—available for all major phone models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 176,
       "title": "Custom Islamic Graduation Calligraphy Frame – Wa Ma Tawfiqi Illa Billah",
       "category": "frames",

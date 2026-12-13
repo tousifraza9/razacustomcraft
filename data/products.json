@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 180,
+      "title": "Handmade White Pearl Phone Case with Hot Pink Rhinestone Bow",
+      "category": "covers",
+      "price": 950,
+      "mrp": 1100,
+      "badge": "Trending Coquette",
+      "inStock": true,
+      "image": "assets/images/prod_1797144831271.webp",
+      "description": "Chic, feminine, and timeless—this handcrafted phone cover is completely studded with glossy white pearls in varied sizes and topped with a sparkling magenta rhinestone bow. A dreamy coquette accessory made to order for your phone model.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 179,
       "title": "Pastel Pink & Blue Striped Full Rhinestone Phone Cover",
       "category": "covers",

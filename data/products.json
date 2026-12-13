@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 173,
+      "title": "Customized Crystal Islamic Baby Name Frame – Personalized  Nursery Decor",
+      "category": "frames",
+      "price": 1500,
+      "mrp": 1680,
+      "badge": "Handmade Luxury ✨",
+      "inStock": true,
+      "image": "assets/images/prod_1797135039132.webp",
+      "description": "Celebrate your little one with this luxury crystal-bordered baby name frame featuring custom Arabic calligraphy, Bismillah, Surah Al-Kahf verse, and pastel teddy & cloud artwork. A timeless keepsake for baby showers, newborn gifts, and nursery decor.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 172,
       "title": "Personalized Nikah Frame",
       "category": "frames",

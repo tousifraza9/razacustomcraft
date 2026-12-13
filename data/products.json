@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 174,
+      "title": "Personalized English & Arabic Name  Frame – Minimalist Floral Wall Art",
+      "category": "frames",
+      "price": 550,
+      "mrp": 700,
+      "badge": "Customizable 💖",
+      "inStock": true,
+      "image": "assets/images/prod_1797136100012.webp",
+      "description": "Add a clean, personal touch to your space with this minimalist wooden frame featuring a custom initial, English and Arabic name typography, soft floral accents, Ideal for nursery decor, birthdays, and thoughtful gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 173,
       "title": "Customized Crystal Islamic Baby Name Frame – Personalized  Nursery Decor",
       "category": "frames",

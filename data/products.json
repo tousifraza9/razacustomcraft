@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 179,
+      "title": "Pastel Pink & Blue Striped Full Rhinestone Phone Cover",
+      "category": "covers",
+      "price": 820,
+      "mrp": 999,
+      "badge": "Handmade Glam",
+      "inStock": true,
+      "image": "assets/images/prod_1797144635725.webp",
+      "description": "Stand out with this vibrant, fully hand-embellished phone case featuring alternating pastel pink and sky blue crystal stripes. Finished with playful star, heart, pearl, and custom initial accents around the camera—perfect for adding colorful sparkle to your everyday look.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 178,
       "title": "Personalized Initial Clear Phone Case with Pearl Border & Rhinestone Trim",
       "category": "covers",

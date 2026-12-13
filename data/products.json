@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 175,
+      "title": "Personalized MBBS Doctor Graduation Islamic Frame – Stethoscope & Calligraphy Art",
+      "category": "frames",
+      "price": 599,
+      "mrp": 799,
+      "badge": "Custom Doctor Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1797143192505.webp",
+      "description": "Turn a special achievement into a lasting memory with our custom Islamic graduation frame. Featuring hand-lettered Quranic calligraphy, tailored illustrations, and personalized details, it makes a heartfelt gift for doctors, scholars, and graduates starting their next chapter.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 174,
       "title": "Personalized English & Arabic Name  Frame – Minimalist Floral Wall Art",
       "category": "frames",

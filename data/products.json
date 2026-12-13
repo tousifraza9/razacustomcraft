@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 176,
+      "title": "Custom Islamic Graduation Calligraphy Frame – Wa Ma Tawfiqi Illa Billah",
+      "category": "frames",
+      "price": 550,
+      "mrp": 700,
+      "badge": "Graduation Special",
+      "inStock": true,
+      "image": "assets/images/prod_1797143472798.webp",
+      "description": "Celebrate academic and Islamic milestones with this personalized graduation calligraphy frame featuring \"Wa Ma Tawfiqi Illa Billah,\" a classic graduation cap illustration, and custom name & date. Finished with a subtle gold border inside a textured black frame, it makes a meaningful gift for Alimah graduations and degree achievements.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 175,
       "title": "Personalized MBBS Doctor Graduation Islamic Frame – Stethoscope & Calligraphy Art",
       "category": "frames",

@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 178,
+      "title": "Personalized Initial Clear Phone Case with Pearl Border & Rhinestone Trim",
+      "category": "covers",
+      "price": 350,
+      "mrp": 500,
+      "badge": "Custom Initial",
+      "inStock": true,
+      "image": "assets/images/prod_1797144443990.webp",
+      "description": "Add a personal touch to your phone with this clear handmade cover framed in classic white pearls and sparkling silver rhinestones. Custom-crafted with your chosen crystal initial, delicate heart gem, and tiny star accents—available in all letters and phone models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 177,
       "title": "Handmade Black & Silver Star Rhinestone Phone Cover – Sparkle Bling Case8999",
       "category": "covers",

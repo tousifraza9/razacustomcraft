@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 183,
+      "title": "Handmade Boho Tropical Leaf Rhinestone Wall Art Frame",
+      "category": "rhinstone-frames",
+      "price": 1050,
+      "mrp": 1500,
+      "badge": "Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1797268351044.webp",
+      "description": "A sparkling handcrafted wall frame featuring lush green tropical leaves and warm amber sun accents made with shimmering rhinestones on a clean cream background, finished in a natural light wood frame.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 182,
       "title": "Personalized 3D Nikah Thumbprint Frame",
       "category": "cards",

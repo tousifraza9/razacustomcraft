@@ -98,6 +98,22 @@
   ],
   "products": [
     {
+      "id": 181,
+      "title": "Personalized Minimalist Umrah Mubarak Frame",
+      "category": "frames",
+      "price": 550,
+      "mrp": 750,
+      "badge": "Bestseller",
+      "inStock": true,
+      "image": "assets/images/prod_1797265192477.webp",
+      "description": "A modern custom keepsake featuring elegant Arabic calligraphy, sacred Kaaba illustration, personalized names, pilgrimage date,",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 180,
       "title": "Handmade White Pearl Phone Case with Hot Pink Rhinestone Bow",
       "category": "covers",

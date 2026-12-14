@@ -99,14 +99,14 @@
   "products": [
     {
       "id": 182,
-      "title": "Custom Islamic Nikah Thumbprint Keepsake Frame",
+      "title": "Personalized 3D Nikah Thumbprint Frame",
       "category": "cards",
       "price": 899,
-      "mrp": 1100,
-      "badge": "Premium collection",
+      "mrp": 1199,
+      "badge": "Wedding special",
       "inStock": true,
-      "image": "assets/images/prod_1797265333525.webp",
-      "description": "An exquisite 3D memory frame adorned with rich maroon  petals, pearls, \"We Created You in Pairs\" calligraphy, couple's names, wedding date, and a thumbprint heart area.",
+      "image": "assets/images/prod_1797265658989.webp",
+      "description": "An exquisite 3D memory frame adorned with rich maroon velvet petals, pearls, \"We Created You in Pairs\" calligraphy, couple's names, wedding date, and a thumbprint heart area.",
       "paymentOptions": {
         "prepaid": true,
         "partialCod": true,

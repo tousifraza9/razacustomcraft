@@ -80,6 +80,11 @@
       "id": "handmade-bookmark",
       "name": "Handmade Bookmark",
       "customType": "cover"
+    },
+    {
+      "id": "jwellery-box",
+      "name": "Jwellery box",
+      "customType": "cover"
     }
   ],
   "coupons": [

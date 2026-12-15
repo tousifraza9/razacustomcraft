@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 185,
+      "title": "Handmade Pink Rhinestone Initial \"A\" Cherry & Bow Art – A4 White Frame",
+      "category": "rhinstone-frames",
+      "price": 999,
+      "mrp": 1199,
+      "badge": "Trending",
+      "inStock": true,
+      "image": "assets/images/prod_1797306846483.webp",
+      "description": "Elevate your room decor with this dazzling handcrafted A4 wall frame. Designed with sparkling pink rhinestones across the letter \"A\", finished with a matching coquette bow and glittering red crystal cherries inside a sleek, minimalist white frame. Available in custom initials—ideal for bedroom decor or aesthetic gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 184,
       "title": "Customized Arabic & English Name Rhinestone & Pearl Butterfly 3-Drawer Jewelry Box",
       "category": "jwellery-box",

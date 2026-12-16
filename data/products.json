@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 188,
+      "title": "Custom Rhinestone Red Rose Nikah & Wedding Frame | Arabic Calligraphy Couple Gift",
+      "category": "rhinstone-frames",
+      "price": 799,
+      "mrp": 1099,
+      "badge": "Custom Names & Date",
+      "inStock": true,
+      "image": "assets/images/prod_1797394857526.webp",
+      "description": "Celebrate a blessed union with this bespoke handmade wedding frame. Hand-embellished with shimmering red and green rhinestones forming a blooming rose, paired with Arabic calligraphy (\"Bismillah\", \"And We created you in pairs\", and the Nikah Dua), personalized couple names, and your wedding date in a clean white frame.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 187,
       "title": "Handmade Pink Rhinestone Bow \"Always Start With Bismillah\"  Wall Frame",
       "category": "rhinstone-frames",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 187,
+      "title": "Handmade Pink Rhinestone Bow \"Always Start With Bismillah\"  Wall Frame",
+      "category": "rhinstone-frames",
+      "price": 699,
+      "mrp": 999,
+      "badge": "Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1797394666051.webp",
+      "description": "Add a soft, sparkling reminder to your space with this handcrafted A4 wall frame. Featuring an intricate pink rhinestone bow on a crisp white background with \"Always start with Bismillah\" calligraphy, it comes set in a sleek black frame—ideal for bedrooms, entryways, desks, or thoughtful gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 186,
       "title": "Customized Arabic & English Name Rhinestone & Pearl Butterfly 3-Drawer Jewelry Box",
       "category": "covers",

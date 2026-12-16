@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 190,
+      "title": "Luxury Clear Teardrop Crystal Border Phone Cover",
+      "category": "covers",
+      "price": 550,
+      "mrp": 700,
+      "badge": "Crystal Glam",
+      "inStock": true,
+      "image": "assets/images/prod_1797426594913.webp",
+      "description": "Elevate your phone with this transparent case bordered with sparkling teardrop crystals and delicate rhinestone accents. Designed to dazzle while letting your phone’s original color shine through. Available for all phone models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 189,
       "title": "Handmade Black & Silver Rhinestone Phone Cover",
       "category": "covers",

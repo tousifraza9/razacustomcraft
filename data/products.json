@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 189,
+      "title": "Handmade Black & Silver Rhinestone Phone Cover",
+      "category": "covers",
+      "price": 799,
+      "mrp": 1000,
+      "badge": "Handmade Bling",
+      "inStock": true,
+      "image": "assets/images/prod_1797426449681.webp",
+      "description": "Stand out with this handcrafted black and silver rhinestone phone case in a bold  Carefully embellished with sparkling crystals for a sleek, high-glam finish. Custom-made for all phone models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 188,
       "title": "Custom Rhinestone Red Rose Nikah & Wedding Frame | Arabic Calligraphy Couple Gift",
       "category": "rhinstone-frames",

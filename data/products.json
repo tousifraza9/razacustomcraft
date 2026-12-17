@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 191,
+      "title": "Luxury Pink Bow Rhinestone Phone Cover ✨🎀",
+      "category": "covers",
+      "price": 999,
+      "mrp": 1299,
+      "badge": "Luxury Phone Cover",
+      "inStock": true,
+      "image": "assets/images/prod_1797503999780.webp",
+      "description": "Apne phone ko dein ek sparkling aur glamorous look is stunning pink bow rhinestone cover ke saath. ✨💎\n\nIske shining crystal stones aur cute bow design har light mein chamakte hain—chahe party ho, daily styling ya kisi ko gift dena ho, yeh cover har look ko special bana dega. 🎀",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 190,
       "title": "Luxury Clear Teardrop Crystal Border Phone Cover",
       "category": "covers",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 193,
+      "title": "Handmade Pearl Border Personalized Nikah Certificate Frame",
+      "category": "cards",
+      "price": 1099,
+      "mrp": 1499,
+      "badge": "Custom Nikah Keepsake",
+      "inStock": true,
+      "image": "assets/images/prod_1797594201380.webp",
+      "description": "Hand-embellished frame densely bordered with glossy white pearls of varied sizes, paired with a personalized Nikah certificate card. Features subtle gold geometric detailing, Bismillah and Quranic verses with English translation, custom couple names, date, and dedicated Bride & Groom signature spaces—a timeless keepsake for Nikah ceremonies and wedding gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 192,
       "title": "Handmade Pearl & Rhinestone \"Bride\" Handle Tumbler",
       "category": "handmade-rhinstone-water-bottle",

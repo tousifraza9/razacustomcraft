@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 192,
+      "title": "Handmade Pearl & Rhinestone \"Bride\" Handle Tumbler",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 1199,
+      "mrp": 1500,
+      "badge": "Handmade Bridal Pick",
+      "inStock": true,
+      "image": "assets/images/prod_1797593994257.webp",
+      "description": "Handcrafted white matte handle tumbler embellished with glossy white pearls and sparkling silver rhinestone \"Bride\" lettering, complete with a stainless steel rim, clear lid, and straw. A timeless keepsake for bridal showers, weddings, and bridal gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 191,
       "title": "Luxury Pink Bow Rhinestone Phone Cover ✨🎀",
       "category": "covers",

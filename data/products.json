@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 194,
+      "title": "Handmade White Pearl & Pink Crystal Heart Phone Case",
+      "category": "covers",
+      "price": 750,
+      "mrp": 1000,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1797677104076.webp",
+      "description": "Handcrafted luxury phone case encrusted with lustrous white pearls and sparkling pink rhinestone hearts. Custom-made for all phone models—perfect for everyday elegance or thoughtful gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 193,
       "title": "Handmade Pearl Border Personalized Nikah Certificate Frame",
       "category": "cards",

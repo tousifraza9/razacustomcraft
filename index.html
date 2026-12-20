@@ -2985,5 +2985,148 @@
       }, 350);
     })();
   </script>
+  <!-- ============================================================
+       SOCIAL ICONS (FOOTER + LEFT MENU DRAWER) - THEME MATCHED
+       ============================================================ -->
+  <style>
+    .rcc-social-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .rcc-social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .rcc-social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .rcc-social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer Style (Dark Charcoal + Gold) */
+    .rcc-social-footer {
+      margin: 4px 0 16px;
+      text-align: center;
+    }
+    .rcc-social-footer .rcc-social-label {
+      color: #bdb5a8;
+    }
+    .rcc-social-footer .rcc-social-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(238, 193, 75, 0.38);
+      color: #f3ece0;
+    }
+    .rcc-social-footer .rcc-social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    /* Left Menu Drawer Bottom Style (Cream + Gold) */
+    .rcc-social-drawer {
+      text-align: center;
+      padding: 14px 16px 18px;
+    }
+    .rcc-social-drawer .rcc-social-label {
+      color: var(--muted);
+    }
+    .rcc-social-drawer .rcc-social-btn {
+      background: #ffffff;
+      border: 1px solid var(--gold-border);
+      color: var(--charcoal);
+      box-shadow: 0 2px 6px rgba(26, 24, 21, 0.05);
+    }
+    .rcc-social-drawer .rcc-social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+  </style>
+
+  <script>
+    (() => {
+      // ==========================================================
+      // YAHAN APNE ASLI LINKS PASTE KAREIN (SIRF YAHIN BADALNA HAI)
+      // ==========================================================
+      const RCC_SOCIAL_LINKS = {
+        instagram: "https://www.instagram.com/razacustomcraft/",
+        facebook: "https://www.facebook.com/YOUR_FACEBOOK_PAGE",
+        whatsappChannel: "https://whatsapp.com/channel/YOUR_CHANNEL_LINK"
+      };
+
+      const ICONS = [
+        {
+          key: "instagram",
+          label: "Instagram",
+          svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
+        },
+        {
+          key: "facebook",
+          label: "Facebook",
+          svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>`
+        },
+        {
+          key: "whatsappChannel",
+          label: "WhatsApp Channel",
+          svg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path><path transform="translate(6.2 6.2) scale(0.48)" stroke-width="3.4" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`
+        }
+      ];
+
+      function buildIconsHtml(closeDrawerOnClick) {
+        const items = ICONS.filter(item => {
+          const url = String(RCC_SOCIAL_LINKS[item.key] || "").trim();
+          return url.startsWith("http");
+        }).map(item => {
+          const url = RCC_SOCIAL_LINKS[item.key].trim();
+          const extra = closeDrawerOnClick ? ` onclick="closeMenuDrawer()"` : "";
+          return `<a class="rcc-social-btn" href="${url}" target="_blank" rel="noopener noreferrer" title="${item.label}" aria-label="${item.label}"${extra}>${item.svg}</a>`;
+        }).join("");
+
+        return `<div class="rcc-social-label">Follow Us</div><div class="rcc-social-row">${items}</div>`;
+      }
+
+      function mountSocialIcons() {
+        // 1. Footer mein copyright line se theek upar
+        const footer = document.querySelector(".site-footer");
+        const footerCopy = footer && footer.querySelector(".footer-copy");
+        if (footer && !document.getElementById("rcc-social-footer")) {
+          const wrap = document.createElement("div");
+          wrap.id = "rcc-social-footer";
+          wrap.className = "rcc-social-footer";
+          wrap.innerHTML = buildIconsHtml(false);
+          if (footerCopy) footer.insertBefore(wrap, footerCopy);
+          else footer.appendChild(wrap);
+        }
+
+        // 2. Left Menu Drawer ke bilkul neeche (bottom pinned)
+        const menuPanel = document.querySelector("#menu-drawer .drawer-panel");
+        if (menuPanel && !document.getElementById("rcc-social-drawer")) {
+          const foot = document.createElement("div");
+          foot.id = "rcc-social-drawer";
+          foot.className = "drawer-foot rcc-social-drawer";
+          foot.innerHTML = buildIconsHtml(true);
+          menuPanel.appendChild(foot);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", mountSocialIcons);
+      } else {
+        mountSocialIcons();
+      }
+    })();
+  </script>
 </body>
 </html>

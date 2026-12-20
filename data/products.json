@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 199,
+      "title": "Handmade Rhinestone Phone Cover",
+      "category": "covers",
+      "price": 520,
+      "mrp": 750,
+      "badge": "Handmade Luxury Collection",
+      "inStock": true,
+      "image": "assets/images/prod_1797783712275.webp",
+      "description": "A stylish phone cover decorated with beautiful rhinestones. Give your phone a unique, sparkling and elegant look. ❤️",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 198,
       "title": "Islamic Calligraphy Wall Frame",
       "category": "calligraphy-frames",

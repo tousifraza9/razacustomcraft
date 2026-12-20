@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 198,
+      "title": "Islamic Calligraphy Wall Frame",
+      "category": "calligraphy-frames",
+      "price": 600,
+      "mrp": 750,
+      "badge": "Elegant Islamic Decor",
+      "inStock": true,
+      "image": "assets/images/prod_1797783602285.webp",
+      "description": "Beautiful Islamic calligraphy frame with an elegant design. Perfect for home decoration and gifting. 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 197,
       "title": "Elegant Nikah Couple Frame",
       "category": "covers",

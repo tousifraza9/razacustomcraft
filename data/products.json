@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 195,
+      "title": "Golden Rhinestone Arabic Calligraphy Canvas",
+      "category": "calligraphy-frames",
+      "price": 699,
+      "mrp": 899,
+      "badge": "Handcrafted with Love ✨",
+      "inStock": true,
+      "image": "assets/images/prod_1797727199621.webp",
+      "description": "Beautiful handmade canvas featuring elegant Arabic calligraphy, decorated with golden rhinestones. A perfect piece of art for your home or a special gift. 💛",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 194,
       "title": "Handmade White Pearl & Pink Crystal Heart Phone Case",
       "category": "covers",

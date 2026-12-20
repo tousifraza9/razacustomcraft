@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 197,
+      "title": "Elegant Nikah Couple Frame",
+      "category": "covers",
+      "price": 550,
+      "mrp": 750,
+      "badge": "Customised Wedding Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1797783456936.webp",
+      "description": "A beautiful personalised Nikah frame, specially designed to make your special moments unforgettable. Perfect for Nikah & Wedding. 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 196,
       "title": "Elegant Pearl Bow Transparent Mobile Cover",
       "category": "covers",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 202,
+      "title": "Luxury Golden Islamic Canvas Painting",
+      "category": "cards",
+      "price": 750,
+      "mrp": 1000,
+      "badge": "Elegant Islamic Wall Decor",
+      "inStock": true,
+      "image": "assets/images/prod_1797845058483.webp",
+      "description": "Beautiful handmade Kaaba-inspired canvas featuring golden Arabic calligraphy and elegant detailing. Perfect for Islamic home decor and gifting. 🤍✨",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 201,
       "title": "Personalized Islamic Nikah Frame",
       "category": "cards",

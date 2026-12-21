@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 201,
+      "title": "Personalized Islamic Nikah Frame",
+      "category": "cards",
+      "price": 750,
+      "mrp": 1000,
+      "badge": "Beautiful Nikah Keepsake",
+      "inStock": true,
+      "image": "assets/images/prod_1797844921822.webp",
+      "description": "Elegant handmade Nikah frame with beautiful Arabic calligraphy and pearl detailing. A special keepsake to cherish beautiful wedding memories. 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 200,
       "title": "Hexagon Islamic Calligraphy Wall Art",
       "category": "calligraphy-frames",

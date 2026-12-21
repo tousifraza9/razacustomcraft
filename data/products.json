@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 200,
+      "title": "Hexagon Islamic Calligraphy Wall Art",
+      "category": "calligraphy-frames",
+      "price": 1750,
+      "mrp": 2500,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1797842179836.webp",
+      "description": "Beautiful handmade hexagon canvas wall art with elegant Arabic calligraphy. Perfect for decorating your home and gifting your loved ones. ❤️",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 199,
       "title": "Handmade Rhinestone Phone Cover",
       "category": "covers",

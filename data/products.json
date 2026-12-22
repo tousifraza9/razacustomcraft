@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 203,
+      "title": "Luxury Rhinestone Fringe Mobile Cover ✨",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1099,
+      "badge": "Silver & Golden Available",
+      "inStock": true,
+      "image": "assets/images/prod_1797945346957.webp",
+      "description": "Give your phone a glamorous look with our beautiful Rhinestone Fringe Mobile Cover. ✨\n\nAvailable in Silver & Golden colours.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 202,
       "title": "Luxury Golden Islamic Canvas Painting",
       "category": "cards",

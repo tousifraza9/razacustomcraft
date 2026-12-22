@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 205,
+      "title": "Handmade Pink Leopard Print Rhinestone Bling Phone Case",
+      "category": "covers",
+      "price": 1099,
+      "mrp": 1399,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1797963688729.webp",
+      "description": "Make a bold statement with this handcrafted bling phone cover featuring sparkling pink, silver, and black leopard-print rhinestones. Custom-made to order for your phone model with high-shine crystals.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 204,
       "title": "Personalized Floral Baat Pakki Islamic Couple Frame",
       "category": "frames",

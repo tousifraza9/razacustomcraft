@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 204,
+      "title": "Personalized Floral Baat Pakki Islamic Couple Frame",
+      "category": "frames",
+      "price": 550,
+      "mrp": 750,
+      "badge": "Bestseller",
+      "inStock": true,
+      "image": "assets/images/prod_1797963612156.webp",
+      "description": "Mark your special milestone with this elegant floral Baat Pakki keepsake frame featuring Arabic calligraphy (\"And We Created You in Pairs\"), couple names, and date. Set in a classic black frame, ideal for engagement ceremonies and gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 203,
       "title": "Luxury Rhinestone Fringe Mobile Cover ✨",
       "category": "covers",

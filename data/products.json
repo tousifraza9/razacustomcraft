@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 207,
+      "title": "Handcrafted Pearl Beaded 'Mashallah' Floral Framed Wall Art (A4 Size)",
+      "category": "rhinstone-frames",
+      "price": 799,
+      "mrp": 1000,
+      "badge": "Handcrafted",
+      "inStock": true,
+      "image": "assets/images/prod_1798041579434.webp",
+      "description": "A beautifully handcrafted  frame wall art featuring intricate pearl-beaded \"Mashallah\" (ما شاء الله) Arabic calligraphy, adorned with delicate floral patterns on a rich purple and ornamental fabric background. Perfect for home decor, blessings, and gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 206,
       "title": "Modern Minimalist Islamic Wall Decor — Set of 3 Frames",
       "category": "calligraphy-frames",

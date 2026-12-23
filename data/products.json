@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 206,
+      "title": "Modern Minimalist Islamic Wall Decor — Set of 3 Frames",
+      "category": "calligraphy-frames",
+      "price": 1999,
+      "mrp": 2500,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1798035041986.webp",
+      "description": "A serene set of three floral Islamic calligraphy prints featuring Tawakkul, Sabr, and Shukr—designed for clean framing and home decor.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 205,
       "title": "Handmade Pink Leopard Print Rhinestone Bling Phone Case",
       "category": "covers",

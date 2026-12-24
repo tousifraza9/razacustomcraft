@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 209,
+      "title": "Pink Rhinestone Leopard Mobile Cover 💗",
+      "category": "covers",
+      "price": 1099,
+      "mrp": 1299,
+      "badge": "Custom Made",
+      "inStock": true,
+      "image": "assets/images/prod_1798125562635.webp",
+      "description": "Beautiful pink rhinestone mobile cover with stylish leopard print design and cute beaded charms. Perfect for a unique look! 💕",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 208,
       "title": "Customized Digital Tasbeeh Counter 🌸",
       "category": "luxury-sparkle-tasbeeh-counter",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 210,
+      "title": "Elegant Pearl Mirror Mobile Cover 🤍",
+      "category": "covers",
+      "price": 950,
+      "mrp": 1199,
+      "badge": "Premium Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1798128501367.webp",
+      "description": "Beautiful handmade mobile cover decorated with elegant pearls, floral details and a stylish mirror. A perfect choice for gifting! 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 209,
       "title": "Pink Rhinestone Leopard Mobile Cover 💗",
       "category": "covers",

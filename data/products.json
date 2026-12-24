@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 208,
+      "title": "Customized Digital Tasbeeh Counter 🌸",
+      "category": "covers",
+      "price": 200,
+      "mrp": 250,
+      "badge": "Handmade 🌸",
+      "inStock": true,
+      "image": "assets/images/prod_1798123514286.webp",
+      "description": "Beautifully decorated digital tasbeeh counter with pink roses and sparkling stones. Perfect for personal use and gifti",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 207,
       "title": "Handcrafted Pearl Beaded 'Mashallah' Floral Framed Wall Art (A4 Size)",
       "category": "rhinstone-frames",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 213,
+      "title": "Personalised Nika Frame",
+      "category": "cards",
+      "price": 700,
+      "mrp": 1000,
+      "badge": "Wedding special",
+      "inStock": true,
+      "image": "assets/images/prod_1798281275294.webp",
+      "description": "A beautiful handmade Nika frame, customised with couple names and special wedding details. A timeless keepsake for a lifetime of love.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 212,
       "title": "Luxury Rhinestone Tasbeeh Counter Cover",
       "category": "covers",

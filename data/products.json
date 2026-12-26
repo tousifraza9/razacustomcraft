@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 212,
+      "title": "Luxury Rhinestone Tasbeeh Counter Cover",
+      "category": "covers",
+      "price": 880,
+      "mrp": 1200,
+      "badge": "Handmade Elegance",
+      "inStock": true,
+      "image": "assets/images/prod_1798281166042.webp",
+      "description": "Beautifully handcrafted with sparkling rhinestones in elegant green and silver shades. A unique blend of style and elegance. Colors available",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 211,
       "title": "Elegant Floral Name Frame",
       "category": "frames",

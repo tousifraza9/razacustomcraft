@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 211,
+      "title": "Elegant Floral Name Frame",
+      "category": "frames",
+      "price": 600,
+      "mrp": 750,
+      "badge": "New Arrival",
+      "inStock": true,
+      "image": "assets/images/prod_1798280862713.webp",
+      "description": "A beautiful personalised frame with elegant floral details and Arabic calligraphy. Perfect for a special gift.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 210,
       "title": "Elegant Pearl Mirror Mobile Cover 🤍",
       "category": "covers",

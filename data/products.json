@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 217,
+      "title": "Pink & Iridescent Crystal Bow Rhinestone Phone Case",
+      "category": "covers",
+      "price": 750,
+      "mrp": 1000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1798385132162.webp",
+      "description": "Handcrafted with sparkling hot-pink and iridescent AB rhinestones with a sleek black crystal bow outline. A glamorous, made-to-order statement cover available for all phone models.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 216,
       "title": "Obsidian & Champagne Heart Rhinestone Phone Case",
       "category": "covers",

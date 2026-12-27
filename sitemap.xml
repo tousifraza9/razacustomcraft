@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://razacustomcraft.in/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -11,665 +12,998 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798352589421.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/215.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798352465303.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/214.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798352295456.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/213.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798281275294.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/212.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798281166042.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/211.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798280862713.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/210.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798128501367.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/209.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798125562635.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/208.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798123514286.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/207.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798041579434.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/206.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798035041986.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/205.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797963688729.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/204.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797963612156.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/203.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797945346957.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/202.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797845058483.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/201.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797844921822.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/200.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797842179836.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/199.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797783712275.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/198.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797783602285.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/197.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797783456936.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/196.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797727471575.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/195.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797727199621.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/194.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797677104076.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/193.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797594201380.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/192.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797593994257.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/191.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797503999780.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/190.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797426594913.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/189.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797426449681.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/188.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797394857526.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/187.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797394666051.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/185.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797306846483.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/184.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797306657406.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/183.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797268351044.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/182.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797265658989.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/181.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797265192477.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/180.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797144831271.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/179.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797144635725.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/178.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797144443990.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/177.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797144389775.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/176.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797143472798.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/175.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797143192505.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/174.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797136100012.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/173.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797135039132.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/172.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797097857475.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/171.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797097765192.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/170.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797049380657.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/169.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797001698154.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/168.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1797000165823.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/167.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796999934125.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/166.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796993373940.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/165.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796993253976.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/164.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796993099640.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/163.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796988650497.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/162.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796911367069.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/161.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796911187630.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/160.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796911059499.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/159.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796910119492.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/158.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796910004653.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/157.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796891549267.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/156.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796891053131.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/155.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796878576787.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/154.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796877649847.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/153.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796874637262.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/152.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796874397598.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/151.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796874223422.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/150.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796874041181.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/149.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796873699522.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/148.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796873526087.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/147.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796873286708.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/146.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796836010398.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/145.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796835650430.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/144.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796833419491.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/143.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796833324909.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/142.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796833078035.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/141.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796832259901.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/140.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796832146625.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/139.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796832057689.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/138.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796831879476.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/137.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796831760674.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/136.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796829317600.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/135.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796828697290.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/134.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796828412711.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/133.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796810111535.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/132.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796809934224.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/131.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796809707183.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/130.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796809572115.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/129.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796809393548.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/128.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808996724.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/127.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808888313.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/126.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808753248.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/125.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808654552.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/124.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808573211.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/123.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808291550.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/122.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808189055.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/121.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796808092947.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/120.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796807995651.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/119.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796807851920.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/118.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796807784583.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/117.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796807686490.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/116.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796807580387.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/115.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796807431180.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/114.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796806976848.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/113.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796806795488.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/112.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796801000608.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/111.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796799099100.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/110.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796789614785.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/109.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796789457269.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/108.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796786341213.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/107.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796786215875.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/106.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796786009428.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://razacustomcraft.in/p/105.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1796785769785.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

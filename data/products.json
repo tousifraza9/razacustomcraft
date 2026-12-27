@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 214,
+      "title": "Crimson & Blush Checkered Rhinestone Phone Case",
+      "category": "covers",
+      "price": 760,
+      "mrp": 950,
+      "badge": "Bestseller",
+      "inStock": true,
+      "image": "assets/images/prod_1798352295456.webp",
+      "description": "red and pink crystal checkerboard phone case  \nColors available",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 213,
       "title": "Personalised Nika Frame",
       "category": "cards",

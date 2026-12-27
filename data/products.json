@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 218,
+      "title": "Elegant Name Frame | Green Floral Design",
+      "category": "frames",
+      "price": 550,
+      "mrp": 700,
+      "badge": "Custom Name Frame",
+      "inStock": true,
+      "image": "assets/images/prod_1798388625598.webp",
+      "description": "A beautiful custom Name Frame featuring elegant Arabic calligraphy and a rich green floral design. A perfect choice for home decor and thoughtful gifting.\n\n✨ Elegant & Unique Design\n🎁 Perfect for Gifting\n📦 All India Delivery Available",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 217,
       "title": "Pink & Iridescent Crystal Bow Rhinestone Phone Case",
       "category": "covers",

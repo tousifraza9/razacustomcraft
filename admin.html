@@ -4079,5 +4079,63 @@
       };
     })();
   </script>
+  <!-- ============================================================
+       GOOGLE IMAGE SITEMAP UPGRADE (FOR GOOGLE IMAGES SEO)
+       ============================================================ -->
+  <script>
+    (() => {
+      function getOrigin() {
+        const raw = String((typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.domain) || "razacustomcraft.in")
+          .trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+        return "https://" + (raw || "razacustomcraft.in");
+      }
+
+      function escXml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+      }
+
+      function absImgUrl(raw, origin) {
+        const s = String(raw || "").trim();
+        if (!s || s.startsWith("data:")) return "";
+        if (/^https?:\/\//i.test(s)) return s;
+        return origin + "/" + s.replace(/^\/+/, "");
+      }
+
+      window.buildSitemapXml = function () {
+        const origin = getOrigin();
+        const today = new Date().toISOString().slice(0, 10);
+        const products = (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.products)) ? STORE.products : [];
+
+        const urls = [
+          `  <url>\n    <loc>${escXml(origin + "/")}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`
+        ];
+
+        const seen = new Set();
+        products.forEach(p => {
+          if (!p || p.id == null) return;
+          const slug = String(p.id).trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+          if (!slug || seen.has(slug)) return;
+          seen.add(slug);
+
+          const lastmod = (p.updatedAt && /^\d{4}-\d{2}-\d{2}/.test(String(p.updatedAt)))
+            ? String(p.updatedAt).slice(0, 10)
+            : today;
+          const loc = `${origin}/p/${slug}.html`;
+          const img = absImgUrl(p.image, origin);
+          const imgXml = img
+            ? `\n    <image:image>\n      <image:loc>${escXml(img)}</image:loc>\n    </image:image>`
+            : "";
+
+          urls.push(
+            `  <url>\n    <loc>${escXml(loc)}</loc>\n    <lastmod>${escXml(lastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>${imgXml}\n  </url>`
+          );
+        });
+
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
+      };
+    })();
+  </script>
 </body>
 </html>

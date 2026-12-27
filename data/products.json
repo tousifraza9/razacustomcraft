@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 215,
+      "title": "Floral Pearl Nikkah Frame",
+      "category": "frames",
+      "price": 800,
+      "mrp": 1000,
+      "badge": "Custom Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1798352465303.webp",
+      "description": "Custom framed Islamic wedding keepsake adorned with pearls, botanical prints,",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 214,
       "title": "Crimson & Blush Checkered Rhinestone Phone Case",
       "category": "covers",

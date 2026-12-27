@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 216,
+      "title": "Obsidian & Champagne Heart Rhinestone Phone Case",
+      "category": "covers",
+      "price": 900,
+      "mrp": 1150,
+      "badge": "New Drop",
+      "inStock": true,
+      "image": "assets/images/prod_1798352589421.webp",
+      "description": "Sparkling black and bronze crystal phone case featuring a layered heart motif for bold everyday glam.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 215,
       "title": "Floral Pearl Nikkah Frame",
       "category": "frames",

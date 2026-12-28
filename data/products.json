@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 221,
+      "title": "Black & Silver Rhinestone Phone Cover",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1200,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1798470950113.webp",
+      "description": "Elegant handmade phone cover decorated with sparkling black and silver rhinestones. A classy design for a unique and stylish look. 🖤",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 220,
       "title": "Rhinestone Alphabet Keychain",
       "category": "elegant-keychains",

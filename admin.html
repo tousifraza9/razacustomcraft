@@ -4951,5 +4951,482 @@
       }
     })();
   </script>
+  <!-- ============================================================
+       A4 4-IN-1 PRINT SHEET: ORDER BILL + AWB SLIP (PDF / PHOTO)
+       ============================================================ -->
+  <style>
+    #tab-a4print.hidden { display: none !important; }
+    .a4p-wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; }
+    .a4p-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .a4p-head h2 { margin: 0; font-size: 19px; font-weight: 700; color: #1a1815; }
+    .a4p-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a4p-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #855e04;
+      background: #855e04; color: #fff; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .a4p-btn:hover { background: #684902; }
+    .a4p-btn-dark { background: #1a1815; border-color: #1a1815; }
+    .a4p-btn-light { background: #fff; border-color: #d6cebe; color: #222; }
+    .a4p-tip {
+      background: #fdf6e3; border: 1px solid #e6d5b2; border-radius: 10px;
+      padding: 10px 13px; font-size: 12px; color: #4a3b14; margin-bottom: 14px; line-height: 1.5;
+    }
+    .a4p-grid {
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    @media (min-width: 760px) { .a4p-grid { grid-template-columns: 1fr 1fr; } }
+    .a4p-slot {
+      background: #fff; border: 1.5px solid #e7e1d5; border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .a4p-slot-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid #f0e9dc; padding-bottom: 8px;
+    }
+    .a4p-slot-tag {
+      font-size: 12px; font-weight: 800; color: #855e04;
+      background: #fdf6e3; border: 1px solid #e6d5b2; padding: 3px 9px; border-radius: 999px;
+    }
+    .a4p-sel, .a4p-inp {
+      width: 100%; box-sizing: border-box; padding: 8px 10px;
+      border: 1px solid #d6cebe; border-radius: 8px; font-size: 13px;
+      background: #fffdf9; color: #1a1815; outline: none;
+    }
+    .a4p-sel:focus, .a4p-inp:focus { border-color: #855e04; background: #fff; }
+    .a4p-lbl { display: block; font-size: 11px; font-weight: 700; color: #444; margin-bottom: 3px; }
+    .a4p-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .a4p-upload-box {
+      border: 1.5px dashed #b8860b; background: #fdf6e3; border-radius: 9px;
+      padding: 12px; text-align: center; cursor: pointer; font-size: 12px; color: #684902; font-weight: 700;
+    }
+    .a4p-prev {
+      border: 1px dashed #ccc; border-radius: 8px; background: #faf7f2;
+      min-height: 145px; padding: 10px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .a4p-prev img { max-height: 195px; max-width: 100%; object-fit: contain; border-radius: 4px; background: #fff; }
+    .a4p-mini-bill {
+      width: 100%; background: #fff; border: 1px solid #ddd; border-radius: 6px;
+      padding: 8px 10px; font-size: 11px; line-height: 1.45; color: #1a1815;
+    }
+    .a4p-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+
+  <script>
+    (() => {
+      const SLOTS = [
+        { type: "bill",  orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
+        { type: "awb",   orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
+        { type: "blank", orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
+        { type: "blank", orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" }
+      ];
+      const SLOT_NAMES = ["Slot 1 (Top-Left)", "Slot 2 (Top-Right)", "Slot 3 (Bottom-Left)", "Slot 4 (Bottom-Right)"];
+      let pdfJsPromise = null;
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function toast(m) { if (typeof showToast === "function") showToast(m); }
+
+      function loadPdfJs() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsPromise) return pdfJsPromise;
+        pdfJsPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+          s.onload = () => {
+            if (window.pdfjsLib) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+              resolve(window.pdfjsLib);
+            } else reject(new Error("pdfjs missing"));
+          };
+          s.onerror = () => { pdfJsPromise = null; reject(new Error("PDF library load failed")); };
+          document.head.appendChild(s);
+        });
+        return pdfJsPromise;
+      }
+
+      function getAllOrders() {
+        const list = [];
+        const seen = new Set();
+        const pushOrder = o => {
+          if (!o || !o.orderId) return;
+          const key = String(o.orderId).toUpperCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          list.push(o);
+        };
+        try { if (typeof LIVE_ORDERS !== "undefined" && Array.isArray(LIVE_ORDERS)) LIVE_ORDERS.forEach(pushOrder); } catch (_) {}
+        try {
+          const local = JSON.parse(localStorage.getItem("rcc_orders") || "[]");
+          if (Array.isArray(local)) local.forEach(pushOrder);
+        } catch (_) {}
+        return list;
+      }
+
+      function getOrderById(id) {
+        if (!id) return null;
+        return getAllOrders().find(o => String(o.orderId) === String(id)) || null;
+      }
+
+      function buildBillHtml(o, isPrint) {
+        const brand = (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.brandName) || "Razacustomcraft";
+        const phone = (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.whatsappNumber) || "917434836941";
+        let itemsRows = "";
+        if (Array.isArray(o.items) && o.items.length) {
+          itemsRows = o.items.map((it, i) => {
+            const qty = Number(it.qty || it.quantity) || 1;
+            const amt = (Number(it.unitTotal || it.price) || 0) * qty;
+            const note = it.customization && typeof it.customization === "object"
+              ? Object.values(it.customization).filter(Boolean).join(", ")
+              : "";
+            return `<tr>
+              <td style="padding:4px 3px;border-bottom:1px solid #e8e8e8;">${i + 1}. ${esc(it.title || "Item")}${note ? `<br><span style="color:#555;font-size:${isPrint ? "8.5px" : "10px"};">${esc(note)}</span>` : ""}</td>
+              <td style="padding:4px 3px;border-bottom:1px solid #e8e8e8;text-align:center;">${qty}</td>
+              <td style="padding:4px 3px;border-bottom:1px solid #e8e8e8;text-align:right;white-space:nowrap;">₹${amt}</td>
+            </tr>`;
+          }).join("");
+        } else {
+          const txt = String(o.itemsSummary || o.items || "Custom Craft Order").replace(/\n/g, "<br>");
+          itemsRows = `<tr><td colspan="3" style="padding:5px 3px;border-bottom:1px solid #e8e8e8;">${txt}</td></tr>`;
+        }
+
+        const total = Number(o.totalAmount) || 0;
+        const paid = Number(o.paidOnline) || 0;
+        const cod = Number(o.balanceCod) || 0;
+
+        return `
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;font-family:Arial,sans-serif;color:#111;font-size:${isPrint ? "10px" : "11px"};line-height:1.4;">
+            <div>
+              <div style="text-align:center;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:6px;">
+                <div style="font-size:${isPrint ? "15px" : "14px"};font-weight:800;letter-spacing:.3px;">${esc(brand)}</div>
+                <div style="font-size:${isPrint ? "8.5px" : "10px"};color:#444;">razacustomcraft.in &bull; +${esc(String(phone).replace(/\D/g, ""))} &bull; Modasa, Gujarat</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:${isPrint ? "9.5px" : "10.5px"};margin-bottom:5px;">
+                <span><strong>Order:</strong> #${esc(o.orderId)}</span>
+                <span>${esc(String(o.date || "").split(",")[0])}</span>
+              </div>
+              <div style="background:#f7f5f0;border:1px solid #ddd;border-radius:4px;padding:5px 7px;margin-bottom:6px;">
+                <div><strong>To:</strong> ${esc(o.customerName || "-")} (${esc(o.phone || "-")})</div>
+                <div style="color:#333;margin-top:2px;">${esc(o.address || "-")}</div>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:${isPrint ? "9.5px" : "10.5px"};margin-bottom:6px;">
+                <thead>
+                  <tr style="background:#eee;">
+                    <th style="text-align:left;padding:4px 3px;border-bottom:1px solid #bbb;">Item</th>
+                    <th style="text-align:center;padding:4px 3px;border-bottom:1px solid #bbb;">Qty</th>
+                    <th style="text-align:right;padding:4px 3px;border-bottom:1px solid #bbb;">Amt</th>
+                  </tr>
+                </thead>
+                <tbody>${itemsRows}</tbody>
+              </table>
+            </div>
+            <div>
+              <div style="border-top:1px dashed #666;padding-top:5px;font-size:${isPrint ? "10px" : "11px"};">
+                <div style="display:flex;justify-content:space-between;"><span>Payment Mode:</span><strong>${esc(o.paymentMode || "-")}</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Total Bill:</span><strong>₹${total}</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Paid Advance:</span><strong>₹${paid}</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:${isPrint ? "12px" : "12.5px"};margin-top:2px;border-top:1px solid #ddd;padding-top:3px;">
+                  <span><strong>Balance COD:</strong></span><strong>₹${cod}</strong>
+                </div>
+              </div>
+              <div style="text-align:center;font-size:${isPrint ? "8.5px" : "9.5px"};color:#555;margin-top:6px;border-top:1px dashed #bbb;padding-top:4px;">
+                Thank you for ordering handcrafted keepsakes! &bull; razacustomcraft.in
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function processAwbImage(slotIdx) {
+        const s = SLOTS[slotIdx];
+        if (!s.rawImg) { s.finalImg = ""; renderSlotPreview(slotIdx); return; }
+        const img = new Image();
+        img.onload = () => {
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (s.crop === "top-half") { sh = Math.round(img.height * 0.5); }
+          else if (s.crop === "top-left") { sw = Math.round(img.width * 0.5); sh = Math.round(img.height * 0.5); }
+          else if (s.crop === "top-right") { sx = Math.round(img.width * 0.5); sw = Math.round(img.width * 0.5); sh = Math.round(img.height * 0.5); }
+
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          if (s.rotate) {
+            canvas.width = sh;
+            canvas.height = sw;
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(Math.PI / 2);
+            ctx.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
+          } else {
+            canvas.width = sw;
+            canvas.height = sh;
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+          }
+          s.finalImg = canvas.toDataURL("image/png");
+          renderSlotPreview(slotIdx);
+        };
+        img.src = s.rawImg;
+      }
+
+      async function handleAwbFile(slotIdx, file) {
+        if (!file) return;
+        const s = SLOTS[slotIdx];
+        s.fileName = file.name || "AWB Slip";
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
+
+        if (isPdf) {
+          toast("PDF AWB load ho rahi hai...");
+          try {
+            const pdfjs = await loadPdfJs();
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfjs.getDocument({ data: buf }).promise;
+            const page = await pdf.getPage(1);
+            const vp = page.getViewport({ scale: 2.6 });
+            const canvas = document.createElement("canvas");
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+            s.rawImg = canvas.toDataURL("image/png");
+            processAwbImage(slotIdx);
+            toast("AWB PDF ready hai!");
+          } catch (err) {
+            toast("PDF read nahi hui — AWB ka screenshot (JPG/PNG) upload karein.");
+          }
+        } else {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            s.rawImg = ev.target.result;
+            processAwbImage(slotIdx);
+            toast("AWB Photo ready hai!");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function renderSlotPreview(i) {
+        const box = document.getElementById("a4p-prev-" + i);
+        if (!box) return;
+        const s = SLOTS[i];
+        if (s.type === "blank") {
+          box.innerHTML = `<div style="font-size:12px;color:#888;text-align:center;">Khaali (Blank) — Paper ka yeh hissa safed rahega</div>`;
+        } else if (s.type === "bill") {
+          const o = getOrderById(s.orderId);
+          box.innerHTML = o
+            ? `<div class="a4p-mini-bill">${buildBillHtml(o, false)}</div>`
+            : `<div style="font-size:12px;color:#888;text-align:center;">Upar se Order select karein</div>`;
+        } else if (s.type === "awb") {
+          box.innerHTML = s.finalImg
+            ? `<img src="${s.finalImg}" alt="AWB Preview" />`
+            : `<div style="font-size:12px;color:#888;text-align:center;">Upar se AWB Slip (PDF ya Photo) upload karein</div>`;
+        }
+      }
+
+      function renderSlotsUI() {
+        const grid = document.getElementById("a4p-grid");
+        if (!grid) return;
+        const orders = getAllOrders();
+        if (!SLOTS[0].orderId && orders.length) SLOTS[0].orderId = orders[0].orderId;
+
+        grid.innerHTML = SLOTS.map((s, i) => {
+          const orderOpts = orders.length
+            ? orders.map(o => `<option value="${esc(o.orderId)}" ${String(s.orderId) === String(o.orderId) ? "selected" : ""}>#${esc(o.orderId)} — ${esc(o.customerName || "")} (₹${Number(o.totalAmount) || 0})</option>`).join("")
+            : `<option value="">Koi order nahi mila — upar Refresh dabayein</option>`;
+
+          let controls = "";
+          if (s.type === "bill") {
+            controls = `
+              <div>
+                <label class="a4p-lbl">Order Chunein (Bill ke liye)</label>
+                <select class="a4p-sel" onchange="window.__a4pSetOrder(${i}, this.value)">${orderOpts}</select>
+              </div>`;
+          } else if (s.type === "awb") {
+            controls = `
+              <div>
+                <div class="a4p-upload-box" onclick="document.getElementById('a4p-file-${i}').click()">
+                  📄 ${s.fileName ? esc(s.fileName) + " (Change karein)" : "AWB Slip Upload Karein (PDF / JPG / PNG)"}
+                </div>
+                <input type="file" id="a4p-file-${i}" accept="application/pdf,image/*" style="display:none;" onchange="window.__a4pFile(${i}, this)" />
+              </div>
+              <div class="a4p-row2" style="align-items:center;">
+                <div>
+                  <label class="a4p-lbl">PDF / Photo Crop Mode</label>
+                  <select class="a4p-sel" onchange="window.__a4pCrop(${i}, this.value)">
+                    <option value="full" ${s.crop === "full" ? "selected" : ""}>Full Slip (4×6 / Cropped)</option>
+                    <option value="top-half" ${s.crop === "top-half" ? "selected" : ""}>Top Half (A4 PDF)</option>
+                    <option value="top-left" ${s.crop === "top-left" ? "selected" : ""}>Top-Left Quarter (A4 PDF)</option>
+                    <option value="top-right" ${s.crop === "top-right" ? "selected" : ""}>Top-Right Quarter (A4 PDF)</option>
+                  </select>
+                </div>
+                <div style="padding-top:16px;">
+                  <label class="a4p-chk">
+                    <input type="checkbox" ${s.rotate ? "checked" : ""} onchange="window.__a4pRot(${i}, this.checked)" />
+                    Rotate 90°
+                  </label>
+                </div>
+              </div>`;
+          }
+
+          return `
+            <div class="a4p-slot">
+              <div class="a4p-slot-top">
+                <span class="a4p-slot-tag">${SLOT_NAMES[i]}</span>
+                <select class="a4p-sel" style="width:auto;min-width:155px;padding:5px 8px;font-weight:700;" onchange="window.__a4pSetType(${i}, this.value)">
+                  <option value="bill" ${s.type === "bill" ? "selected" : ""}>🧾 Order Bill</option>
+                  <option value="awb" ${s.type === "awb" ? "selected" : ""}>📦 AWB Slip (PDF/Img)</option>
+                  <option value="blank" ${s.type === "blank" ? "selected" : ""}>⬜ Khaali (Blank)</option>
+                </select>
+              </div>
+              ${controls}
+              <div class="a4p-prev" id="a4p-prev-${i}"></div>
+            </div>`;
+        }).join("");
+
+        SLOTS.forEach((_, i) => renderSlotPreview(i));
+      }
+
+      window.__a4pSetType = (i, val) => {
+        SLOTS[i].type = val;
+        if (val === "bill" && !SLOTS[i].orderId) {
+          const orders = getAllOrders();
+          if (orders.length) SLOTS[i].orderId = orders[0].orderId;
+        }
+        renderSlotsUI();
+      };
+      window.__a4pSetOrder = (i, val) => { SLOTS[i].orderId = val; renderSlotPreview(i); };
+      window.__a4pFile = (i, inp) => { if (inp.files && inp.files[0]) handleAwbFile(i, inp.files[0]); };
+      window.__a4pCrop = (i, val) => { SLOTS[i].crop = val; processAwbImage(i); };
+      window.__a4pRot = (i, checked) => { SLOTS[i].rotate = checked; processAwbImage(i); };
+
+      function printA4Sheet() {
+        const hasAny = SLOTS.some(s => (s.type === "bill" && getOrderById(s.orderId)) || (s.type === "awb" && s.finalImg));
+        if (!hasAny) { toast("Kam se kam 1 Bill ya AWB Slip select karein!"); return; }
+
+        const cellsHtml = SLOTS.map(s => {
+          if (s.type === "bill") {
+            const o = getOrderById(s.orderId);
+            if (o) return `<div class="cell filled">${buildBillHtml(o, true)}</div>`;
+          } else if (s.type === "awb" && s.finalImg) {
+            return `<div class="cell filled awb-cell"><img src="${s.finalImg}" alt="AWB Slip" /></div>`;
+          }
+          return `<div class="cell empty"></div>`;
+        }).join("");
+
+        const w = window.open("", "_blank", "width=860,height=980");
+        if (!w) { toast("Popup blocked! Browser mein popup allow karein."); return; }
+        w.document.open();
+        w.document.write(`<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>A4 Bill + AWB Print (4-in-1)</title>
+<style>
+  @page { size: A4 portrait; margin: 5mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet {
+    width: 200mm; height: 286mm; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4mm;
+  }
+  .cell { width: 100%; height: 100%; overflow: hidden; padding: 3.5mm; }
+  .cell.filled { border: 1px dashed #888; border-radius: 2mm; }
+  .cell.empty { border: none; }
+  .awb-cell { padding: 1.5mm; display: flex; align-items: center; justify-content: center; }
+  .awb-cell img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+</style></head>
+<body><div class="sheet">${cellsHtml}</div></body></html>`);
+        w.document.close();
+        setTimeout(() => { w.focus(); w.print(); }, 400);
+      }
+
+      function syncOrdersNow() {
+        if (typeof loadOrders === "function") {
+          try { loadOrders(); } catch (_) {}
+          toast("Orders refresh ho rahe hain...");
+          setTimeout(renderSlotsUI, 1400);
+        } else {
+          renderSlotsUI();
+        }
+      }
+
+      function buildA4TabDom() {
+        if (document.getElementById("tab-a4print")) return;
+
+        const anchorBtn =
+          document.querySelector('.tab-btn[data-tab="labels"]') ||
+          document.querySelector('.tab-btn[data-tab="manual"]') ||
+          document.querySelector('.tab-btn[data-tab="orders"]');
+        if (anchorBtn && !document.querySelector('.tab-btn[data-tab="a4print"]')) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("data-tab", "a4print");
+          btn.textContent = "🖨️ Bill + AWB (4-in-1)";
+          btn.addEventListener("click", () => window.switchTab("a4print"));
+          anchorBtn.insertAdjacentElement("afterend", btn);
+        }
+
+        const anchorSec =
+          document.getElementById("tab-labels") ||
+          document.getElementById("tab-manual") ||
+          document.getElementById("tab-orders");
+        if (!anchorSec) return;
+
+        const sec = document.createElement("section");
+        sec.id = "tab-a4print";
+        sec.className = "hidden";
+        sec.innerHTML = `
+          <div class="a4p-wrap">
+            <div class="a4p-head">
+              <h2>🖨️ A4 Sheet Print — Bill + AWB Slip (1 Page = 4 Slots)</h2>
+              <div class="a4p-actions">
+                <button type="button" class="a4p-btn a4p-btn-light" id="a4p-sync-btn">↻ Orders Refresh</button>
+                <button type="button" class="a4p-btn a4p-btn-dark" id="a4p-print-btn">🖨️ A4 Print Karein</button>
+              </div>
+            </div>
+            <div class="a4p-tip">
+              <strong>Smart Paper Saving:</strong> Abhi 1 Bill (Slot 1) aur 1 AWB Slip (Slot 2) print karein — neeche ke Slot 3 &amp; 4 bilkul safed rahenge, to aadha page kaat kar baaki aadha A4 kagaz agle order mein dobara use kar sakte hain. Print popup mein <strong>Paper: A4</strong> aur <strong>Margins: Minimum / None</strong> rakhein.
+            </div>
+            <div class="a4p-grid" id="a4p-grid"></div>
+          </div>`;
+        anchorSec.insertAdjacentElement("afterend", sec);
+
+        document.getElementById("a4p-sync-btn").addEventListener("click", syncOrdersNow);
+        document.getElementById("a4p-print-btn").addEventListener("click", printA4Sheet);
+        renderSlotsUI();
+      }
+
+      function hookSwitchTab() {
+        if (typeof window.switchTab !== "function" || window.__rccA4Hooked) return;
+        window.__rccA4Hooked = true;
+        const orig = window.switchTab;
+        window.switchTab = function (tabName) {
+          orig(tabName);
+          const sec = document.getElementById("tab-a4print");
+          if (sec) sec.classList.toggle("hidden", tabName !== "a4print");
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          if (tabName === "a4print") {
+            if (!getAllOrders().length && typeof loadOrders === "function") {
+              try { loadOrders(); } catch (_) {}
+              setTimeout(renderSlotsUI, 1200);
+            }
+            renderSlotsUI();
+          }
+        };
+      }
+
+      function init() {
+        buildA4TabDom();
+        hookSwitchTab();
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
 </body>
 </html>

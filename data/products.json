@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 220,
+      "title": "Rhinestone Alphabet Keychain",
+      "category": "elegant-keychains",
+      "price": 280,
+      "mrp": 350,
+      "badge": "Customised A–Z Available ✨",
+      "inStock": true,
+      "image": "assets/images/prod_1798470781873.webp",
+      "description": "Beautiful handmade alphabet keychain with sparkling rhinestones. Available in different colours and customised letters. Perfect for gifting! 💖",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 219,
       "title": "Pink Rhinestone Mini Tumbler Lipstick & Lip Balm Holder Keychain with Paw Charm",
       "category": "elegant-keychains",

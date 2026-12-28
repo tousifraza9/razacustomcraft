@@ -3721,13 +3721,45 @@
                 description: desc,
                 sku: "RCC-" + slug,
                 brand: { "@type": "Brand", name: brand },
-                offers: {
+               offers: {
                   "@type": "Offer",
                   url: pageUrl,
                   priceCurrency: "INR",
                   price: String(price),
                   availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-                  itemCondition: "https://schema.org/NewCondition"
+                  itemCondition: "https://schema.org/NewCondition",
+                  hasMerchantReturnPolicy: {
+                    "@type": "MerchantReturnPolicy",
+                    applicableCountry: "IN",
+                    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted"
+                  },
+                  shippingDetails: {
+                    "@type": "OfferShippingDetails",
+                    shippingRate: {
+                      "@type": "MonetaryAmount",
+                      value: 0,
+                      currency: "INR"
+                    },
+                    shippingDestination: {
+                      "@type": "DefinedRegion",
+                      addressCountry: "IN"
+                    },
+                    deliveryTime: {
+                      "@type": "ShippingDeliveryTime",
+                      handlingTime: {
+                        "@type": "QuantitativeValue",
+                        minValue: 4,
+                        maxValue: 6,
+                        unitCode: "DAY"
+                      },
+                      transitTime: {
+                        "@type": "QuantitativeValue",
+                        minValue: 3,
+                        maxValue: 7,
+                        unitCode: "DAY"
+                      }
+                    }
+                  }
                 }
               },
               {

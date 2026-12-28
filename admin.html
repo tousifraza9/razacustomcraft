@@ -4951,8 +4951,8 @@
       }
     })();
   </script>
-  <!-- ============================================================
-       A4 4-IN-1 PRINT SHEET: ORDER BILL + AWB SLIP (PDF / PHOTO)
+<!-- ============================================================
+       A4 4-IN-1 PRINT SHEET v2: BILL + ORDER ID LOOKUP + CUSTOM BILL + AWB
        ============================================================ -->
   <style>
     #tab-a4print.hidden { display: none !important; }
@@ -4975,9 +4975,7 @@
       background: #fdf6e3; border: 1px solid #e6d5b2; border-radius: 10px;
       padding: 10px 13px; font-size: 12px; color: #4a3b14; margin-bottom: 14px; line-height: 1.5;
     }
-    .a4p-grid {
-      display: grid; grid-template-columns: 1fr; gap: 14px;
-    }
+    .a4p-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 760px) { .a4p-grid { grid-template-columns: 1fr 1fr; } }
     .a4p-slot {
       background: #fff; border: 1.5px solid #e7e1d5; border-radius: 12px;
@@ -4985,20 +4983,23 @@
     }
     .a4p-slot-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border-bottom: 1px solid #f0e9dc; padding-bottom: 8px;
+      border-bottom: 1px solid #f0e9dc; padding-bottom: 8px; flex-wrap: wrap;
     }
     .a4p-slot-tag {
       font-size: 12px; font-weight: 800; color: #855e04;
       background: #fdf6e3; border: 1px solid #e6d5b2; padding: 3px 9px; border-radius: 999px;
     }
-    .a4p-sel, .a4p-inp {
+    .a4p-sel, .a4p-inp, .a4p-txt {
       width: 100%; box-sizing: border-box; padding: 8px 10px;
       border: 1px solid #d6cebe; border-radius: 8px; font-size: 13px;
-      background: #fffdf9; color: #1a1815; outline: none;
+      background: #fffdf9; color: #1a1815; outline: none; font-family: inherit;
     }
-    .a4p-sel:focus, .a4p-inp:focus { border-color: #855e04; background: #fff; }
+    .a4p-sel:focus, .a4p-inp:focus, .a4p-txt:focus { border-color: #855e04; background: #fff; }
     .a4p-lbl { display: block; font-size: 11px; font-weight: 700; color: #444; margin-bottom: 3px; }
     .a4p-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .a4p-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .a4p-find-row { display: flex; gap: 6px; }
+    .a4p-find-row .a4p-inp { flex: 1; text-transform: uppercase; font-weight: 700; }
     .a4p-upload-box {
       border: 1.5px dashed #b8860b; background: #fdf6e3; border-radius: 9px;
       padding: 12px; text-align: center; cursor: pointer; font-size: 12px; color: #684902; font-weight: 700;
@@ -5018,11 +5019,26 @@
 
   <script>
     (() => {
+      function makeBlankCustom() {
+        return {
+          orderId: "RCC-" + Math.floor(1000 + Math.random() * 9000),
+          date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+          customerName: "",
+          phone: "",
+          address: "",
+          itemsSummary: "",
+          paymentMode: "Partial COD (WhatsApp Advance)",
+          totalAmount: 0,
+          paidOnline: 0,
+          balanceCod: 0
+        };
+      }
+
       const SLOTS = [
-        { type: "bill",  orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
-        { type: "awb",   orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
-        { type: "blank", orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
-        { type: "blank", orderId: "", rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" }
+        { type: "bill",  orderId: "", custom: makeBlankCustom(), rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
+        { type: "awb",   orderId: "", custom: makeBlankCustom(), rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
+        { type: "blank", orderId: "", custom: makeBlankCustom(), rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" },
+        { type: "blank", orderId: "", custom: makeBlankCustom(), rawImg: "", finalImg: "", crop: "full", rotate: false, fileName: "" }
       ];
       const SLOT_NAMES = ["Slot 1 (Top-Left)", "Slot 2 (Top-Right)", "Slot 3 (Bottom-Left)", "Slot 4 (Bottom-Right)"];
       let pdfJsPromise = null;
@@ -5034,6 +5050,97 @@
       }
 
       function toast(m) { if (typeof showToast === "function") showToast(m); }
+
+      function getWebhookUrl() {
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.googleSheetWebhookUrl) {
+            return String(STORE.settings.googleSheetWebhookUrl).trim();
+          }
+        } catch (_) {}
+        const inp = document.querySelector("input[id*='webhook' i], input[id*='sheet' i]");
+        return inp ? inp.value.trim() : "";
+      }
+
+      function formatShortDate(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return "";
+        if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+          const d = new Date(s);
+          if (!isNaN(d.getTime())) {
+            return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+          }
+        }
+        return s.split(",")[0];
+      }
+
+      function normalizeOrder(o) {
+        if (!o || typeof o !== "object") return null;
+        const orderId = o.orderId || o.OrderID || o.order_id || o["Order ID"] || "";
+        if (!orderId) return null;
+        const total = Number(o.totalAmount ?? o.total ?? o.amount ?? o["Total Amount"] ?? o.Total ?? 0) || 0;
+        const paid = Number(o.paidOnline ?? o.paid ?? o.advance ?? o["Paid Online"] ?? 0) || 0;
+        const codRaw = o.balanceCod ?? o.cod ?? o.balance ?? o["Balance COD"];
+        const cod = codRaw != null && codRaw !== "" ? (Number(codRaw) || 0) : Math.max(0, total - paid);
+        const itemsArr = Array.isArray(o.items) ? o.items : null;
+        const itemsSummary = o.itemsSummary || (typeof o.items === "string" ? o.items : "") || o.Items || "";
+
+        return Object.assign({}, o, {
+          orderId: String(orderId).trim().toUpperCase(),
+          customerName: String(o.customerName || o.name || o.customer || o.Customer || o["Customer Name"] || "").trim(),
+          phone: String(o.phone || o.mobile || o.whatsapp || o.Phone || "").trim(),
+          address: String(o.address || o.Address || "").trim(),
+          date: String(o.date || o.Date || o.timestamp || o.Timestamp || "").trim(),
+          paymentMode: String(o.paymentMode || o.PaymentMode || o["Payment Mode"] || o.mode || "").trim(),
+          totalAmount: total,
+          paidOnline: paid,
+          balanceCod: cod,
+          items: itemsArr,
+          itemsSummary: String(itemsSummary).trim()
+        });
+      }
+
+      function saveToLocalOrders(orderObj) {
+        const n = normalizeOrder(orderObj);
+        if (!n) return;
+        try {
+          const list = JSON.parse(localStorage.getItem("rcc_orders") || "[]");
+          const arr = Array.isArray(list) ? list : [];
+          const idx = arr.findIndex(x => String(x && x.orderId || "").trim().toUpperCase() === n.orderId);
+          if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], n);
+          else arr.unshift(n);
+          localStorage.setItem("rcc_orders", JSON.stringify(arr.slice(0, 120)));
+        } catch (_) {}
+      }
+
+      // Auto-mirror any new order created from Manual Order tab into localStorage
+      if (!window.__rccOrderMirrorHooked && typeof window.fetch === "function") {
+        window.__rccOrderMirrorHooked = true;
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          let pendingOrder = null;
+          try {
+            if (init && String(init.method || "").toUpperCase() === "POST" && typeof init.body === "string" && init.body.indexOf('"createOrder"') !== -1) {
+              const parsed = JSON.parse(init.body);
+              if (parsed && parsed.action === "createOrder" && parsed.orderId) {
+                pendingOrder = Object.assign({ date: new Date().toLocaleString("en-IN"), courierName: "", awbNumber: "" }, parsed);
+              }
+            }
+          } catch (_) {}
+          const p = origFetch(input, init);
+          if (pendingOrder) {
+            p.then(res => {
+              if (!res || !res.ok) return;
+              try {
+                res.clone().json().then(d => {
+                  if (d && d.orderId) pendingOrder.orderId = d.orderId;
+                  saveToLocalOrders(pendingOrder);
+                }).catch(() => { saveToLocalOrders(pendingOrder); });
+              } catch (_) { saveToLocalOrders(pendingOrder); }
+            }).catch(() => {});
+          }
+          return p;
+        };
+      }
 
       function loadPdfJs() {
         if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -5055,26 +5162,43 @@
       }
 
       function getAllOrders() {
-        const list = [];
-        const seen = new Set();
-        const pushOrder = o => {
-          if (!o || !o.orderId) return;
-          const key = String(o.orderId).toUpperCase();
-          if (seen.has(key)) return;
-          seen.add(key);
-          list.push(o);
+        const byId = new Map();
+        const pushOrder = raw => {
+          const o = normalizeOrder(raw);
+          if (!o) return;
+          if (!byId.has(o.orderId)) {
+            byId.set(o.orderId, o);
+          } else {
+            const prev = byId.get(o.orderId);
+            byId.set(o.orderId, {
+              orderId: o.orderId,
+              customerName: prev.customerName || o.customerName,
+              phone: prev.phone || o.phone,
+              address: prev.address || o.address,
+              date: prev.date || o.date,
+              paymentMode: prev.paymentMode || o.paymentMode,
+              totalAmount: prev.totalAmount || o.totalAmount,
+              paidOnline: prev.paidOnline || o.paidOnline,
+              balanceCod: prev.totalAmount ? prev.balanceCod : o.balanceCod,
+              items: (prev.items && prev.items.length) ? prev.items : o.items,
+              itemsSummary: prev.itemsSummary || o.itemsSummary,
+              courierName: prev.courierName || o.courierName || "",
+              awbNumber: prev.awbNumber || o.awbNumber || ""
+            });
+          }
         };
-        try { if (typeof LIVE_ORDERS !== "undefined" && Array.isArray(LIVE_ORDERS)) LIVE_ORDERS.forEach(pushOrder); } catch (_) {}
         try {
           const local = JSON.parse(localStorage.getItem("rcc_orders") || "[]");
           if (Array.isArray(local)) local.forEach(pushOrder);
         } catch (_) {}
-        return list;
+        try { if (typeof LIVE_ORDERS !== "undefined" && Array.isArray(LIVE_ORDERS)) LIVE_ORDERS.forEach(pushOrder); } catch (_) {}
+        return Array.from(byId.values());
       }
 
       function getOrderById(id) {
         if (!id) return null;
-        return getAllOrders().find(o => String(o.orderId) === String(id)) || null;
+        const target = String(id).trim().replace(/^#/, "").toUpperCase();
+        return getAllOrders().find(o => o.orderId === target) || null;
       }
 
       function buildBillHtml(o, isPrint) {
@@ -5095,13 +5219,14 @@
             </tr>`;
           }).join("");
         } else {
-          const txt = String(o.itemsSummary || o.items || "Custom Craft Order").replace(/\n/g, "<br>");
+          const txt = esc(o.itemsSummary || "Custom Craft Order").replace(/\n/g, "<br>");
           itemsRows = `<tr><td colspan="3" style="padding:5px 3px;border-bottom:1px solid #e8e8e8;">${txt}</td></tr>`;
         }
 
         const total = Number(o.totalAmount) || 0;
         const paid = Number(o.paidOnline) || 0;
         const cod = Number(o.balanceCod) || 0;
+        const shortDate = formatShortDate(o.date);
 
         return `
           <div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;font-family:Arial,sans-serif;color:#111;font-size:${isPrint ? "10px" : "11px"};line-height:1.4;">
@@ -5112,7 +5237,7 @@
               </div>
               <div style="display:flex;justify-content:space-between;font-size:${isPrint ? "9.5px" : "10.5px"};margin-bottom:5px;">
                 <span><strong>Order:</strong> #${esc(o.orderId)}</span>
-                <span>${esc(String(o.date || "").split(",")[0])}</span>
+                <span>${esc(shortDate)}</span>
               </div>
               <div style="background:#f7f5f0;border:1px solid #ddd;border-radius:4px;padding:5px 7px;margin-bottom:6px;">
                 <div><strong>To:</strong> ${esc(o.customerName || "-")} (${esc(o.phone || "-")})</div>
@@ -5151,21 +5276,19 @@
         const img = new Image();
         img.onload = () => {
           let sx = 0, sy = 0, sw = img.width, sh = img.height;
-          if (s.crop === "top-half") { sh = Math.round(img.height * 0.5); }
+          if (s.crop === "top-half") sh = Math.round(img.height * 0.5);
           else if (s.crop === "top-left") { sw = Math.round(img.width * 0.5); sh = Math.round(img.height * 0.5); }
           else if (s.crop === "top-right") { sx = Math.round(img.width * 0.5); sw = Math.round(img.width * 0.5); sh = Math.round(img.height * 0.5); }
 
           const canvas = document.createElement("canvas");
           const ctx = canvas.getContext("2d");
           if (s.rotate) {
-            canvas.width = sh;
-            canvas.height = sw;
+            canvas.width = sh; canvas.height = sw;
             ctx.translate(canvas.width / 2, canvas.height / 2);
             ctx.rotate(Math.PI / 2);
             ctx.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
           } else {
-            canvas.width = sw;
-            canvas.height = sh;
+            canvas.width = sw; canvas.height = sh;
             ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
           }
           s.finalImg = canvas.toDataURL("image/png");
@@ -5189,8 +5312,7 @@
             const page = await pdf.getPage(1);
             const vp = page.getViewport({ scale: 2.6 });
             const canvas = document.createElement("canvas");
-            canvas.width = vp.width;
-            canvas.height = vp.height;
+            canvas.width = vp.width; canvas.height = vp.height;
             await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
             s.rawImg = canvas.toDataURL("image/png");
             processAwbImage(slotIdx);
@@ -5200,13 +5322,51 @@
           }
         } else {
           const reader = new FileReader();
-          reader.onload = ev => {
-            s.rawImg = ev.target.result;
-            processAwbImage(slotIdx);
-            toast("AWB Photo ready hai!");
-          };
+          reader.onload = ev => { s.rawImg = ev.target.result; processAwbImage(slotIdx); toast("AWB Photo ready hai!"); };
           reader.readAsDataURL(file);
         }
+      }
+
+      async function lookupOrderById(slotIdx) {
+        const inp = document.getElementById("a4p-find-" + slotIdx);
+        const btn = document.getElementById("a4p-find-btn-" + slotIdx);
+        if (!inp) return;
+        const id = inp.value.trim().replace(/^#/, "").toUpperCase();
+        if (!id) { toast("Order ID daalein (jaise RCC-4829)"); return; }
+
+        let found = getOrderById(id);
+        if (found) {
+          SLOTS[slotIdx].orderId = found.orderId;
+          renderSlotsUI();
+          toast("Order #" + found.orderId + " load ho gaya!");
+          return;
+        }
+
+        const webhook = getWebhookUrl();
+        if (!webhook || !webhook.startsWith("http")) {
+          toast("Order local list mein nahi mila aur Webhook URL set nahi hai.");
+          return;
+        }
+
+        if (btn) { btn.disabled = true; btn.textContent = "..."; }
+        try {
+          const r = await fetch(`${webhook}?action=track&orderId=${encodeURIComponent(id)}`);
+          const d = await r.json();
+          if (d && d.success && d.order) {
+            const norm = normalizeOrder(d.order);
+            if (norm) {
+              saveToLocalOrders(norm);
+              SLOTS[slotIdx].orderId = norm.orderId;
+              renderSlotsUI();
+              toast("Sheet se Order #" + norm.orderId + " mil gaya!");
+            }
+          } else {
+            toast("Order #" + id + " Sheet mein nahi mila — 'Custom Bill' option use karein.");
+          }
+        } catch (err) {
+          toast("Google Sheet se Order load karne mein error aaya.");
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "Load"; }
       }
 
       function renderSlotPreview(i) {
@@ -5219,7 +5379,9 @@
           const o = getOrderById(s.orderId);
           box.innerHTML = o
             ? `<div class="a4p-mini-bill">${buildBillHtml(o, false)}</div>`
-            : `<div style="font-size:12px;color:#888;text-align:center;">Upar se Order select karein</div>`;
+            : `<div style="font-size:12px;color:#888;text-align:center;">Upar se Order chunein ya Order ID type kar ke Load dabayein</div>`;
+        } else if (s.type === "custom") {
+          box.innerHTML = `<div class="a4p-mini-bill">${buildBillHtml(s.custom, false)}</div>`;
         } else if (s.type === "awb") {
           box.innerHTML = s.finalImg
             ? `<img src="${s.finalImg}" alt="AWB Preview" />`
@@ -5235,15 +5397,46 @@
 
         grid.innerHTML = SLOTS.map((s, i) => {
           const orderOpts = orders.length
-            ? orders.map(o => `<option value="${esc(o.orderId)}" ${String(s.orderId) === String(o.orderId) ? "selected" : ""}>#${esc(o.orderId)} — ${esc(o.customerName || "")} (₹${Number(o.totalAmount) || 0})</option>`).join("")
-            : `<option value="">Koi order nahi mila — upar Refresh dabayein</option>`;
+            ? orders.map(o => `<option value="${esc(o.orderId)}" ${String(s.orderId) === String(o.orderId) ? "selected" : ""}>#${esc(o.orderId)} — ${esc(o.customerName || "No Name")} (₹${Number(o.totalAmount) || 0})</option>`).join("")
+            : `<option value="">Koi order nahi mila — upar Refresh ya Load dabayein</option>`;
 
           let controls = "";
           if (s.type === "bill") {
             controls = `
               <div>
-                <label class="a4p-lbl">Order Chunein (Bill ke liye)</label>
+                <label class="a4p-lbl">Order ID Se Direct Load (Google Sheet Live)</label>
+                <div class="a4p-find-row">
+                  <input type="text" id="a4p-find-${i}" class="a4p-inp" placeholder="e.g. RCC-4829" onkeydown="if(event.key==='Enter'){event.preventDefault();window.__a4pFind(${i});}" />
+                  <button type="button" class="a4p-btn a4p-btn-dark" id="a4p-find-btn-${i}" onclick="window.__a4pFind(${i})">Load</button>
+                </div>
+              </div>
+              <div>
+                <label class="a4p-lbl">Ya List Se Order Chunein (${orders.length} loaded)</label>
                 <select class="a4p-sel" onchange="window.__a4pSetOrder(${i}, this.value)">${orderOpts}</select>
+              </div>`;
+          } else if (s.type === "custom") {
+            const c = s.custom;
+            controls = `
+              <div class="a4p-row2">
+                <div><label class="a4p-lbl">Order ID</label><input class="a4p-inp" value="${esc(c.orderId)}" oninput="window.__a4pCus(${i},'orderId',this.value)" /></div>
+                <div><label class="a4p-lbl">Payment Mode</label>
+                  <select class="a4p-sel" onchange="window.__a4pCus(${i},'paymentMode',this.value)">
+                    <option value="100% Prepaid (WhatsApp)" ${c.paymentMode.indexOf("Prepaid") !== -1 ? "selected" : ""}>100% Prepaid</option>
+                    <option value="Partial COD (WhatsApp Advance)" ${c.paymentMode.indexOf("Partial") !== -1 ? "selected" : ""}>Partial COD</option>
+                    <option value="Full Cash on Delivery (COD)" ${c.paymentMode.indexOf("Full") !== -1 ? "selected" : ""}>Full COD</option>
+                  </select>
+                </div>
+              </div>
+              <div class="a4p-row2">
+                <div><label class="a4p-lbl">Customer Name</label><input class="a4p-inp" value="${esc(c.customerName)}" placeholder="Naam likhein" oninput="window.__a4pCus(${i},'customerName',this.value)" /></div>
+                <div><label class="a4p-lbl">Phone / WhatsApp</label><input class="a4p-inp" value="${esc(c.phone)}" placeholder="10-digit number" oninput="window.__a4pCus(${i},'phone',this.value)" /></div>
+              </div>
+              <div><label class="a4p-lbl">Delivery Address</label><input class="a4p-inp" value="${esc(c.address)}" placeholder="Poora address, City - PIN" oninput="window.__a4pCus(${i},'address',this.value)" /></div>
+              <div><label class="a4p-lbl">Item Details (1 line per item)</label><textarea class="a4p-txt" rows="2" placeholder="1. Custom Pearl Frame (x1) - ₹999" oninput="window.__a4pCus(${i},'itemsSummary',this.value)">${esc(c.itemsSummary)}</textarea></div>
+              <div class="a4p-row3">
+                <div><label class="a4p-lbl">Total (₹)</label><input type="number" class="a4p-inp" min="0" value="${c.totalAmount}" oninput="window.__a4pCus(${i},'totalAmount',this.value)" /></div>
+                <div><label class="a4p-lbl">Paid (₹)</label><input type="number" class="a4p-inp" min="0" value="${c.paidOnline}" oninput="window.__a4pCus(${i},'paidOnline',this.value)" /></div>
+                <div><label class="a4p-lbl">COD (₹)</label><input type="number" id="a4p-ccod-${i}" class="a4p-inp" readonly value="${c.balanceCod}" style="background:#f4eee3;font-weight:700;" /></div>
               </div>`;
           } else if (s.type === "awb") {
             controls = `
@@ -5276,8 +5469,9 @@
             <div class="a4p-slot">
               <div class="a4p-slot-top">
                 <span class="a4p-slot-tag">${SLOT_NAMES[i]}</span>
-                <select class="a4p-sel" style="width:auto;min-width:155px;padding:5px 8px;font-weight:700;" onchange="window.__a4pSetType(${i}, this.value)">
-                  <option value="bill" ${s.type === "bill" ? "selected" : ""}>🧾 Order Bill</option>
+                <select class="a4p-sel" style="width:auto;min-width:170px;padding:5px 8px;font-weight:700;" onchange="window.__a4pSetType(${i}, this.value)">
+                  <option value="bill" ${s.type === "bill" ? "selected" : ""}>🧾 Order Bill (Saved)</option>
+                  <option value="custom" ${s.type === "custom" ? "selected" : ""}>✍️ Custom Bill (Khud Bharein)</option>
                   <option value="awb" ${s.type === "awb" ? "selected" : ""}>📦 AWB Slip (PDF/Img)</option>
                   <option value="blank" ${s.type === "blank" ? "selected" : ""}>⬜ Khaali (Blank)</option>
                 </select>
@@ -5299,18 +5493,37 @@
         renderSlotsUI();
       };
       window.__a4pSetOrder = (i, val) => { SLOTS[i].orderId = val; renderSlotPreview(i); };
+      window.__a4pFind = i => { lookupOrderById(i); };
+      window.__a4pCus = (i, key, val) => {
+        const c = SLOTS[i].custom;
+        if (key === "totalAmount" || key === "paidOnline") {
+          c[key] = Math.max(0, Number(val) || 0);
+          c.balanceCod = Math.max(0, c.totalAmount - c.paidOnline);
+          const codEl = document.getElementById("a4p-ccod-" + i);
+          if (codEl) codEl.value = c.balanceCod;
+        } else {
+          c[key] = val;
+        }
+        renderSlotPreview(i);
+      };
       window.__a4pFile = (i, inp) => { if (inp.files && inp.files[0]) handleAwbFile(i, inp.files[0]); };
       window.__a4pCrop = (i, val) => { SLOTS[i].crop = val; processAwbImage(i); };
       window.__a4pRot = (i, checked) => { SLOTS[i].rotate = checked; processAwbImage(i); };
 
       function printA4Sheet() {
-        const hasAny = SLOTS.some(s => (s.type === "bill" && getOrderById(s.orderId)) || (s.type === "awb" && s.finalImg));
+        const hasAny = SLOTS.some(s =>
+          (s.type === "bill" && getOrderById(s.orderId)) ||
+          s.type === "custom" ||
+          (s.type === "awb" && s.finalImg)
+        );
         if (!hasAny) { toast("Kam se kam 1 Bill ya AWB Slip select karein!"); return; }
 
         const cellsHtml = SLOTS.map(s => {
           if (s.type === "bill") {
             const o = getOrderById(s.orderId);
             if (o) return `<div class="cell filled">${buildBillHtml(o, true)}</div>`;
+          } else if (s.type === "custom") {
+            return `<div class="cell filled">${buildBillHtml(s.custom, true)}</div>`;
           } else if (s.type === "awb" && s.finalImg) {
             return `<div class="cell filled awb-cell"><img src="${s.finalImg}" alt="AWB Slip" /></div>`;
           }
@@ -5342,13 +5555,20 @@
       }
 
       function syncOrdersNow() {
+        const beforeCount = getAllOrders().length;
         if (typeof loadOrders === "function") {
           try { loadOrders(); } catch (_) {}
-          toast("Orders refresh ho rahe hain...");
-          setTimeout(renderSlotsUI, 1400);
-        } else {
-          renderSlotsUI();
         }
+        toast("Google Sheet se orders refresh ho rahe hain...");
+        let tries = 0;
+        const poll = setInterval(() => {
+          tries++;
+          const nowCount = getAllOrders().length;
+          if (nowCount !== beforeCount || tries >= 10) {
+            renderSlotsUI();
+            if (tries >= 10 || nowCount > beforeCount) clearInterval(poll);
+          }
+        }, 500);
       }
 
       function buildA4TabDom() {
@@ -5387,7 +5607,7 @@
               </div>
             </div>
             <div class="a4p-tip">
-              <strong>Smart Paper Saving:</strong> Abhi 1 Bill (Slot 1) aur 1 AWB Slip (Slot 2) print karein — neeche ke Slot 3 &amp; 4 bilkul safed rahenge, to aadha page kaat kar baaki aadha A4 kagaz agle order mein dobara use kar sakte hain. Print popup mein <strong>Paper: A4</strong> aur <strong>Margins: Minimum / None</strong> rakhein.
+              <strong>3 Aasaan Options:</strong> Dropdown mein order na dikhe to upar <strong>Order ID box</strong> mein <code>RCC-XXXX</code> daal kar <strong>Load</strong> dabayein, ya dropdown ke bagal se <strong>✍️ Custom Bill (Khud Bharein)</strong> chun kar turant bill type kar lein. Neeche ke Slot 3 &amp; 4 blank rakhenge to aadha A4 page bach jayega.
             </div>
             <div class="a4p-grid" id="a4p-grid"></div>
           </div>`;
@@ -5410,11 +5630,8 @@
             b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
           });
           if (tabName === "a4print") {
-            if (!getAllOrders().length && typeof loadOrders === "function") {
-              try { loadOrders(); } catch (_) {}
-              setTimeout(renderSlotsUI, 1200);
-            }
             renderSlotsUI();
+            if (!getAllOrders().length) syncOrdersNow();
           }
         };
       }

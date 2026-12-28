@@ -4137,5 +4137,686 @@
       };
     })();
   </script>
+  <!-- ============================================================
+       MANUAL WHATSAPP / CALL ORDER & BILL CREATOR (ADMIN.HTML)
+       ============================================================ -->
+  <style>
+    #tab-manual.hidden { display: none !important; }
+    .mo-wrap { max-width: 1020px; margin: 0 auto; padding: 16px 14px 48px; }
+    .mo-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .mo-head h2 { margin: 0; font-size: 19px; font-weight: 700; color: #1a1815; }
+    .mo-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .mo-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+    .mo-card {
+      background: #fff; border: 1px solid #e7e1d5; border-radius: 12px;
+      padding: 15px 16px; margin-bottom: 14px;
+    }
+    .mo-card h3 {
+      margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #855e04;
+      border-bottom: 1px solid #f0e9dc; padding-bottom: 7px;
+    }
+    .mo-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (min-width: 520px) { .mo-row.two { grid-template-columns: 1fr 1fr; } .mo-row.three { grid-template-columns: 1fr 1fr 1fr; } }
+    .mo-lbl { display: block; font-size: 12px; font-weight: 700; color: #222; margin-bottom: 4px; }
+    .mo-inp, .mo-sel, .mo-txt {
+      width: 100%; box-sizing: border-box; padding: 9px 11px;
+      border: 1px solid #d6cebe; border-radius: 8px; font-size: 13px;
+      background: #fffdf9; color: #1a1815; outline: none;
+    }
+    .mo-inp:focus, .mo-sel:focus, .mo-txt:focus { border-color: #b8860b; background: #fff; }
+    .mo-mode-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .mo-mode-btn {
+      flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #d6cebe;
+      background: #faf7f2; font-size: 12px; font-weight: 700; cursor: pointer; color: #333;
+    }
+    .mo-mode-btn.active { background: #855e04; border-color: #855e04; color: #fff; }
+    .mo-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #855e04;
+      background: #855e04; color: #fff !important; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .mo-btn:hover { background: #684902; }
+    .mo-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .mo-btn-dark { background: #1a1815; border-color: #1a1815; }
+    .mo-btn-green { background: #16a34a; border-color: #15803d; }
+    .mo-btn-light { background: #fff; border-color: #d5cebe; color: #222 !important; }
+    .mo-item-list { display: grid; gap: 8px; margin-top: 10px; }
+    .mo-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 9px 11px; border: 1px solid #ece5d8; border-radius: 8px; background: #faf7f2;
+      font-size: 12px;
+    }
+    .mo-item-rm {
+      border: none; background: #fee2e2; color: #b91c1c; border-radius: 6px;
+      padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .mo-sum-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #444; }
+    .mo-sum-line.big {
+      font-size: 16px; font-weight: 800; color: #1a1815;
+      border-top: 1px dashed #d6cebe; padding-top: 8px; margin-top: 8px;
+    }
+    .mo-success {
+      background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 12px;
+      padding: 18px; text-align: center;
+    }
+    .mo-success h3 { border: none; color: #15803d; font-size: 18px; margin-bottom: 6px; padding: 0; }
+    .mo-id-pill {
+      display: inline-block; font-size: 22px; font-weight: 800; color: #855e04;
+      background: #fff; border: 1px solid #e6d5b2; padding: 6px 18px;
+      border-radius: 999px; margin: 8px 0 14px;
+    }
+    .mo-act-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  </style>
+
+  <script>
+    (() => {
+      let MO_ITEMS = [];
+      let MO_ADD_MODE = "catalog"; // "catalog" | "custom"
+      let MO_LAST_ORDER = null;
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function toast(m) {
+        if (typeof showToast === "function") showToast(m);
+      }
+
+      function getWebhookUrl() {
+        try {
+          if (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.googleSheetWebhookUrl) {
+            return String(STORE.settings.googleSheetWebhookUrl).trim();
+          }
+        } catch (_) {}
+        const inp = document.querySelector("input[id*='webhook' i], input[id*='sheet' i]");
+        return inp ? inp.value.trim() : "";
+      }
+
+      function getSiteOrigin() {
+        const raw = String((typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.domain) || "razacustomcraft.in")
+          .trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+        return "https://" + (raw || "razacustomcraft.in");
+      }
+
+      function genOrderId() {
+        return "RCC-" + Math.floor(1000 + Math.random() * 9000);
+      }
+
+      function buildManualTabDom() {
+        if (document.getElementById("tab-manual")) return;
+
+        const anchorBtn =
+          document.querySelector('.tab-btn[data-tab="orders"]') ||
+          document.querySelector('.tab-btn[data-tab="products"]');
+        if (anchorBtn && !document.querySelector('.tab-btn[data-tab="manual"]')) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("data-tab", "manual");
+          btn.textContent = "➕ Manual Order";
+          btn.addEventListener("click", () => window.switchTab("manual"));
+          anchorBtn.insertAdjacentElement("afterend", btn);
+        }
+
+        const anchorSec =
+          document.getElementById("tab-orders") ||
+          document.getElementById("tab-products");
+        if (!anchorSec) return;
+
+        const sec = document.createElement("section");
+        sec.id = "tab-manual";
+        sec.className = "hidden";
+        sec.innerHTML = `
+          <div class="mo-wrap">
+            <div class="mo-head">
+              <h2>➕ WhatsApp / Call Order &amp; Bill Banayein</h2>
+              <button type="button" class="mo-btn mo-btn-light" id="mo-reset-top">↻ Reset Form</button>
+            </div>
+
+            <div id="mo-success-box" class="mo-success hidden" style="margin-bottom:14px;">
+              <h3>✅ Order Save Ho Gaya!</h3>
+              <div style="font-size:12px;color:#333;">Google Sheet, Telegram aur Print Labels mein update ho chuka hai.</div>
+              <div class="mo-id-pill" id="mo-done-id">RCC-0000</div>
+              <div id="mo-done-meta" style="font-size:13px;color:#222;margin-bottom:10px;"></div>
+              <div class="mo-act-row">
+                <a id="mo-done-wa" href="#" target="_blank" rel="noopener" class="mo-btn mo-btn-green">💬 WhatsApp par Bill &amp; Track Link Bhejein</a>
+                <button type="button" class="mo-btn mo-btn-dark" id="mo-done-print">🧾 Mini Bill Print Karein</button>
+                <button type="button" class="mo-btn mo-btn-light" id="mo-done-new">➕ Naya Order Banayein</button>
+              </div>
+            </div>
+
+            <div id="mo-form-wrap" class="mo-grid">
+              <div>
+                <div class="mo-card">
+                  <h3>1. Products / Custom Items Add Karein</h3>
+                  <div class="mo-mode-tabs">
+                    <button type="button" class="mo-mode-btn active" id="mo-m-cat">Website Product Select Karein</button>
+                    <button type="button" class="mo-mode-btn" id="mo-m-cus">Custom Item (Naya Design)</button>
+                  </div>
+
+                  <div id="mo-cat-box">
+                    <div class="mo-row">
+                      <div>
+                        <label class="mo-lbl" for="mo-prod-sel">Product Chunein *</label>
+                        <select id="mo-prod-sel" class="mo-sel"></select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="mo-cus-box" class="hidden">
+                    <div class="mo-row two">
+                      <div>
+                        <label class="mo-lbl" for="mo-cus-title">Custom Product Name *</label>
+                        <input type="text" id="mo-cus-title" class="mo-inp" placeholder="e.g. Custom 12x16 Nikah Pearl Frame" />
+                      </div>
+                      <div>
+                        <label class="mo-lbl" for="mo-cus-price">Price (₹) *</label>
+                        <input type="number" id="mo-cus-price" class="mo-inp" min="1" placeholder="e.g. 1299" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mo-row two">
+                    <div>
+                      <label class="mo-lbl" for="mo-item-qty">Quantity</label>
+                      <input type="number" id="mo-item-qty" class="mo-inp" value="1" min="1" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-item-price-ovr">Final Unit Price (₹)</label>
+                      <input type="number" id="mo-item-price-ovr" class="mo-inp" min="0" placeholder="Auto fill hoga" />
+                    </div>
+                  </div>
+                  <div class="mo-row">
+                    <div>
+                      <label class="mo-lbl" for="mo-item-note">Customization Details (Phone Model / Name / Date / Size)</label>
+                      <input type="text" id="mo-item-note" class="mo-inp" placeholder="e.g. iPhone 15 Pro, Name: Ayesha, Ivory Pearl" />
+                    </div>
+                  </div>
+                  <button type="button" class="mo-btn mo-btn-dark" id="mo-add-item-btn" style="width:100%;">+ Item Order Mein Jodein</button>
+
+                  <div id="mo-items-list" class="mo-item-list"></div>
+                </div>
+
+                <div class="mo-card">
+                  <h3>2. Customer &amp; Delivery Address</h3>
+                  <div class="mo-row two">
+                    <div>
+                      <label class="mo-lbl" for="mo-name">Customer Full Name *</label>
+                      <input type="text" id="mo-name" class="mo-inp" placeholder="Customer ka naam" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-phone">WhatsApp / Mobile *</label>
+                      <input type="tel" id="mo-phone" class="mo-inp" maxlength="10" placeholder="10-digit number" />
+                    </div>
+                  </div>
+                  <div class="mo-row">
+                    <div>
+                      <label class="mo-lbl" for="mo-addr">Complete Address (House, Street, Landmark) *</label>
+                      <textarea id="mo-addr" class="mo-txt" rows="2" placeholder="Poora pata likhein..."></textarea>
+                    </div>
+                  </div>
+                  <div class="mo-row three">
+                    <div>
+                      <label class="mo-lbl" for="mo-city">City *</label>
+                      <input type="text" id="mo-city" class="mo-inp" placeholder="e.g. Ahmedabad" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-pin">PIN Code *</label>
+                      <input type="text" id="mo-pin" class="mo-inp" maxlength="6" placeholder="6-digit PIN" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-state">State</label>
+                      <input type="text" id="mo-state" class="mo-inp" value="Gujarat" placeholder="State" />
+                    </div>
+                  </div>
+                  <div class="mo-row two">
+                    <div>
+                      <label class="mo-lbl" for="mo-source">Order Source</label>
+                      <select id="mo-source" class="mo-sel">
+                        <option value="WhatsApp Order">WhatsApp Order</option>
+                        <option value="Phone Call Order">Phone Call Order</option>
+                        <option value="Instagram DM Order">Instagram DM Order</option>
+                        <option value="Walk-in / Direct">Walk-in / Direct</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-note">Extra Note (Optional)</label>
+                      <input type="text" id="mo-note" class="mo-inp" placeholder="Urgent / Gift note..." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mo-card">
+                  <h3>3. Payment &amp; Bill Summary</h3>
+                  <div class="mo-row two">
+                    <div>
+                      <label class="mo-lbl" for="mo-oid">Order ID (Auto)</label>
+                      <input type="text" id="mo-oid" class="mo-inp" style="font-weight:700;text-transform:uppercase;" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-pay-mode">Payment Mode</label>
+                      <select id="mo-pay-mode" class="mo-sel">
+                        <option value="100% Prepaid (WhatsApp)">100% Prepaid (UPI/Online)</option>
+                        <option value="Partial COD (WhatsApp Advance)">Partial COD (Advance Mila)</option>
+                        <option value="Full Cash on Delivery (COD)">Full COD (Cash on Delivery)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mo-row two">
+                    <div>
+                      <label class="mo-lbl" for="mo-disc">Discount (₹)</label>
+                      <input type="number" id="mo-disc" class="mo-inp" value="0" min="0" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-ship">Shipping / COD Fee (₹)</label>
+                      <input type="number" id="mo-ship" class="mo-inp" value="0" min="0" />
+                    </div>
+                  </div>
+
+                  <div class="mo-row two">
+                    <div>
+                      <label class="mo-lbl" for="mo-paid">Paid Online / Advance (₹)</label>
+                      <input type="number" id="mo-paid" class="mo-inp" value="0" min="0" />
+                    </div>
+                    <div>
+                      <label class="mo-lbl" for="mo-cod">Balance COD (₹)</label>
+                      <input type="number" id="mo-cod" class="mo-inp" value="0" min="0" readonly style="background:#f4eee3;font-weight:700;" />
+                    </div>
+                  </div>
+
+                  <div class="mo-row">
+                    <div>
+                      <label class="mo-lbl" for="mo-pay-ref">Payment Ref / UTR (Optional)</label>
+                      <input type="text" id="mo-pay-ref" class="mo-inp" placeholder="e.g. GPay / PhonePe UPI / Cash" />
+                    </div>
+                  </div>
+
+                  <div style="background:#faf7f2;border:1px solid #e6d5b2;border-radius:9px;padding:12px;margin:10px 0 14px;">
+                    <div class="mo-sum-line"><span>Items Subtotal:</span><strong id="mo-s-sub">₹0</strong></div>
+                    <div class="mo-sum-line"><span>Discount:</span><span id="mo-s-disc" style="color:#15803d;">−₹0</span></div>
+                    <div class="mo-sum-line"><span>Shipping / COD Fee:</span><span id="mo-s-ship">+₹0</span></div>
+                    <div class="mo-sum-line big"><span>Total Bill:</span><span id="mo-s-tot">₹0</span></div>
+                    <div class="mo-sum-line" style="margin-top:6px;"><span>Paid Advance:</span><strong id="mo-s-paid" style="color:#15803d;">₹0</strong></div>
+                    <div class="mo-sum-line" style="margin-bottom:0;"><span>Balance COD:</span><strong id="mo-s-cod" style="color:#b91c1c;">₹0</strong></div>
+                  </div>
+
+                  <button type="button" class="mo-btn" id="mo-submit-btn" style="width:100%;height:44px;font-size:14px;">✅ Order Save Karein &amp; Bill Banayein</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        anchorSec.insertAdjacentElement("afterend", sec);
+
+        // Bind Events
+        document.getElementById("mo-m-cat").addEventListener("click", () => setAddMode("catalog"));
+        document.getElementById("mo-m-cus").addEventListener("click", () => setAddMode("custom"));
+        document.getElementById("mo-prod-sel").addEventListener("change", syncSelectedProductPrice);
+        document.getElementById("mo-cus-price").addEventListener("input", e => {
+          document.getElementById("mo-item-price-ovr").value = e.target.value;
+        });
+        document.getElementById("mo-add-item-btn").addEventListener("click", addManualItem);
+        document.getElementById("mo-pay-mode").addEventListener("change", () => recalcTotals(true));
+        document.getElementById("mo-disc").addEventListener("input", () => recalcTotals(true));
+        document.getElementById("mo-ship").addEventListener("input", () => recalcTotals(true));
+        document.getElementById("mo-paid").addEventListener("input", () => recalcTotals(false));
+        document.getElementById("mo-submit-btn").addEventListener("click", submitManualOrder);
+        document.getElementById("mo-reset-top").addEventListener("click", resetManualForm);
+        document.getElementById("mo-done-new").addEventListener("click", resetManualForm);
+        document.getElementById("mo-done-print").addEventListener("click", printLastManualBill);
+
+        resetManualForm();
+      }
+
+      function populateProductDropdown() {
+        const sel = document.getElementById("mo-prod-sel");
+        if (!sel) return;
+        const prods = (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.products)) ? STORE.products : [];
+        if (!prods.length) {
+          sel.innerHTML = `<option value="">Koi product load nahi hua (Custom Item use karein)</option>`;
+          return;
+        }
+        sel.innerHTML = prods.map(p =>
+          `<option value="${esc(p.id)}" data-price="${Number(p.price) || 0}">${esc(p.title)} — ₹${Number(p.price) || 0}</option>`
+        ).join("");
+        syncSelectedProductPrice();
+      }
+
+      function syncSelectedProductPrice() {
+        if (MO_ADD_MODE !== "catalog") return;
+        const sel = document.getElementById("mo-prod-sel");
+        const opt = sel && sel.options[sel.selectedIndex];
+        const price = opt ? Number(opt.getAttribute("data-price")) || 0 : 0;
+        const ovr = document.getElementById("mo-item-price-ovr");
+        if (ovr) ovr.value = price;
+      }
+
+      function setAddMode(mode) {
+        MO_ADD_MODE = mode;
+        document.getElementById("mo-m-cat").classList.toggle("active", mode === "catalog");
+        document.getElementById("mo-m-cus").classList.toggle("active", mode === "custom");
+        document.getElementById("mo-cat-box").classList.toggle("hidden", mode !== "catalog");
+        document.getElementById("mo-cus-box").classList.toggle("hidden", mode !== "custom");
+        if (mode === "catalog") syncSelectedProductPrice();
+        else document.getElementById("mo-item-price-ovr").value = document.getElementById("mo-cus-price").value || "";
+      }
+
+      function addManualItem() {
+        const qty = Math.max(1, Number(document.getElementById("mo-item-qty").value) || 1);
+        const unitPrice = Number(document.getElementById("mo-item-price-ovr").value);
+        const note = (document.getElementById("mo-item-note").value || "").trim();
+
+        let title = "", prodId = "CUSTOM";
+        if (MO_ADD_MODE === "catalog") {
+          const sel = document.getElementById("mo-prod-sel");
+          const pid = sel ? sel.value : "";
+          const prod = (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.products))
+            ? STORE.products.find(p => String(p.id) === String(pid))
+            : null;
+          if (!prod) { toast("Pehle product select karein!"); return; }
+          title = prod.title;
+          prodId = prod.id;
+        } else {
+          title = (document.getElementById("mo-cus-title").value || "").trim();
+          if (!title) { toast("Custom product ka naam likhein!"); return; }
+        }
+
+        if (isNaN(unitPrice) || unitPrice <= 0) {
+          toast("Sahi ₹ price daalein!");
+          return;
+        }
+
+        MO_ITEMS.push({
+          id: prodId,
+          title: title,
+          qty: qty,
+          price: unitPrice,
+          unitTotal: unitPrice,
+          customization: note ? { Details: note } : {},
+          addons: []
+        });
+
+        document.getElementById("mo-item-qty").value = "1";
+        document.getElementById("mo-item-note").value = "";
+        if (MO_ADD_MODE === "custom") {
+          document.getElementById("mo-cus-title").value = "";
+          document.getElementById("mo-cus-price").value = "";
+          document.getElementById("mo-item-price-ovr").value = "";
+        }
+
+        renderManualItems();
+        recalcTotals(true);
+      }
+
+      function renderManualItems() {
+        const list = document.getElementById("mo-items-list");
+        if (!list) return;
+        if (!MO_ITEMS.length) {
+          list.innerHTML = `<div style="font-size:12px;color:#777;text-align:center;padding:8px;">Abhi koi item add nahi hua hai. Upar se product add karein.</div>`;
+          return;
+        }
+        list.innerHTML = MO_ITEMS.map((it, idx) => {
+          const det = it.customization && it.customization.Details ? `<div style="color:#666;margin-top:2px;">Note: ${esc(it.customization.Details)}</div>` : "";
+          return `
+            <div class="mo-item">
+              <div>
+                <strong>${idx + 1}. ${esc(it.title)}</strong> (x${it.qty}) — <strong>₹${it.unitTotal * it.qty}</strong>
+                ${det}
+              </div>
+              <button type="button" class="mo-item-rm" onclick="window.__rccRmManualItem(${idx})">Hatao</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.__rccRmManualItem = function (idx) {
+        MO_ITEMS.splice(idx, 1);
+        renderManualItems();
+        recalcTotals(true);
+      };
+
+      function recalcTotals(autoFillPaid) {
+        const sub = MO_ITEMS.reduce((s, i) => s + (Number(i.unitTotal) * Number(i.qty)), 0);
+        const disc = Math.max(0, Number(document.getElementById("mo-disc").value) || 0);
+        const ship = Math.max(0, Number(document.getElementById("mo-ship").value) || 0);
+        const total = Math.max(0, sub - disc + ship);
+        const mode = document.getElementById("mo-pay-mode").value;
+        const paidInp = document.getElementById("mo-paid");
+
+        if (autoFillPaid) {
+          if (mode.indexOf("100% Prepaid") !== -1) paidInp.value = total;
+          else if (mode.indexOf("Full Cash") !== -1) paidInp.value = 0;
+          else paidInp.value = Math.round(total * 0.3);
+        }
+
+        const paid = Math.min(total, Math.max(0, Number(paidInp.value) || 0));
+        const cod = Math.max(0, total - paid);
+        document.getElementById("mo-cod").value = cod;
+
+        document.getElementById("mo-s-sub").textContent = "₹" + sub;
+        document.getElementById("mo-s-disc").textContent = "−₹" + disc;
+        document.getElementById("mo-s-ship").textContent = "+₹" + ship;
+        document.getElementById("mo-s-tot").textContent = "₹" + total;
+        document.getElementById("mo-s-paid").textContent = "₹" + paid;
+        document.getElementById("mo-s-cod").textContent = "₹" + cod;
+
+        return { sub, disc, ship, total, paid, cod, mode };
+      }
+
+      function resetManualForm() {
+        MO_ITEMS = [];
+        document.getElementById("mo-oid").value = genOrderId();
+        document.getElementById("mo-name").value = "";
+        document.getElementById("mo-phone").value = "";
+        document.getElementById("mo-addr").value = "";
+        document.getElementById("mo-city").value = "";
+        document.getElementById("mo-pin").value = "";
+        document.getElementById("mo-state").value = "Gujarat";
+        document.getElementById("mo-note").value = "";
+        document.getElementById("mo-disc").value = "0";
+        document.getElementById("mo-ship").value = "0";
+        document.getElementById("mo-paid").value = "0";
+        document.getElementById("mo-pay-ref").value = "";
+        document.getElementById("mo-success-box").classList.add("hidden");
+        document.getElementById("mo-form-wrap").classList.remove("hidden");
+        populateProductDropdown();
+        renderManualItems();
+        recalcTotals(true);
+      }
+
+      async function submitManualOrder() {
+        const webhook = getWebhookUrl();
+        if (!webhook) { toast("Settings mein Google Sheet Webhook URL set nahi hai!"); return; }
+        if (!MO_ITEMS.length) { toast("Kam se kam 1 product/item add karein!"); return; }
+
+        const name = (document.getElementById("mo-name").value || "").trim();
+        const phone = (document.getElementById("mo-phone").value || "").replace(/\D/g, "");
+        const addr = (document.getElementById("mo-addr").value || "").trim();
+        const city = (document.getElementById("mo-city").value || "").trim();
+        const pin = (document.getElementById("mo-pin").value || "").replace(/\D/g, "");
+        const state = (document.getElementById("mo-state").value || "").trim() || "India";
+        const source = document.getElementById("mo-source").value;
+        const extraNote = (document.getElementById("mo-note").value || "").trim();
+        const payRef = (document.getElementById("mo-pay-ref").value || "").trim();
+        let orderId = (document.getElementById("mo-oid").value || "").trim().toUpperCase() || genOrderId();
+
+        if (!name) { toast("Customer ka naam daalein!"); return; }
+        if (phone.length !== 10) { toast("10-digit WhatsApp/Mobile number daalein!"); return; }
+        if (!addr) { toast("Delivery address daalein!"); return; }
+
+        const fullAddress = `${addr}${city ? ", " + city : ""}${pin ? " - " + pin : ""}${state ? " (" + state + ")" : ""}`;
+        const calc = recalcTotals(false);
+        const combinedNote = [source, extraNote].filter(Boolean).join(" | ");
+
+        const btn = document.getElementById("mo-submit-btn");
+        btn.disabled = true;
+        btn.textContent = "Saving Order...";
+
+        const payload = {
+          action: "createOrder",
+          orderId: orderId,
+          customerName: name,
+          phone: phone,
+          email: "",
+          address: fullAddress,
+          paymentMode: calc.mode,
+          paymentId: payRef || (calc.cod > 0 && calc.paid === 0 ? "MANUAL_COD" : "MANUAL_UPI"),
+          totalAmount: calc.total,
+          paidOnline: calc.paid,
+          balanceCod: calc.cod,
+          status: "Order Confirmed",
+          items: MO_ITEMS.slice(),
+          note: combinedNote
+        };
+
+        try {
+          const res = await fetch(webhook, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data && data.orderId) orderId = data.orderId;
+
+          const savedOrder = Object.assign({}, payload, {
+            orderId: orderId,
+            date: new Date().toLocaleString("en-IN"),
+            itemsSummary: MO_ITEMS.map((i, idx) =>
+              `${idx + 1}. ${i.title} (x${i.qty}) - ₹${i.unitTotal * i.qty}` +
+              (i.customization && i.customization.Details ? ` [${i.customization.Details}]` : "")
+            ).join("\n"),
+            courierName: "",
+            awbNumber: ""
+          });
+          MO_LAST_ORDER = savedOrder;
+
+          if (typeof LIVE_ORDERS !== "undefined" && Array.isArray(LIVE_ORDERS)) {
+            LIVE_ORDERS.unshift(savedOrder);
+          }
+
+          // Show Success Box with WhatsApp & Bill buttons
+          const origin = getSiteOrigin();
+          const trackUrl = `${origin}/?track=${encodeURIComponent(orderId)}`;
+          const waItems = MO_ITEMS.map((i, idx) =>
+            `${idx + 1}. ${i.title} (x${i.qty}) - ₹${i.unitTotal * i.qty}` +
+            (i.customization && i.customization.Details ? ` (${i.customization.Details})` : "")
+          ).join("\n");
+          const waText =
+            `Assalamu Alaikum ${name},\nAapka Razacustomcraft Order Confirm ho gaya hai!\n\n` +
+            `🆔 Order ID: *${orderId}*\n` +
+            `🛍️ Items:\n${waItems}\n\n` +
+            `💰 Total Bill: ₹${calc.total}\n` +
+            `✅ Paid Advance: ₹${calc.paid}\n` +
+            `📦 Balance COD: ₹${calc.cod}\n` +
+            `📍 Address: ${fullAddress}\n\n` +
+            `🚚 Live Order Track Karein:\n${trackUrl}`;
+
+          document.getElementById("mo-done-id").textContent = orderId;
+          document.getElementById("mo-done-meta").innerHTML =
+            `<strong>${esc(name)}</strong> (+91 ${esc(phone)}) • Total: <strong>₹${calc.total}</strong> | Paid: ₹${calc.paid} | COD: ₹${calc.cod}`;
+          document.getElementById("mo-done-wa").href = `https://wa.me/91${phone}?text=${encodeURIComponent(waText)}`;
+          document.getElementById("mo-success-box").classList.remove("hidden");
+          document.getElementById("mo-form-wrap").classList.add("hidden");
+          toast(`Order ${orderId} save ho gaya!`);
+        } catch (err) {
+          toast("Order save karne mein network error aaya!");
+        }
+
+        btn.disabled = false;
+        btn.textContent = "✅ Order Save Karein & Bill Banayein";
+      }
+
+      function printLastManualBill() {
+        const o = MO_LAST_ORDER;
+        if (!o) return;
+        const brand = (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.brandName) || "Razacustomcraft";
+        const rowsHtml = (o.items || []).map((i, idx) => `
+          <tr>
+            <td style="padding:7px;border-bottom:1px solid #eee;">${idx + 1}. ${esc(i.title)}${i.customization && i.customization.Details ? `<br><small style="color:#666;">${esc(i.customization.Details)}</small>` : ""}</td>
+            <td style="padding:7px;border-bottom:1px solid #eee;text-align:center;">${i.qty}</td>
+            <td style="padding:7px;border-bottom:1px solid #eee;text-align:right;">₹${i.unitTotal * i.qty}</td>
+          </tr>
+        `).join("");
+
+        const w = window.open("", "_blank", "width=520,height=680");
+        if (!w) { toast("Popup blocked! Browser mein popup allow karein."); return; }
+        w.document.open();
+        w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Bill #${esc(o.orderId)}</title>
+          <style>
+            body{font-family:Arial,sans-serif;padding:18px;color:#1a1815;max-width:440px;margin:0 auto;}
+            .box{border:1.5px solid #222;border-radius:8px;padding:16px;}
+            .top{text-align:center;border-bottom:1px dashed #aaa;padding-bottom:10px;margin-bottom:10px;}
+            .top h2{margin:0;font-size:20px;} .top p{margin:3px 0 0;font-size:11px;color:#555;}
+            .meta{font-size:12px;margin-bottom:10px;line-height:1.5;}
+            table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px;}
+            th{text-align:left;background:#f4eee3;padding:6px 7px;border-bottom:1px solid #ccc;}
+            .tot{font-size:13px;border-top:1px dashed #aaa;padding-top:8px;line-height:1.6;}
+            .tot div{display:flex;justify-content:space-between;}
+            .foot{text-align:center;font-size:11px;color:#555;margin-top:12px;border-top:1px dashed #aaa;padding-top:8px;}
+          </style></head><body>
+          <div class="box">
+            <div class="top">
+              <h2>${esc(brand)}</h2>
+              <p>razacustomcraft.in • WhatsApp: +91 74348 36941 • Modasa, Gujarat</p>
+            </div>
+            <div class="meta">
+              <div><strong>Order ID:</strong> ${esc(o.orderId)} &nbsp;|&nbsp; <strong>Date:</strong> ${esc(o.date)}</div>
+              <div><strong>Customer:</strong> ${esc(o.customerName)} (${esc(o.phone)})</div>
+              <div><strong>Address:</strong> ${esc(o.address)}</div>
+            </div>
+            <table>
+              <thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Amount</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="tot">
+              <div><span>Payment Mode:</span><strong>${esc(o.paymentMode)}</strong></div>
+              <div><span>Total Bill:</span><strong>₹${o.totalAmount}</strong></div>
+              <div><span>Paid Advance:</span><strong>₹${o.paidOnline}</strong></div>
+              <div style="font-size:15px;"><span>Balance COD:</span><strong>₹${o.balanceCod}</strong></div>
+            </div>
+            <div class="foot">Thank you for choosing handcrafted art!<br>Track your order at razacustomcraft.in</div>
+          </div></body></html>`);
+        w.document.close();
+        setTimeout(() => { w.focus(); w.print(); }, 250);
+      }
+
+      function hookManualSwitchTab() {
+        if (typeof window.switchTab !== "function" || window.__rccMoHooked) return;
+        window.__rccMoHooked = true;
+        const origSwitch = window.switchTab;
+        window.switchTab = function (tabName) {
+          origSwitch(tabName);
+          const sec = document.getElementById("tab-manual");
+          if (sec) sec.classList.toggle("hidden", tabName !== "manual");
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          if (tabName === "manual") {
+            populateProductDropdown();
+          }
+        };
+      }
+
+      function initManualTab() {
+        buildManualTabDom();
+        hookManualSwitchTab();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initManualTab);
+      } else {
+        initManualTab();
+      }
+    })();
+  </script>
 </body>
 </html>

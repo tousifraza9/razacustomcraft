@@ -5677,5 +5677,720 @@
       else init();
     })();
   </script>
+  <!-- ============================================================
+       REAL CUSTOMER REVIEWS MANAGER + /p/ID.html & SCHEMA INJECTOR
+       ============================================================ -->
+  <style>
+    #tab-reviews.hidden { display: none !important; }
+    .rv-wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; }
+    .rv-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .rv-head h2 { margin: 0; font-size: 19px; font-weight: 700; color: #1a1815; }
+    .rv-count-pill {
+      font-size: 12px; font-weight: 700; color: #855e04;
+      background: #fdf6e3; border: 1px solid #e6d5b2; padding: 4px 11px; border-radius: 999px;
+    }
+    .rv-tip {
+      background: #fdf6e3; border: 1px solid #e6d5b2; border-radius: 10px;
+      padding: 10px 13px; font-size: 12px; color: #4a3b14; margin-bottom: 14px; line-height: 1.5;
+    }
+    .rv-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .rv-grid { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+    .rv-card {
+      background: #fff; border: 1px solid #e7e1d5; border-radius: 12px; padding: 15px 16px;
+    }
+    .rv-card h3 {
+      margin: 0 0 11px; font-size: 14px; font-weight: 700; color: #855e04;
+      border-bottom: 1px solid #f0e9dc; padding-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .rv-lbl { display: block; font-size: 12px; font-weight: 700; color: #222; margin-bottom: 4px; }
+    .rv-inp, .rv-sel, .rv-txt {
+      width: 100%; box-sizing: border-box; padding: 9px 11px;
+      border: 1px solid #d6cebe; border-radius: 8px; font-size: 13px;
+      background: #fffdf9; color: #1a1815; outline: none; font-family: inherit;
+    }
+    .rv-inp:focus, .rv-sel:focus, .rv-txt:focus { border-color: #855e04; background: #fff; }
+    .rv-grp { margin-bottom: 10px; }
+    .rv-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rv-search-wrap { position: relative; }
+    .rv-search-drop {
+      position: absolute; left: 0; right: 0; top: 100%; z-index: 30;
+      background: #fff; border: 1px solid #d6cebe; border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(26,24,21,.14); max-height: 220px;
+      overflow-y: auto; margin-top: 4px; display: none;
+    }
+    .rv-search-drop.open { display: block; }
+    .rv-sr-item {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+      border-bottom: 1px solid #f2ece0; cursor: pointer; font-size: 12px;
+    }
+    .rv-sr-item:last-child { border-bottom: none; }
+    .rv-sr-item:hover { background: #fdf6e3; }
+    .rv-sr-img {
+      width: 34px; height: 34px; border-radius: 6px; object-fit: cover;
+      background: #faf7f2; border: 1px solid #ebe4d8; flex-shrink: 0;
+    }
+    .rv-star-picker { display: inline-flex; gap: 4px; align-items: center; padding-top: 2px; }
+    .rv-star-btn {
+      background: none; border: none; padding: 2px; cursor: pointer;
+      font-size: 26px; line-height: 1; color: #d6cebe; transition: transform .1s;
+    }
+    .rv-star-btn.on { color: #d99a06; }
+    .rv-star-btn:hover { transform: scale(1.1); }
+    .rv-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #855e04;
+      background: #855e04; color: #fff; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .rv-btn:hover { background: #684902; }
+    .rv-btn-light { background: #fff; border-color: #d6cebe; color: #222; padding: 6px 11px; font-size: 12px; }
+    .rv-filter-row { display: inline-flex; gap: 6px; }
+    .rv-fbtn {
+      padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 999px;
+      border: 1px solid #d6cebe; background: #faf7f2; color: #333; cursor: pointer;
+    }
+    .rv-fbtn.active { background: #855e04; border-color: #855e04; color: #fff; }
+    .rv-list { display: grid; gap: 10px; max-height: 540px; overflow-y: auto; padding-right: 2px; }
+    .rv-item {
+      border: 1px solid #ece5d8; border-radius: 10px; padding: 11px 12px; background: #faf7f2;
+    }
+    .rv-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+    .rv-item-prod { font-size: 11px; font-weight: 700; color: #855e04; margin-bottom: 2px; }
+    .rv-item-stars { color: #d99a06; font-size: 14px; letter-spacing: 1px; }
+    .rv-item-txt { font-size: 13px; color: #22201c; margin: 5px 0 6px; line-height: 1.45; }
+    .rv-item-meta { font-size: 11px; color: #59524a; }
+    .rv-del {
+      border: none; background: #fee2e2; color: #b91c1c; border-radius: 6px;
+      padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .rv-empty { text-align: center; padding: 26px 12px; font-size: 13px; color: #6e675f; }
+  </style>
+
+  <script>
+    (() => {
+      const SCRIPT_CLOSE = "</" + "script>";
+      const STYLE_CLOSE = "</" + "style>";
+      const DRAFT_KEY = "rcc_reviews_draft_v1";
+
+      let REVIEWS_MAP = {};
+      let RV_RATING = 5;
+      let RV_FILTER = "all"; // "all" | "selected"
+      let RV_LOADED = false;
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function toast(m) {
+        if (typeof showToast === "function") showToast(m);
+      }
+
+      function getSlug(id) {
+        return String(id == null ? "" : id).trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      }
+
+      function getAllProducts() {
+        return (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.products)) ? STORE.products : [];
+      }
+
+      function todayIso() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function formatDisplayDate(iso) {
+        const s = String(iso || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        const d = new Date(s + "T00:00:00");
+        if (isNaN(d.getTime())) return s;
+        return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      }
+
+      function cleanReviewList(list) {
+        if (!Array.isArray(list)) return [];
+        return list
+          .filter(r => r && typeof r === "object" && String(r.author || "").trim() && String(r.comment || "").trim())
+          .map(r => ({
+            id: String(r.id || ("rv_" + Date.now() + "_" + Math.floor(Math.random() * 999))),
+            author: String(r.author).trim(),
+            city: String(r.city || "").trim(),
+            rating: Math.min(5, Math.max(1, Math.round(Number(r.rating) || 5))),
+            comment: String(r.comment).trim(),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? String(r.date) : todayIso()
+          }));
+      }
+
+      function normalizeReviewsMap(raw) {
+        const out = {};
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+        Object.keys(raw).forEach(k => {
+          const slug = getSlug(k);
+          const cleaned = cleanReviewList(raw[k]);
+          if (slug && cleaned.length) out[slug] = cleaned;
+        });
+        return out;
+      }
+
+      function syncReviewsIntoStore() {
+        if (typeof STORE !== "undefined" && STORE && typeof STORE === "object") {
+          STORE.reviews = REVIEWS_MAP;
+        }
+      }
+
+      function saveDraftAndMarkUnsaved() {
+        syncReviewsIntoStore();
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(REVIEWS_MAP)); } catch (_) {}
+        if (typeof markUnsaved === "function") markUnsaved(true);
+      }
+
+      function totalReviewCount() {
+        return Object.keys(REVIEWS_MAP).reduce((s, k) => s + (Array.isArray(REVIEWS_MAP[k]) ? REVIEWS_MAP[k].length : 0), 0);
+      }
+
+      async function loadReviewsData(forceRemote) {
+        if (!forceRemote) {
+          try {
+            const draftRaw = localStorage.getItem(DRAFT_KEY);
+            if (draftRaw) {
+              REVIEWS_MAP = normalizeReviewsMap(JSON.parse(draftRaw));
+              syncReviewsIntoStore();
+              RV_LOADED = true;
+              renderReviewsList();
+              return;
+            }
+          } catch (_) {}
+        }
+
+        if (!forceRemote && typeof STORE !== "undefined" && STORE && STORE.reviews && typeof STORE.reviews === "object") {
+          REVIEWS_MAP = normalizeReviewsMap(STORE.reviews);
+          RV_LOADED = true;
+          renderReviewsList();
+          return;
+        }
+
+        try {
+          const res = await fetch("data/products.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.reviews && typeof json.reviews === "object") {
+              REVIEWS_MAP = normalizeReviewsMap(json.reviews);
+            } else {
+              REVIEWS_MAP = {};
+            }
+            if (forceRemote) {
+              try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+            }
+            syncReviewsIntoStore();
+            RV_LOADED = true;
+          }
+        } catch (_) {}
+        renderReviewsList();
+      }
+
+      function renderStarsText(n) {
+        const count = Math.min(5, Math.max(1, Math.round(Number(n) || 5)));
+        return "★".repeat(count) + "☆".repeat(5 - count);
+      }
+
+      function renderStarsSvg(n) {
+        const count = Math.min(5, Math.max(1, Math.round(Number(n) || 5)));
+        let out = "";
+        for (let i = 1; i <= 5; i++) {
+          const fill = i <= count ? "#d99a06" : "#dfd7c8";
+          out += `<svg width="14" height="14" viewBox="0 0 24 24" fill="${fill}" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+        }
+        return out;
+      }
+
+      function buildStarPicker() {
+        const box = document.getElementById("rv-star-picker");
+        if (!box) return;
+        let html = "";
+        for (let i = 1; i <= 5; i++) {
+          html += `<button type="button" class="rv-star-btn ${i <= RV_RATING ? "on" : ""}" data-val="${i}" aria-label="${i} Star">★</button>`;
+        }
+        box.innerHTML = html;
+        box.querySelectorAll(".rv-star-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            RV_RATING = Number(btn.getAttribute("data-val")) || 5;
+            buildStarPicker();
+          });
+        });
+      }
+
+      function populateProductSelect(list, keepId) {
+        const sel = document.getElementById("rv-prod-sel");
+        if (!sel) return;
+        const prods = Array.isArray(list) ? list : getAllProducts();
+        if (!prods.length) {
+          sel.innerHTML = `<option value="">Products load ho rahe hain...</option>`;
+          return;
+        }
+        sel.innerHTML = prods.map(p => {
+          const cnt = (REVIEWS_MAP[getSlug(p.id)] || []).length;
+          return `<option value="${esc(p.id)}">[#${esc(p.id)}] ${esc(p.title)}${cnt ? ` (${cnt} rev)` : ""}</option>`;
+        }).join("");
+        if (keepId && prods.some(p => String(p.id) === String(keepId))) {
+          sel.value = String(keepId);
+        }
+      }
+
+      function handleProductSearch(showDrop) {
+        const inp = document.getElementById("rv-prod-search");
+        const drop = document.getElementById("rv-search-drop");
+        if (!inp || !drop) return;
+        const q = inp.value.trim().toLowerCase();
+        const prods = getAllProducts();
+        const matches = !q ? prods : prods.filter(p =>
+          String(p.id || "").toLowerCase().includes(q) ||
+          String(p.title || "").toLowerCase().includes(q) ||
+          String(p.category || "").toLowerCase().includes(q)
+        );
+
+        const prevSel = document.getElementById("rv-prod-sel")?.value || "";
+        populateProductSelect(matches, prevSel);
+
+        if (!q || !showDrop || !matches.length) {
+          drop.classList.remove("open");
+          drop.innerHTML = "";
+          return;
+        }
+        drop.innerHTML = matches.slice(0, 18).map(p => `
+          <div class="rv-sr-item" onclick="window.__rccRvPick('${esc(p.id)}')">
+            ${p.image ? `<img class="rv-sr-img" src="${esc(p.image)}" alt="" />` : `<div class="rv-sr-img"></div>`}
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;color:#1a1815;line-height:1.3;">${esc(p.title)}</div>
+              <div style="font-size:11px;color:#6e675f;">ID: #${esc(p.id)} • ₹${Number(p.price) || 0}</div>
+            </div>
+          </div>
+        `).join("");
+        drop.classList.add("open");
+      }
+
+      window.__rccRvPick = function (pid) {
+        const p = getAllProducts().find(x => String(x.id) === String(pid));
+        if (!p) return;
+        populateProductSelect(getAllProducts(), pid);
+        const inp = document.getElementById("rv-prod-search");
+        const drop = document.getElementById("rv-search-drop");
+        if (inp) inp.value = p.title;
+        if (drop) drop.classList.remove("open");
+        if (RV_FILTER === "selected") renderReviewsList();
+      };
+
+      function addReview() {
+        const pid = document.getElementById("rv-prod-sel")?.value || "";
+        const author = (document.getElementById("rv-author")?.value || "").trim();
+        const city = (document.getElementById("rv-city")?.value || "").trim();
+        const date = (document.getElementById("rv-date")?.value || "").trim() || todayIso();
+        const comment = (document.getElementById("rv-comment")?.value || "").trim();
+
+        if (!pid) { toast("Pehle product select karein!"); return; }
+        if (!author) { toast("Customer ka naam daalein!"); return; }
+        if (comment.length < 5) { toast("Kam se kam 1 line ka asli review comment likhein!"); return; }
+
+        const slug = getSlug(pid);
+        if (!Array.isArray(REVIEWS_MAP[slug])) REVIEWS_MAP[slug] = [];
+        REVIEWS_MAP[slug].unshift({
+          id: "rv_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+          author,
+          city,
+          rating: RV_RATING,
+          comment,
+          date
+        });
+
+        saveDraftAndMarkUnsaved();
+
+        document.getElementById("rv-author").value = "";
+        document.getElementById("rv-city").value = "";
+        document.getElementById("rv-comment").value = "";
+        document.getElementById("rv-date").value = todayIso();
+        RV_RATING = 5;
+        buildStarPicker();
+
+        populateProductSelect(getAllProducts(), pid);
+        renderReviewsList();
+        toast("Review add ho gaya! Live karne ke liye 'Publish to GitHub' dabayein.");
+      }
+
+      window.__rccRvDel = function (slug, rvId) {
+        if (!confirm("Kya yeh review delete karna hai?")) return;
+        if (!Array.isArray(REVIEWS_MAP[slug])) return;
+        REVIEWS_MAP[slug] = REVIEWS_MAP[slug].filter(r => String(r.id) !== String(rvId));
+        if (!REVIEWS_MAP[slug].length) delete REVIEWS_MAP[slug];
+        saveDraftAndMarkUnsaved();
+        const keep = document.getElementById("rv-prod-sel")?.value || "";
+        populateProductSelect(getAllProducts(), keep);
+        renderReviewsList();
+        toast("Review hata diya! 'Publish to GitHub' dabayein.");
+      };
+
+      function renderReviewsList() {
+        const pill = document.getElementById("rv-total-pill");
+        if (pill) pill.textContent = `Total ${totalReviewCount()} Reviews`;
+
+        const box = document.getElementById("rv-list");
+        if (!box) return;
+
+        const prods = getAllProducts();
+        const prodBySlug = {};
+        prods.forEach(p => { prodBySlug[getSlug(p.id)] = p; });
+
+        const selectedSlug = getSlug(document.getElementById("rv-prod-sel")?.value || "");
+        const rows = [];
+        Object.keys(REVIEWS_MAP).forEach(slug => {
+          if (RV_FILTER === "selected" && selectedSlug && slug !== selectedSlug) return;
+          (REVIEWS_MAP[slug] || []).forEach(r => rows.push({ slug, r, prod: prodBySlug[slug] || null }));
+        });
+        rows.sort((a, b) => String(b.r.date).localeCompare(String(a.r.date)));
+
+        if (!rows.length) {
+          box.innerHTML = `<div class="rv-empty">${RV_FILTER === "selected" ? "Is product par abhi koi review nahi hai." : "Abhi koi customer review add nahi hua hai. Left side se apna pehla asli WhatsApp review jodein."}</div>`;
+          return;
+        }
+
+        box.innerHTML = rows.map(({ slug, r, prod }) => `
+          <div class="rv-item">
+            <div class="rv-item-top">
+              <div>
+                <div class="rv-item-prod">[#${esc(slug)}] ${esc(prod ? prod.title : "Product")}</div>
+                <div class="rv-item-stars" aria-label="${r.rating} out of 5">${renderStarsText(r.rating)}</div>
+              </div>
+              <button type="button" class="rv-del" onclick="window.__rccRvDel('${esc(slug)}','${esc(r.id)}')">Delete</button>
+            </div>
+            <div class="rv-item-txt">${esc(r.comment)}</div>
+            <div class="rv-item-meta"><strong>${esc(r.author)}</strong>${r.city ? " • " + esc(r.city) : ""} • ${esc(formatDisplayDate(r.date))}</div>
+          </div>
+        `).join("");
+      }
+
+      // ------------------------------------------------------------
+      // Inject Real Reviews + Schema into /p/<slug>.html
+      // ------------------------------------------------------------
+      const REVIEW_PAGE_CSS = `
+    .rev-sec { margin-top:26px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px 18px; }
+    .rev-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+    .rev-eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--gold-dark); font-weight:700; }
+    .rev-title { font-family:var(--serif); font-size:22px; color:var(--charcoal); margin-top:2px; }
+    .rev-sum { display:inline-flex; align-items:center; gap:9px; background:var(--gold-light); border:1px solid var(--gold-border); padding:7px 13px; border-radius:999px; }
+    .rev-avg { font-size:19px; font-weight:800; color:var(--charcoal); line-height:1; }
+    .rev-stars { display:inline-flex; gap:2px; align-items:center; }
+    .rev-cnt { font-size:12px; font-weight:600; color:var(--muted); }
+    .rev-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:680px) { .rev-grid { grid-template-columns:1fr 1fr; } }
+    .rev-card { background:var(--cream); border:1px solid var(--border); border-radius:11px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .rev-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .rev-date { font-size:11px; color:var(--muted); }
+    .rev-body { font-size:13.5px; color:var(--text); line-height:1.55; }
+    .rev-author { font-size:12px; font-weight:700; color:var(--charcoal); margin-top:auto; }
+    .rev-author span { font-weight:500; color:var(--muted); }`;
+
+      function enhanceProductPageHtml(html, reviews) {
+        const list = cleanReviewList(reviews);
+        let out = String(html || "");
+
+        // 1. Update JSON-LD Product schema (add missing Merchant fields + REAL reviews only)
+        const openTag = "<" + 'script type="application/ld+json">';
+        const sIdx = out.indexOf(openTag);
+        const eIdx = sIdx >= 0 ? out.indexOf(SCRIPT_CLOSE, sIdx + openTag.length) : -1;
+        if (sIdx >= 0 && eIdx > sIdx) {
+          try {
+            const parsed = JSON.parse(out.slice(sIdx + openTag.length, eIdx));
+            const prodNode = Array.isArray(parsed["@graph"])
+              ? parsed["@graph"].find(n => n && n["@type"] === "Product")
+              : (parsed && parsed["@type"] === "Product" ? parsed : null);
+
+            if (prodNode) {
+              if (prodNode.offers && typeof prodNode.offers === "object") {
+                if (!prodNode.offers.hasMerchantReturnPolicy) {
+                  prodNode.offers.hasMerchantReturnPolicy = {
+                    "@type": "MerchantReturnPolicy",
+                    applicableCountry: "IN",
+                    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted"
+                  };
+                }
+                if (!prodNode.offers.shippingDetails) {
+                  prodNode.offers.shippingDetails = {
+                    "@type": "OfferShippingDetails",
+                    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "INR" },
+                    shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
+                    deliveryTime: {
+                      "@type": "ShippingDeliveryTime",
+                      handlingTime: { "@type": "QuantitativeValue", minValue: 4, maxValue: 6, unitCode: "DAY" },
+                      transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" }
+                    }
+                  };
+                }
+              }
+
+              if (list.length) {
+                const avg = (list.reduce((s, r) => s + r.rating, 0) / list.length).toFixed(1);
+                prodNode.aggregateRating = {
+                  "@type": "AggregateRating",
+                  ratingValue: avg,
+                  reviewCount: String(list.length),
+                  bestRating: "5",
+                  worstRating: "1"
+                };
+                prodNode.review = list.map(r => ({
+                  "@type": "Review",
+                  author: { "@type": "Person", name: r.author },
+                  datePublished: r.date,
+                  reviewBody: r.comment,
+                  reviewRating: {
+                    "@type": "Rating",
+                    ratingValue: String(r.rating),
+                    bestRating: "5",
+                    worstRating: "1"
+                  }
+                }));
+              }
+            }
+
+            const updatedJson = JSON.stringify(parsed).replace(/</g, "\\u003c");
+            out = out.slice(0, sIdx + openTag.length) + updatedJson + out.slice(eIdx);
+          } catch (_) {}
+        }
+
+        // 2. Visible Customer Reviews section (required by Google for review schema)
+        if (list.length && out.indexOf('class="rev-sec"') === -1) {
+          const avg = (list.reduce((s, r) => s + r.rating, 0) / list.length).toFixed(1);
+          const avgRound = Math.round(Number(avg));
+          const revHtml = `
+    <section class="rev-sec" id="reviews" aria-label="Customer Reviews">
+      <div class="rev-head">
+        <div>
+          <div class="rev-eyebrow">Real Feedback</div>
+          <h2 class="rev-title">Customer Reviews</h2>
+        </div>
+        <div class="rev-sum">
+          <span class="rev-avg">${esc(avg)}</span>
+          <span class="rev-stars" aria-label="${esc(avg)} out of 5 stars">${renderStarsSvg(avgRound)}</span>
+          <span class="rev-cnt">(${list.length} ${list.length === 1 ? "Review" : "Reviews"})</span>
+        </div>
+      </div>
+      <div class="rev-grid">
+        ${list.map(r => `
+        <article class="rev-card">
+          <div class="rev-top">
+            <span class="rev-stars" aria-label="${r.rating} out of 5 stars">${renderStarsSvg(r.rating)}</span>
+            <span class="rev-date">${esc(formatDisplayDate(r.date))}</span>
+          </div>
+          <p class="rev-body">&ldquo;${esc(r.comment)}&rdquo;</p>
+          <div class="rev-author">${esc(r.author)}${r.city ? ` <span>&bull; ${esc(r.city)}</span>` : ""}</div>
+        </article>`).join("")}
+      </div>
+    </section>\n`;
+
+          if (out.indexOf("</head>") !== -1) {
+            out = out.replace("</head>", `  <style>${REVIEW_PAGE_CSS}\n  ${STYLE_CLOSE}\n</head>`);
+          }
+          if (out.indexOf('<section class="rel-sec">') !== -1) {
+            out = out.replace('<section class="rel-sec">', revHtml + '    <section class="rel-sec">');
+          } else if (out.indexOf("</main>") !== -1) {
+            out = out.replace("</main>", revHtml + "  </main>");
+          }
+        }
+
+        return out;
+      }
+
+      function hookBuildAndPublish() {
+        if (typeof window.buildProductSharePages === "function" && !window.__rccRvBuildHooked) {
+          window.__rccRvBuildHooked = true;
+          const origBuild = window.buildProductSharePages;
+          window.buildProductSharePages = function () {
+            syncReviewsIntoStore();
+            const pages = origBuild.apply(this, arguments);
+            if (!Array.isArray(pages)) return pages;
+            return pages.map(page => {
+              const m = String(page.path || "").match(/^p\/([^/]+)\.html$/);
+              if (!m) return page;
+              const slug = m[1];
+              const revs = REVIEWS_MAP[slug] || [];
+              return { path: page.path, content: enhanceProductPageHtml(page.content, revs) };
+            });
+          };
+        }
+
+        if (typeof window.publishToGitHub === "function" && !window.__rccRvPubHooked) {
+          window.__rccRvPubHooked = true;
+          const origPub = window.publishToGitHub;
+          window.publishToGitHub = async function () {
+            syncReviewsIntoStore();
+            const res = await origPub.apply(this, arguments);
+            try {
+              if (typeof hasUnsavedChanges !== "undefined" && !hasUnsavedChanges) {
+                localStorage.removeItem(DRAFT_KEY);
+              }
+            } catch (_) {}
+            return res;
+          };
+        }
+      }
+
+      function buildReviewsTabDom() {
+        if (document.getElementById("tab-reviews")) return;
+
+        const anchorBtn =
+          document.querySelector('.tab-btn[data-tab="a4print"]') ||
+          document.querySelector('.tab-btn[data-tab="labels"]') ||
+          document.querySelector('.tab-btn[data-tab="orders"]');
+        if (anchorBtn && !document.querySelector('.tab-btn[data-tab="reviews"]')) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("data-tab", "reviews");
+          btn.textContent = "⭐ Reviews";
+          btn.addEventListener("click", () => window.switchTab("reviews"));
+          anchorBtn.insertAdjacentElement("afterend", btn);
+        }
+
+        const anchorSec =
+          document.getElementById("tab-a4print") ||
+          document.getElementById("tab-labels") ||
+          document.getElementById("tab-orders");
+        if (!anchorSec) return;
+
+        const sec = document.createElement("section");
+        sec.id = "tab-reviews";
+        sec.className = "hidden";
+        sec.innerHTML = `
+          <div class="rv-wrap">
+            <div class="rv-head">
+              <h2>⭐ Real Customer Reviews (WhatsApp Feedback)</h2>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="rv-count-pill" id="rv-total-pill">Total 0 Reviews</span>
+                <button type="button" class="rv-btn rv-btn-light" id="rv-reload-btn">↻ Live Reload</button>
+              </div>
+            </div>
+            <div class="rv-tip">
+              <strong>Zaroori Note:</strong> Sirf customers ke <strong>asli reviews</strong> (naam, star aur unka actual WhatsApp message) hi add karein — nakli ratings se Google snippets band ho sakte hain. Review add ya delete karne ke baad upar <strong>Publish to GitHub</strong> zaroor dabayein, tabhi <code>/p/xxx.html</code> pages aur schema update honge.
+            </div>
+
+            <div class="rv-grid">
+              <div class="rv-card">
+                <h3>1. Naya Customer Review Add Karein</h3>
+                <div class="rv-grp">
+                  <label class="rv-lbl" for="rv-prod-search">🔍 Product Search Karein (Naam ya ID)</label>
+                  <div class="rv-search-wrap">
+                    <input type="text" id="rv-prod-search" class="rv-inp" placeholder="e.g. Mashallah, Pearl Cover, 195..." autocomplete="off" />
+                    <div id="rv-search-drop" class="rv-search-drop"></div>
+                  </div>
+                </div>
+                <div class="rv-grp">
+                  <label class="rv-lbl" for="rv-prod-sel">Selected Product *</label>
+                  <select id="rv-prod-sel" class="rv-sel"></select>
+                </div>
+                <div class="rv-row2 rv-grp">
+                  <div>
+                    <label class="rv-lbl" for="rv-author">Customer Name *</label>
+                    <input type="text" id="rv-author" class="rv-inp" placeholder="e.g. Ayesha Khan" />
+                  </div>
+                  <div>
+                    <label class="rv-lbl" for="rv-city">City (Optional)</label>
+                    <input type="text" id="rv-city" class="rv-inp" placeholder="e.g. Ahmedabad" />
+                  </div>
+                </div>
+                <div class="rv-row2 rv-grp" style="align-items:center;">
+                  <div>
+                    <label class="rv-lbl">Star Rating *</label>
+                    <div class="rv-star-picker" id="rv-star-picker"></div>
+                  </div>
+                  <div>
+                    <label class="rv-lbl" for="rv-date">Review Date *</label>
+                    <input type="date" id="rv-date" class="rv-inp" />
+                  </div>
+                </div>
+                <div class="rv-grp">
+                  <label class="rv-lbl" for="rv-comment">Review Message (Customer ka asli comment) *</label>
+                  <textarea id="rv-comment" class="rv-txt" rows="3" placeholder="e.g. MashaAllah frame quality bahut hi shaandar hai, pearl work ekdum neat tha!"></textarea>
+                </div>
+                <button type="button" class="rv-btn" id="rv-add-btn" style="width:100%;height:42px;">+ Review Save Karein</button>
+              </div>
+
+              <div class="rv-card">
+                <h3>
+                  <span>2. Added Reviews</span>
+                  <span class="rv-filter-row">
+                    <button type="button" class="rv-fbtn active" id="rv-f-all">All Products</button>
+                    <button type="button" class="rv-fbtn" id="rv-f-sel">Selected Only</button>
+                  </span>
+                </h3>
+                <div class="rv-list" id="rv-list"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        anchorSec.insertAdjacentElement("afterend", sec);
+
+        document.getElementById("rv-date").value = todayIso();
+        buildStarPicker();
+
+        document.getElementById("rv-prod-search").addEventListener("input", () => handleProductSearch(true));
+        document.getElementById("rv-prod-sel").addEventListener("change", () => {
+          if (RV_FILTER === "selected") renderReviewsList();
+        });
+        document.addEventListener("click", e => {
+          if (!e.target.closest(".rv-search-wrap")) {
+            document.getElementById("rv-search-drop")?.classList.remove("open");
+          }
+        });
+        document.getElementById("rv-add-btn").addEventListener("click", addReview);
+        document.getElementById("rv-reload-btn").addEventListener("click", () => {
+          loadReviewsData(true).then(() => {
+            populateProductSelect(getAllProducts(), document.getElementById("rv-prod-sel")?.value || "");
+            toast("Live reviews reload ho gaye!");
+          });
+        });
+        document.getElementById("rv-f-all").addEventListener("click", () => {
+          RV_FILTER = "all";
+          document.getElementById("rv-f-all").classList.add("active");
+          document.getElementById("rv-f-sel").classList.remove("active");
+          renderReviewsList();
+        });
+        document.getElementById("rv-f-sel").addEventListener("click", () => {
+          RV_FILTER = "selected";
+          document.getElementById("rv-f-sel").classList.add("active");
+          document.getElementById("rv-f-all").classList.remove("active");
+          renderReviewsList();
+        });
+      }
+
+      function hookSwitchTab() {
+        if (typeof window.switchTab !== "function" || window.__rccRvTabHooked) return;
+        window.__rccRvTabHooked = true;
+        const orig = window.switchTab;
+        window.switchTab = function (tabName) {
+          orig(tabName);
+          const sec = document.getElementById("tab-reviews");
+          if (sec) sec.classList.toggle("hidden", tabName !== "reviews");
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          if (tabName === "reviews") {
+            populateProductSelect(getAllProducts(), document.getElementById("rv-prod-sel")?.value || "");
+            if (!RV_LOADED) loadReviewsData(false).then(() => populateProductSelect(getAllProducts()));
+            else renderReviewsList();
+          }
+        };
+      }
+
+      function init() {
+        buildReviewsTabDom();
+        hookBuildAndPublish();
+        hookSwitchTab();
+        loadReviewsData(false);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
 </body>
 </html>

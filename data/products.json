@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 219,
+      "title": "Leopard Luxe Steel Rhinestone Tumbler",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 2499,
+      "mrp": 3000,
+      "badge": "Premium Handmade ✨",
+      "inStock": true,
+      "image": "assets/images/prod_1798446788282.webp",
+      "description": "A premium stainless steel tumbler adorned with sparkling rhinestones and a stylish leopard print design. Beautifully handcrafted with matching stone detailing on the handle. Perfect for everyday use or gifting. 🤎",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 218,
       "title": "Elegant Name Frame | Green Floral Design",
       "category": "frames",

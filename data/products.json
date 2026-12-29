@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 222,
+      "title": "Beaded Bow Digital Tasbih Counter (Light Blue)",
+      "category": "luxury-sparkle-tasbeeh-counter",
+      "price": 200,
+      "mrp": 320,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1798505886462.webp",
+      "description": "Sparkly light blue rhinestone digital tasbih counter with a cute iridescent bow. Compact, lightweight, and easy to use with one-button counting, reset,  controls—great for daily zikr or gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 221,
       "title": "Black & Silver Rhinestone Phone Cover",
       "category": "covers",

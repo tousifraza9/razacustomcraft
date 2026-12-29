@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 226,
+      "title": "Hot Pink Rhinestone & 3D Pearl Bow Bling Back Cover for iPhone",
+      "category": "covers",
+      "price": 950,
+      "mrp": 1200,
+      "badge": "Trending",
+      "inStock": true,
+      "image": "assets/images/prod_1798538096478.webp",
+      "description": "Make a glamorous statement with this hot pink phone case completely studded with sparkling matching rhinestones, topped with a luxe 3D white pearl bow and three layered pearl drape chains. Designed for dual-camera iPhone models with raised camera cutout framing.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 225,
       "title": "Floral Geometric Heart Couple Nikah Photo Frame – Custom Name & Date",
       "category": "frames",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 223,
+      "title": "Handmade Pearl Bow & Black Rhinestone Floral Phone Case",
+      "category": "covers",
+      "price": 899,
+      "mrp": 1199,
+      "badge": "Custom Made",
+      "inStock": true,
+      "image": "assets/images/prod_1798537027143.webp",
+      "description": "Add a touch of timeless elegance to your phone with this handcrafted black rhinestone phone cover, featuring delicate pearl flower accents and a statement 3D pearl bow. Available for all phone models – made to order by Raza Custom Craft.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 222,
       "title": "Beaded Bow Digital Tasbih Counter (Light Blue)",
       "category": "luxury-sparkle-tasbeeh-counter",

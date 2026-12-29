@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 224,
+      "title": "Royal Gold Border Nikah Nama Thumbprint Frame (Customized)",
+      "category": "cards",
+      "price": 650,
+      "mrp": 850,
+      "badge": "Customizable",
+      "inStock": true,
+      "image": "assets/images/prod_1798537886198.webp",
+      "description": "Preserve your sacred Nikah memories in this elegant white frame featuring an ornate gold-and-brown floral arabesque border, Arabic Bismillah & Nikah dua calligraphy, custom couple names, English & Hijri dates, and a unique bride-and-groom thumbprint heart keepsake design.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 223,
       "title": "Handmade Pearl Bow & Black Rhinestone Floral Phone Case",
       "category": "covers",

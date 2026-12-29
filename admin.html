@@ -6818,5 +6818,652 @@
       else boot();
     })();
   </script>
+  <!-- ===== PARTNER STORE SYNC PANEL (START) ===== -->
+<style>
+  #partnerSyncWrap {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #0f172a;
+  }
+  #partnerSyncWrap * { box-sizing: border-box; }
+  #partnerSyncWrap details.ps-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+  }
+  #partnerSyncWrap summary.ps-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 1rem;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  #partnerSyncWrap summary.ps-summary::-webkit-details-marker { display: none; }
+  #partnerSyncWrap .ps-body { padding: 16px 18px 20px; border-top: 1px solid #e2e8f0; }
+  #partnerSyncWrap .ps-cfg {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  #partnerSyncWrap .ps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  #partnerSyncWrap .ps-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  #partnerSyncWrap input,
+  #partnerSyncWrap select,
+  #partnerSyncWrap textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.88rem;
+    background: #fff;
+    color: #0f172a;
+  }
+  #partnerSyncWrap textarea { min-height: 70px; resize: vertical; }
+  #partnerSyncWrap .ps-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  #partnerSyncWrap .ps-tab {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #334155;
+  }
+  #partnerSyncWrap .ps-tab.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+  #partnerSyncWrap .ps-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  #partnerSyncWrap .ps-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  #partnerSyncWrap .ps-btn-primary { background: #2563eb; color: #fff; }
+  #partnerSyncWrap .ps-btn-success { background: #059669; color: #fff; }
+  #partnerSyncWrap .ps-btn-dark { background: #0f172a; color: #fff; }
+  #partnerSyncWrap .ps-btn-danger { background: #dc2626; color: #fff; }
+  #partnerSyncWrap .ps-btn-outline { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+  #partnerSyncWrap .ps-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  #partnerSyncWrap .ps-hidden { display: none !important; }
+  #partnerSyncWrap .ps-status {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+  #partnerSyncWrap .ps-status.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  #partnerSyncWrap .ps-status.err { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+  #partnerSyncWrap .ps-table-wrap {
+    margin-top: 12px;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  #partnerSyncWrap table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  #partnerSyncWrap th,
+  #partnerSyncWrap td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+  #partnerSyncWrap th { background: #f8fafc; position: sticky; top: 0; z-index: 2; font-weight: 700; }
+  #partnerSyncWrap td input[type="number"] { width: 88px; padding: 5px 6px; }
+  #partnerSyncWrap .ps-thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; background: #e2e8f0; display: block; }
+  #partnerSyncWrap .ps-note { font-size: 0.76rem; color: #64748b; margin-top: 6px; }
+</style>
+
+<section id="partnerSyncWrap">
+  <details class="ps-box">
+    <summary class="ps-summary">
+      <span>Partner Store Sync (Wholesale Catalog)</span>
+      <span style="font-size:0.8rem;color:#2563eb;">Open / Close</span>
+    </summary>
+
+    <div class="ps-body">
+      <!-- Bridge Settings -->
+      <div class="ps-cfg">
+        <div class="ps-grid">
+          <div class="ps-field">
+            <label for="psApiUrl">Apps Script /exec URL</label>
+            <input id="psApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <div class="ps-field">
+            <label for="psAdminKey">ADMIN_SYNC_KEY (sirf is browser mein save hoga)</label>
+            <input id="psAdminKey" type="password" placeholder="Apna secret sync key dalein">
+          </div>
+        </div>
+        <div class="ps-row">
+          <button type="button" id="psSaveCfgBtn" class="ps-btn ps-btn-dark">Save Connection</button>
+          <span class="ps-note" style="margin:0;">Note: Ye key aapke GitHub HTML code mein save nahi hoti — sirf is browser mein rehti hai.</span>
+        </div>
+      </div>
+
+      <!-- Sub Tabs -->
+      <div class="ps-tabs">
+        <button type="button" class="ps-tab active" data-pstab="single">Single Product Sync</button>
+        <button type="button" class="ps-tab" data-pstab="bulk">Bulk Sync (Sab Products)</button>
+      </div>
+
+      <!-- SINGLE PRODUCT TAB -->
+      <div id="psTabSingle">
+        <div class="ps-grid">
+          <div class="ps-field">
+            <label for="psProdId">Product ID / Code *</label>
+            <input id="psProdId" type="text" placeholder="e.g. pearl-cover-01">
+          </div>
+          <div class="ps-field">
+            <label for="psTitle">Product Title *</label>
+            <input id="psTitle" type="text" placeholder="e.g. Custom Pearl Mobile Cover">
+          </div>
+          <div class="ps-field">
+            <label for="psCategory">Category</label>
+            <input id="psCategory" type="text" placeholder="e.g. Mobile Covers, Frames">
+          </div>
+          <div class="ps-field">
+            <label for="psWholesale">Wholesale Price (₹) *</label>
+            <input id="psWholesale" type="number" min="1" step="1" placeholder="e.g. 250">
+          </div>
+          <div class="ps-field">
+            <label for="psMakingTime">Making Time</label>
+            <input id="psMakingTime" type="text" value="2-3 din">
+          </div>
+          <div class="ps-field" style="display:flex;align-items:flex-end;padding-bottom:6px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+              <input id="psInStock" type="checkbox" checked style="width:16px;height:16px;">
+              In Stock hai
+            </label>
+          </div>
+        </div>
+
+        <div class="ps-field" style="margin-top:10px;">
+          <label for="psDesc">Description (Bina website naam ya phone number ke)</label>
+          <textarea id="psDesc" placeholder="Size, material aur customization details..."></textarea>
+        </div>
+
+        <div class="ps-grid" style="margin-top:10px;">
+          <div class="ps-field">
+            <label for="psPhotoFile">Clean Photo Upload (Recommended — bina watermark)</label>
+            <input id="psPhotoFile" type="file" accept="image/*">
+          </div>
+          <div class="ps-field">
+            <label for="psImageUrl">Ya Direct Clean Image URL</label>
+            <input id="psImageUrl" type="url" placeholder="https://...">
+          </div>
+        </div>
+
+        <div class="ps-row">
+          <button type="button" id="psSinglePushBtn" class="ps-btn ps-btn-success">Sync to Partner Store</button>
+          <button type="button" id="psSingleClearBtn" class="ps-btn ps-btn-outline">Clear</button>
+        </div>
+        <div class="ps-note">Agar purane product ka sirf price ya stock update karna ho, to photo khali chhod sakte hain — pehli wali photo safe rahegi.</div>
+      </div>
+
+      <!-- BULK SYNC TAB -->
+      <div id="psTabBulk" class="ps-hidden">
+        <div class="ps-grid">
+          <div class="ps-field">
+            <label for="psJsonUrl">Products JSON URL</label>
+            <input id="psJsonUrl" type="text" value="./products.json" placeholder="./products.json ya https://...">
+          </div>
+          <div class="ps-field">
+            <label for="psRuleMode">Auto Wholesale Rule (Retail se ghatayein)</label>
+            <select id="psRuleMode">
+              <option value="pct_off">Percent Kam (-% discount)</option>
+              <option value="flat_off">Flat Kam (-₹ discount)</option>
+              <option value="same">Same Price Rakhein (baad mein edit karein)</option>
+            </select>
+          </div>
+          <div class="ps-field">
+            <label for="psRuleVal">Discount Value</label>
+            <input id="psRuleVal" type="number" min="0" step="1" value="25">
+          </div>
+        </div>
+
+        <div class="ps-row">
+          <button type="button" id="psLoadJsonBtn" class="ps-btn ps-btn-primary">Load from URL</button>
+          <button type="button" id="psApplyRuleBtn" class="ps-btn ps-btn-outline">Recalculate Wholesale</button>
+        </div>
+
+        <div class="ps-field" style="margin-top:10px;">
+          <label for="psBulkJson">Ya Product JSON Array Yahan Paste Karein</label>
+          <textarea id="psBulkJson" placeholder='[{"id":"frame-1","title":"Name Frame","category":"Frames","price":450,"image":"https://..."}]'></textarea>
+        </div>
+        <div class="ps-row">
+          <button type="button" id="psParsePasteBtn" class="ps-btn ps-btn-outline">Load Pasted JSON</button>
+          <button type="button" id="psSelectAllBtn" class="ps-btn ps-btn-outline">Select / Unselect All</button>
+          <button type="button" id="psBulkPushBtn" class="ps-btn ps-btn-success">Sync Selected Products</button>
+          <button type="button" id="psBulkStopBtn" class="ps-btn ps-btn-danger ps-hidden">Stop</button>
+        </div>
+
+        <div id="psBulkTableWrap" class="ps-table-wrap ps-hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>✓</th>
+                <th>Photo</th>
+                <th>Code / Title</th>
+                <th>Retail</th>
+                <th>Wholesale (₹)</th>
+                <th>Stock</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="psBulkTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="psStatus" class="ps-status ps-hidden"></div>
+    </div>
+  </details>
+</section>
+
+<script>
+(function () {
+  const CFG_KEY = 'pc_admin_bridge_cfg_v1';
+  const $ = id => document.getElementById(id);
+
+  let bulkItems = [];
+  let bulkBaseUrl = window.location.href;
+  let stopBulkFlag = false;
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function slug(v) {
+    return String(v || '').trim().toLowerCase()
+      .replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function setStatus(msg, type) {
+    const el = $('psStatus');
+    el.textContent = msg;
+    el.className = 'ps-status' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
+    el.classList.remove('ps-hidden');
+  }
+
+  function loadCfg() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+      if (c.apiUrl) $('psApiUrl').value = c.apiUrl;
+      if (c.adminKey) $('psAdminKey').value = c.adminKey;
+    } catch (e) {}
+  }
+
+  function getCfg() {
+    const apiUrl = $('psApiUrl').value.trim();
+    const adminKey = $('psAdminKey').value.trim();
+    if (!apiUrl || !/^https:\/\/script\.google\.com\//i.test(apiUrl)) {
+      throw new Error('Pehle sahi Apps Script /exec URL dalein aur Save Connection dabayein.');
+    }
+    if (!adminKey) {
+      throw new Error('Pehle ADMIN_SYNC_KEY dalein aur Save Connection dabayein.');
+    }
+    return { apiUrl, adminKey };
+  }
+
+  function compressImageFile(file, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Photo read nahi hui.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid image file.'));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function pushOneProduct(product) {
+    const cfg = getCfg();
+    const res = await fetch(cfg.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'upsertProduct',
+        adminKey: cfg.adminKey,
+        product: product
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) ? data.error : 'Sync failed');
+    }
+    return data;
+  }
+
+  // Global 1-line hook for existing admin.html save function
+  window.syncProductToPartner = pushOneProduct;
+
+  function calcWholesale(retailNum) {
+    const r = Number(retailNum || 0);
+    if (!isFinite(r) || r <= 0) return 0;
+    const mode = $('psRuleMode').value;
+    const val = Number($('psRuleVal').value || 0);
+    let out = r;
+    if (mode === 'pct_off') out = r * (1 - val / 100);
+    else if (mode === 'flat_off') out = r - val;
+    out = Math.round(out / 10) * 10;
+    return out > 0 ? out : Math.round(r);
+  }
+
+  function resolveImgUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    try { return new URL(s, bulkBaseUrl).href; } catch (e) { return s; }
+  }
+
+  function normalizeItem(raw) {
+    const title = String(raw.title || raw.name || raw.productName || '').trim();
+    const id = slug(raw.product_id || raw.id || raw.slug || raw.sku || raw.code || title);
+    const retail = Number(String(raw.price ?? raw.retail_price ?? raw.salePrice ?? raw.sellingPrice ?? raw.mrp ?? 0).replace(/[^\d.]/g, '')) || 0;
+    const hasWh = raw.wholesale_price !== undefined && raw.wholesale_price !== '' && Number(raw.wholesale_price) > 0;
+    const wholesale = hasWh ? Math.round(Number(raw.wholesale_price)) : calcWholesale(retail);
+    const imgRaw = raw.image || raw.img || raw.thumbnail || raw.photo || (Array.isArray(raw.images) ? raw.images[0] : '');
+
+    let inStock = true;
+    const st = raw.in_stock ?? raw.inStock ?? raw.available ?? raw.stock;
+    if (st === false || st === 0 || /^(false|0|no|out|out of stock)$/i.test(String(st || '').trim())) {
+      inStock = false;
+    }
+
+    return {
+      selected: Boolean(id && title && wholesale > 0),
+      product_id: id,
+      title: title,
+      category: String(raw.category || raw.cat || raw.type || 'General').trim() || 'General',
+      description: String(raw.description || raw.desc || raw.details || raw.shortDesc || '').trim(),
+      retail_price: retail,
+      wholesale_price: wholesale,
+      imageUrl: resolveImgUrl(imgRaw),
+      making_time: String(raw.making_time || raw.makingTime || raw.dispatchTime || '2-3 din').trim() || '2-3 din',
+      in_stock: inStock,
+      status: 'Ready'
+    };
+  }
+
+  function parseRawArray(parsed) {
+    if (Array.isArray(parsed)) return parsed;
+    if (parsed && Array.isArray(parsed.products)) return parsed.products;
+    if (parsed && Array.isArray(parsed.items)) return parsed.items;
+    if (parsed && Array.isArray(parsed.data)) return parsed.data;
+    throw new Error('JSON mein products array nahi mila.');
+  }
+
+  function renderBulkTable() {
+    const wrap = $('psBulkTableWrap');
+    const tbody = $('psBulkTbody');
+    if (!bulkItems.length) {
+      wrap.classList.add('ps-hidden');
+      tbody.innerHTML = '';
+      return;
+    }
+    wrap.classList.remove('ps-hidden');
+    tbody.innerHTML = bulkItems.map((it, idx) => `
+      <tr>
+        <td><input type="checkbox" data-bchk="${idx}" ${it.selected ? 'checked' : ''} style="width:16px;height:16px;"></td>
+        <td>${it.imageUrl ? `<img class="ps-thumb" src="${esc(it.imageUrl)}" alt="" loading="lazy">` : '—'}</td>
+        <td><b>${esc(it.title || '(no title)')}</b><br><span style="color:#64748b;">${esc(it.product_id)} • ${esc(it.category)}</span></td>
+        <td>₹${esc(it.retail_price)}</td>
+        <td><input type="number" min="1" step="1" data-bwh="${idx}" value="${esc(it.wholesale_price || '')}"></td>
+        <td>${it.in_stock ? 'Yes' : 'No'}</td>
+        <td id="psBst_${idx}">${esc(it.status)}</td>
+      </tr>
+    `).join('');
+  }
+
+  // ===== EVENTS =====
+  $('psSaveCfgBtn').addEventListener('click', () => {
+    const apiUrl = $('psApiUrl').value.trim();
+    const adminKey = $('psAdminKey').value.trim();
+    if (!apiUrl || !adminKey) {
+      setStatus('URL aur ADMIN_SYNC_KEY dono bhar kar save karein.', 'err');
+      return;
+    }
+    localStorage.setItem(CFG_KEY, JSON.stringify({ apiUrl, adminKey }));
+    setStatus('Connection settings browser mein save ho gayi!', 'ok');
+  });
+
+  document.querySelectorAll('#partnerSyncWrap .ps-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#partnerSyncWrap .ps-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.pstab;
+      $('psTabSingle').classList.toggle('ps-hidden', tab !== 'single');
+      $('psTabBulk').classList.toggle('ps-hidden', tab !== 'bulk');
+    });
+  });
+
+  $('psSinglePushBtn').addEventListener('click', async () => {
+    const btn = $('psSinglePushBtn');
+    const product_id = slug($('psProdId').value);
+    const title = $('psTitle').value.trim();
+    const wholesale_price = Number($('psWholesale').value);
+    const file = $('psPhotoFile').files[0];
+    const imageUrl = $('psImageUrl').value.trim();
+
+    if (!product_id || !title || !isFinite(wholesale_price) || wholesale_price <= 0) {
+      setStatus('Product ID, Title aur valid Wholesale Price zaroori hain.', 'err');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Syncing...';
+    setStatus('Product sync ho raha hai...', '');
+    try {
+      const payload = {
+        product_id,
+        title,
+        category: $('psCategory').value.trim() || 'General',
+        description: $('psDesc').value.trim(),
+        wholesale_price,
+        making_time: $('psMakingTime').value.trim() || '2-3 din',
+        in_stock: $('psInStock').checked
+      };
+      if (file) {
+        payload.imageBase64 = await compressImageFile(file, 1000, 0.82);
+      } else if (imageUrl) {
+        payload.imageUrl = imageUrl;
+      }
+
+      const res = await pushOneProduct(payload);
+      let msg = 'Synced! ID: ' + res.product_id + ' (' + res.image_path + ')';
+      if (res.warnings && res.warnings.length) msg += ' | Warning: ' + res.warnings.join('; ');
+      setStatus(msg, 'ok');
+    } catch (err) {
+      setStatus('Error: ' + err.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Sync to Partner Store';
+    }
+  });
+
+  $('psSingleClearBtn').addEventListener('click', () => {
+    ['psProdId', 'psTitle', 'psCategory', 'psWholesale', 'psDesc', 'psImageUrl', 'psPhotoFile'].forEach(id => {
+      $(id).value = '';
+    });
+    $('psMakingTime').value = '2-3 din';
+    $('psInStock').checked = true;
+  });
+
+  $('psLoadJsonBtn').addEventListener('click', async () => {
+    const rawUrl = $('psJsonUrl').value.trim();
+    if (!rawUrl) { setStatus('JSON URL dalein.', 'err'); return; }
+    setStatus('Products JSON load ho raha hai...', '');
+    try {
+      const fullUrl = new URL(rawUrl, window.location.href).href;
+      const res = await fetch(fullUrl + (fullUrl.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const parsed = await res.json();
+      bulkBaseUrl = fullUrl;
+      bulkItems = parseRawArray(parsed).map(normalizeItem);
+      renderBulkTable();
+      setStatus(bulkItems.length + ' products load hue. Wholesale prices check karke "Sync Selected" dabayein.', 'ok');
+    } catch (err) {
+      setStatus('JSON load fail: ' + err.message + ' — zaroorat ho to neeche box mein paste kar dein.', 'err');
+    }
+  });
+
+  $('psParsePasteBtn').addEventListener('click', () => {
+    const txt = $('psBulkJson').value.trim();
+    if (!txt) { setStatus('Pehle JSON array paste karein.', 'err'); return; }
+    try {
+      const parsed = JSON.parse(txt);
+      bulkBaseUrl = window.location.href;
+      bulkItems = parseRawArray(parsed).map(normalizeItem);
+      renderBulkTable();
+      setStatus(bulkItems.length + ' products load hue.', 'ok');
+    } catch (err) {
+      setStatus('Invalid JSON: ' + err.message, 'err');
+    }
+  });
+
+  $('psApplyRuleBtn').addEventListener('click', () => {
+    if (!bulkItems.length) return;
+    bulkItems.forEach(it => {
+      if (it.retail_price > 0) it.wholesale_price = calcWholesale(it.retail_price);
+    });
+    renderBulkTable();
+    setStatus('Wholesale prices recalculate ho gayi hain.', 'ok');
+  });
+
+  $('psSelectAllBtn').addEventListener('click', () => {
+    if (!bulkItems.length) return;
+    const allChecked = bulkItems.every(it => it.selected);
+    bulkItems.forEach(it => { it.selected = !allChecked; });
+    renderBulkTable();
+  });
+
+  $('psBulkTbody').addEventListener('change', e => {
+    if (e.target.dataset.bchk !== undefined) {
+      bulkItems[Number(e.target.dataset.bchk)].selected = e.target.checked;
+    }
+  });
+  $('psBulkTbody').addEventListener('input', e => {
+    if (e.target.dataset.bwh !== undefined) {
+      bulkItems[Number(e.target.dataset.bwh)].wholesale_price = Number(e.target.value || 0);
+    }
+  });
+
+  $('psBulkPushBtn').addEventListener('click', async () => {
+    const chosen = bulkItems.map((it, idx) => ({ it, idx })).filter(x => x.it.selected);
+    if (!chosen.length) { setStatus('Kam se kam 1 product select karein.', 'err'); return; }
+    try { getCfg(); } catch (e) { setStatus(e.message, 'err'); return; }
+
+    stopBulkFlag = false;
+    $('psBulkPushBtn').disabled = true;
+    $('psBulkStopBtn').classList.remove('ps-hidden');
+    let okCount = 0, errCount = 0;
+
+    for (let i = 0; i < chosen.length; i++) {
+      if (stopBulkFlag) {
+        setStatus('Roka gaya. Synced: ' + okCount + ', Failed: ' + errCount, '');
+        break;
+      }
+      const { it, idx } = chosen[i];
+      const cell = $('psBst_' + idx);
+      if (!it.product_id || !it.title || !isFinite(it.wholesale_price) || it.wholesale_price <= 0) {
+        it.status = 'Invalid price/ID';
+        if (cell) cell.textContent = it.status;
+        errCount++;
+        continue;
+      }
+
+      it.status = 'Syncing...';
+      if (cell) cell.textContent = it.status;
+      setStatus('Syncing ' + (i + 1) + ' / ' + chosen.length + ': ' + it.title, '');
+
+      try {
+        const payload = {
+          product_id: it.product_id,
+          title: it.title,
+          category: it.category,
+          description: it.description,
+          wholesale_price: it.wholesale_price,
+          making_time: it.making_time,
+          in_stock: it.in_stock
+        };
+        if (it.imageUrl) payload.imageUrl = it.imageUrl;
+        await pushOneProduct(payload);
+        it.status = 'Synced ✓';
+        okCount++;
+      } catch (err) {
+        it.status = 'Error: ' + err.message;
+        errCount++;
+      }
+      if (cell) cell.textContent = it.status;
+    }
+
+    $('psBulkPushBtn').disabled = false;
+    $('psBulkStopBtn').classList.add('ps-hidden');
+    if (!stopBulkFlag) {
+      setStatus('Bulk Sync complete! Synced: ' + okCount + ', Failed: ' + errCount, errCount ? 'err' : 'ok');
+    }
+  });
+
+  $('psBulkStopBtn').addEventListener('click', () => { stopBulkFlag = true; });
+
+  loadCfg();
+})();
+</script>
+<!-- ===== PARTNER STORE SYNC PANEL (END) ===== -->
 </body>
 </html>

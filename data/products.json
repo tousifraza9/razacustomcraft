@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 227,
+      "title": "Luxury Arch Floral Nikah Certificate Frame with Urdu Calligraphy & Signature Lines",
+      "category": "cards",
+      "price": 699,
+      "mrp": 1000,
+      "badge": "Luxury Edition",
+      "inStock": true,
+      "image": "assets/images/prod_1798538220577.webp",
+      "description": "A timeless keepsake crafted in a white frame with a soft Islamic geometric background, gold arch border, and delicate dusty-pink floral vines. Features Arabic calligraphy, customized Urdu/Arabic couple names, Gregorian & Hijri dates, Nikah vows, and dedicated Bride & Groom signature lines.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 226,
       "title": "Hot Pink Rhinestone & 3D Pearl Bow Bling Back Cover for iPhone",
       "category": "covers",

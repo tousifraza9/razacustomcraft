@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 228,
+      "title": "Handcrafted Crystal Rhinestone Tumbler with Handle & Straw",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 2199,
+      "mrp": 2799,
+      "badge": "Colors Available",
+      "inStock": true,
+      "image": "assets/images/prod_1798541920961.webp",
+      "description": "Add luxury sparkle to every sip with this hand-embellished insulated tumbler, intricately covered in dazzling Crystal AB rhinestones. Complete with a sturdy handle, lid, and reusable straw — custom colors are available on order.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 227,
       "title": "Luxury Arch Floral Nikah Certificate Frame with Urdu Calligraphy & Signature Lines",
       "category": "cards",

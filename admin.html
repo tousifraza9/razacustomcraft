@@ -6392,5 +6392,431 @@
       else init();
     })();
   </script>
+  <!-- ============================================================
+       COMPACT ADMIN MENU: 4 MAIN TABS + MORE DROPDOWN (DROP-IN)
+       ============================================================ -->
+  <style>
+    .rcc-tabbar-clean {
+      display: flex !important;
+      align-items: center !important;
+      gap: 2px !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+    .rcc-tabbar-clean::-webkit-scrollbar { display: none; }
+    .rcc-tabbar-clean > .tab-btn,
+    #rcc-more-btn {
+      white-space: nowrap !important;
+      flex: 0 0 auto !important;
+    }
+
+    #rcc-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      color: #4a443b;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    #rcc-more-btn:hover { color: #855e04; }
+    #rcc-more-btn.active {
+      color: #855e04;
+      border-bottom-color: #b8860b;
+    }
+    #rcc-more-btn .rcc-m-label {
+      max-width: 135px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    #rcc-more-btn .rcc-m-chev {
+      display: inline-block;
+      transition: transform .18s ease;
+      font-size: 11px;
+      line-height: 1;
+    }
+    #rcc-more-btn.open .rcc-m-chev { transform: rotate(180deg); }
+
+    #rcc-more-menu {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      min-width: 235px;
+      max-width: calc(100vw - 16px);
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #e6dfd2;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(26, 24, 21, 0.16);
+    }
+    #rcc-more-menu.open { display: block; }
+
+    .rcc-more-hdr {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #8c8478;
+      padding: 6px 10px 4px;
+    }
+    .rcc-more-sep {
+      height: 1px;
+      background: #f0e9dc;
+      margin: 6px 8px 4px;
+    }
+    #rcc-more-menu .tab-btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      text-align: left !important;
+      padding: 10px 12px !important;
+      margin: 1px 0 !important;
+      border: none !important;
+      border-left: 3px solid transparent !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: #22201c !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      white-space: nowrap !important;
+      cursor: pointer !important;
+      transition: background .12s, color .12s !important;
+    }
+    #rcc-more-menu .tab-btn.hidden { display: none !important; }
+    #rcc-more-menu .tab-btn:hover {
+      background: #faf7f2 !important;
+      color: #855e04 !important;
+    }
+    #rcc-more-menu .tab-btn.active {
+      background: #fdf6e3 !important;
+      color: #855e04 !important;
+      border-left-color: #b8860b !important;
+      font-weight: 700 !important;
+    }
+
+    @media (max-width: 600px) {
+      .rcc-tabbar-clean > .tab-btn,
+      #rcc-more-btn {
+        padding: 11px 9px !important;
+        font-size: 12px !important;
+      }
+      #rcc-more-btn .rcc-m-label { max-width: 96px; }
+    }
+  </style>
+
+  <script>
+    (() => {
+      const MAIN_ORDER = ["products", "orders", "manual", "a4print"];
+      const MAIN_SHORT_LABELS = {
+        products: "Products",
+        orders: "Orders",
+        manual: "➕ Manual",
+        a4print: "🖨️ Bill + AWB"
+      };
+
+      const MORE_RULES = [
+        { rank: 1, group: "tools", match: (dt, txt) => dt.includes("traffic") || dt.includes("lead") || dt.includes("analytic") || txt.includes("traffic") || txt.includes("lead") },
+        { rank: 2, group: "tools", match: (dt, txt) => dt === "labels" || txt.includes("print label") },
+        { rank: 3, group: "tools", match: (dt, txt) => dt === "reviews" || txt.includes("review") },
+        { rank: 4, group: "settings", match: (dt, txt) => dt === "categories" || txt.includes("categor") },
+        { rank: 5, group: "settings", match: (dt, txt) => dt.includes("payment") || dt.includes("coupon") || txt.includes("payment") || txt.includes("coupon") },
+        { rank: 6, group: "settings", match: (dt, txt) => dt === "settings" || txt.includes("banner") || txt.includes("github") }
+      ];
+
+      let isOrganizing = false;
+      let tabBarEl = null;
+      let observerStarted = false;
+
+      function getTabBar() {
+        const anyBtn = document.querySelector('.tab-btn[data-tab="products"]') || document.querySelector(".tab-btn");
+        if (!anyBtn) return null;
+        if (anyBtn.parentElement && anyBtn.parentElement.id === "rcc-more-menu") {
+          return tabBarEl;
+        }
+        return anyBtn.parentElement;
+      }
+
+      function classifyMain(btn) {
+        const dt = String(btn.getAttribute("data-tab") || "").trim().toLowerCase();
+        const txt = String(btn.dataset.rccOrigLabel || btn.textContent || "").trim().toLowerCase();
+        if (dt === "products" || (!dt && txt.includes("products"))) return "products";
+        if (dt === "orders" || (!dt && txt.includes("orders"))) return "orders";
+        if (dt === "manual" || txt.includes("manual order")) return "manual";
+        if (dt === "a4print" || txt.includes("bill + awb")) return "a4print";
+        return "";
+      }
+
+      function classifyMore(btn) {
+        const dt = String(btn.getAttribute("data-tab") || "").trim().toLowerCase();
+        const txt = String(btn.dataset.rccOrigLabel || btn.textContent || "").trim().toLowerCase();
+        for (const r of MORE_RULES) {
+          if (r.match(dt, txt)) return r;
+        }
+        return { rank: 99, group: "tools" };
+      }
+
+      function ensureMenuElements(bar) {
+        let moreBtn = document.getElementById("rcc-more-btn");
+        if (!moreBtn) {
+          moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.id = "rcc-more-btn";
+          moreBtn.setAttribute("aria-haspopup", "true");
+          moreBtn.setAttribute("aria-expanded", "false");
+          moreBtn.innerHTML = `<span aria-hidden="true">☰</span><span class="rcc-m-label" id="rcc-more-label">More</span><span class="rcc-m-chev" aria-hidden="true">▾</span>`;
+          moreBtn.addEventListener("click", () => toggleMenu());
+          bar.appendChild(moreBtn);
+        } else if (moreBtn.parentElement !== bar) {
+          bar.appendChild(moreBtn);
+        }
+
+        let menu = document.getElementById("rcc-more-menu");
+        if (!menu) {
+          menu = document.createElement("div");
+          menu.id = "rcc-more-menu";
+          menu.setAttribute("role", "menu");
+          menu.addEventListener("click", e => {
+            if (e.target.closest(".tab-btn")) {
+              closeMenu();
+              setTimeout(syncMoreButtonState, 20);
+            }
+          });
+          document.body.appendChild(menu);
+        }
+        return { moreBtn, menu };
+      }
+
+      function positionMenu() {
+        const btn = document.getElementById("rcc-more-btn");
+        const menu = document.getElementById("rcc-more-menu");
+        if (!btn || !menu || !menu.classList.contains("open")) return;
+
+        const r = btn.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) {
+          closeMenu();
+          return;
+        }
+        const width = Math.min(248, window.innerWidth - 16);
+        menu.style.width = width + "px";
+        let left = r.right - width;
+        if (left < 8) left = 8;
+        if (left + width > window.innerWidth - 8) left = window.innerWidth - width - 8;
+        const top = Math.max(8, r.bottom + 6);
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+        menu.style.maxHeight = Math.max(160, window.innerHeight - top - 14) + "px";
+      }
+
+      function openMenu() {
+        const btn = document.getElementById("rcc-more-btn");
+        const menu = document.getElementById("rcc-more-menu");
+        if (!btn || !menu) return;
+        menu.classList.add("open");
+        btn.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        positionMenu();
+      }
+
+      function closeMenu() {
+        const btn = document.getElementById("rcc-more-btn");
+        const menu = document.getElementById("rcc-more-menu");
+        if (!btn || !menu) return;
+        menu.classList.remove("open");
+        btn.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleMenu() {
+        const menu = document.getElementById("rcc-more-menu");
+        if (!menu) return;
+        if (menu.classList.contains("open")) closeMenu();
+        else openMenu();
+      }
+
+      function isTabVisible(btn) {
+        return !btn.classList.contains("hidden") && btn.style.display !== "none";
+      }
+
+      function syncMoreButtonState() {
+        const btn = document.getElementById("rcc-more-btn");
+        const lbl = document.getElementById("rcc-more-label");
+        const menu = document.getElementById("rcc-more-menu");
+        if (!btn || !lbl || !menu) return;
+
+        const menuBtns = Array.from(menu.querySelectorAll(".tab-btn"));
+        const anyVisible = menuBtns.some(isTabVisible);
+        btn.style.display = anyVisible ? "inline-flex" : "none";
+
+        const activeBtn = menuBtns.find(b => b.classList.contains("active") && isTabVisible(b));
+        if (activeBtn) {
+          btn.classList.add("active");
+          const rawText = String(activeBtn.dataset.rccOrigLabel || activeBtn.textContent || "").trim();
+          lbl.textContent = rawText || "More";
+          btn.title = rawText;
+        } else {
+          btn.classList.remove("active");
+          lbl.textContent = "More";
+          btn.title = "More Tools & Settings";
+        }
+      }
+
+      function organizeTabs() {
+        if (isOrganizing) return;
+        const bar = getTabBar();
+        if (!bar) return;
+        tabBarEl = bar;
+
+        isOrganizing = true;
+        try {
+          bar.classList.add("rcc-tabbar-clean");
+          const { moreBtn, menu } = ensureMenuElements(bar);
+
+          const found = new Set([
+            ...bar.querySelectorAll(".tab-btn"),
+            ...menu.querySelectorAll(".tab-btn")
+          ]);
+          const allBtns = Array.from(found);
+          if (!allBtns.length) return;
+
+          const mainMap = {};
+          const moreItems = [];
+
+          allBtns.forEach(b => {
+            if (!b.dataset.rccOrigLabel) {
+              b.dataset.rccOrigLabel = String(b.textContent || "").trim();
+            }
+            const mk = classifyMain(b);
+            if (mk && !mainMap[mk]) {
+              mainMap[mk] = b;
+            } else {
+              moreItems.push({ btn: b, info: classifyMore(b) });
+            }
+          });
+
+          // Place 4 main tabs first in exact order
+          MAIN_ORDER.forEach(key => {
+            const b = mainMap[key];
+            if (!b) return;
+            if (b.children.length === 0 && MAIN_SHORT_LABELS[key]) {
+              b.textContent = MAIN_SHORT_LABELS[key];
+            }
+            b.title = b.dataset.rccOrigLabel || "";
+            bar.appendChild(b);
+          });
+
+          // Place More button at the end of the row
+          bar.appendChild(moreBtn);
+
+          // Sort and rebuild dropdown cleanly (tools first, then settings)
+          moreItems.sort((a, b) => a.info.rank - b.info.rank);
+          menu.innerHTML = "";
+
+          const hasTools = moreItems.some(x => x.info.group === "tools");
+          const hasSettings = moreItems.some(x => x.info.group === "settings");
+          let addedToolsHdr = false;
+          let addedSettingsHdr = false;
+
+          moreItems.forEach(item => {
+            if (item.info.group === "tools" && hasTools && !addedToolsHdr) {
+              const h = document.createElement("div");
+              h.className = "rcc-more-hdr";
+              h.textContent = "Tools & Growth";
+              menu.appendChild(h);
+              addedToolsHdr = true;
+            }
+            if (item.info.group === "settings" && hasSettings && !addedSettingsHdr) {
+              if (addedToolsHdr) {
+                const sep = document.createElement("div");
+                sep.className = "rcc-more-sep";
+                menu.appendChild(sep);
+              }
+              const h = document.createElement("div");
+              h.className = "rcc-more-hdr";
+              h.textContent = "Store Settings";
+              menu.appendChild(h);
+              addedSettingsHdr = true;
+            }
+            if (item.btn.children.length === 0 && item.btn.dataset.rccOrigLabel) {
+              item.btn.textContent = item.btn.dataset.rccOrigLabel;
+            }
+            item.btn.setAttribute("role", "menuitem");
+            menu.appendChild(item.btn);
+          });
+
+          syncMoreButtonState();
+
+          if (!observerStarted) {
+            observerStarted = true;
+            new MutationObserver(() => {
+              if (isOrganizing) return;
+              const stray = Array.from(bar.querySelectorAll(".tab-btn")).some(b => !MAIN_ORDER.includes(classifyMain(b)));
+              if (stray) organizeTabs();
+            }).observe(bar, { childList: true });
+          }
+        } finally {
+          setTimeout(() => { isOrganizing = false; }, 0);
+        }
+      }
+
+      function hookGlobals() {
+        if (typeof window.switchTab === "function" && !window.__rccMenuSwitchHooked) {
+          window.__rccMenuSwitchHooked = true;
+          const origSwitch = window.switchTab;
+          window.switchTab = function () {
+            const out = origSwitch.apply(this, arguments);
+            closeMenu();
+            syncMoreButtonState();
+            return out;
+          };
+        }
+
+        if (typeof window.applyRolePermissions === "function" && !window.__rccMenuRoleHooked) {
+          window.__rccMenuRoleHooked = true;
+          const origRole = window.applyRolePermissions;
+          window.applyRolePermissions = function () {
+            const out = origRole.apply(this, arguments);
+            setTimeout(syncMoreButtonState, 20);
+            return out;
+          };
+        }
+      }
+
+      document.addEventListener("click", e => {
+        const menu = document.getElementById("rcc-more-menu");
+        if (!menu || !menu.classList.contains("open")) return;
+        if (e.target.closest("#rcc-more-btn") || e.target.closest("#rcc-more-menu")) return;
+        closeMenu();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeMenu();
+      });
+
+      window.addEventListener("resize", positionMenu);
+      window.addEventListener("scroll", positionMenu);
+
+      function boot() {
+        hookGlobals();
+        organizeTabs();
+        setTimeout(() => { hookGlobals(); organizeTabs(); }, 250);
+        setTimeout(() => { hookGlobals(); organizeTabs(); }, 900);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
+    })();
+  </script>
 </body>
 </html>

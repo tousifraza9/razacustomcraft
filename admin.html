@@ -7525,5 +7525,404 @@
       else init();
     })();
   </script>
+  <!-- ============================================================
+       GOOGLE MERCHANT CENTER FEED GENERATOR (merchant-feed.xml)
+       ============================================================ -->
+  <style>
+    #tab-gmc.hidden { display: none !important; }
+    .gmc-wrap { max-width: 980px; margin: 0 auto; padding: 16px 14px 52px; }
+    .gmc-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .gmc-head h2 { margin: 0; font-size: 19px; font-weight: 700; color: #1a1815; }
+    .gmc-card {
+      background: #fff; border: 1px solid #e7e1d5; border-radius: 12px;
+      padding: 15px 16px; margin-bottom: 14px;
+    }
+    .gmc-card h3 {
+      margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #855e04;
+      border-bottom: 1px solid #f0e9dc; padding-bottom: 7px;
+    }
+    .gmc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .gmc-stat {
+      background: #faf7f2; border: 1px solid #ebe4d8; border-radius: 10px;
+      padding: 12px; text-align: center;
+    }
+    .gmc-stat strong { display: block; font-size: 22px; color: #1a1815; }
+    .gmc-stat span { font-size: 11.5px; color: #5c554c; font-weight: 600; }
+    .gmc-url-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 12px; background: #fdf6e3; border: 1px dashed #d8c28d;
+      border-radius: 9px; margin-bottom: 12px; font-size: 12.5px;
+    }
+    .gmc-url-box code {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700;
+      color: #1a1815; word-break: break-all;
+    }
+    .gmc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 680px) { .gmc-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .gmc-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #333; margin-bottom: 4px; }
+    .gmc-inp {
+      width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d6cebe;
+      border-radius: 8px; font-size: 13px; background: #fffdf9; color: #1a1815; outline: none;
+    }
+    .gmc-inp:focus { border-color: #855e04; background: #fff; }
+    .gmc-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gmc-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #855e04;
+      background: #855e04; color: #fff; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .gmc-btn:hover { background: #684902; }
+    .gmc-btn-light { background: #fff; border-color: #d6cebe; color: #222; }
+    .gmc-warn {
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      border-radius: 9px; padding: 10px 12px; font-size: 12px; line-height: 1.5; margin-top: 10px;
+    }
+    .gmc-ok {
+      background: #ecfdf3; border: 1px solid #bbf7d0; color: #166534;
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; margin-top: 10px;
+    }
+  </style>
+
+  <script>
+    (() => {
+      const GMC_CFG_KEY = "rcc_gmc_feed_cfg_v1";
+
+      function toast(m) {
+        if (typeof showToast === "function") showToast(m);
+        else alert(m);
+      }
+
+      function xmlEsc(s) {
+        return String(s == null ? "" : s)
+          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, " ")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function getSiteOrigin() {
+        const dom = String(
+          (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.domain) ||
+          "razacustomcraft.in"
+        ).trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+        return "https://" + (dom || "razacustomcraft.in");
+      }
+
+      function getSlug(id) {
+        return String(id == null ? "" : id).trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      }
+
+      function absImageUrl(raw, origin) {
+        const s = String(raw || "").trim();
+        if (!s || s.startsWith("data:")) return "";
+        if (/^https?:\/\//i.test(s)) return s;
+        return origin + "/" + s.replace(/^\/+/, "");
+      }
+
+      function getCategoryName(catId) {
+        const cats = (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.categories)) ? STORE.categories : [];
+        const f = cats.find(c => String(c.id) === String(catId));
+        return f && f.name ? String(f.name).trim() : String(catId || "Handmade Gifts").trim();
+      }
+
+      function guessGoogleCategory(title, catName) {
+        const txt = `${title} ${catName}`.toLowerCase();
+        if (/cover|case|phone|mobile|iphone|samsung|vivo|oppo|realme|oneplus|xiaomi|redmi/.test(txt)) {
+          return "Electronics > Communications > Telephony > Mobile Phone Accessories > Mobile Phone Cases";
+        }
+        if (/frame|nikah|wedding|card|keepsake|photo|wall|clock/.test(txt)) {
+          return "Home & Garden > Decor > Picture Frames";
+        }
+        if (/tumbler|bottle|mug|cup|sipper|flask/.test(txt)) {
+          return "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Tumblers";
+        }
+        if (/keychain|bracelet|ring|jewelry|jewellery|tasbih|pendant/.test(txt)) {
+          return "Apparel & Accessories > Jewelry";
+        }
+        return "Arts & Entertainment > Party & Celebration > Gift Giving";
+      }
+
+      function loadGmcCfg() {
+        const def = { shippingRate: "100", minHandle: "2", maxHandle: "4" };
+        try {
+          const saved = JSON.parse(localStorage.getItem(GMC_CFG_KEY) || "null");
+          if (saved && typeof saved === "object") return Object.assign(def, saved);
+        } catch (_) {}
+        return def;
+      }
+
+      function saveGmcCfg() {
+        const cfg = {
+          shippingRate: (document.getElementById("gmc-ship-rate")?.value || "").trim(),
+          minHandle: (document.getElementById("gmc-min-h")?.value || "2").trim(),
+          maxHandle: (document.getElementById("gmc-max-h")?.value || "4").trim()
+        };
+        try { localStorage.setItem(GMC_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+        return cfg;
+      }
+
+      function buildMerchantFeedData() {
+        const origin = getSiteOrigin();
+        const cfg = loadGmcCfg();
+        const prods = (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.products)) ? STORE.products : [];
+        const shipVal = cfg.shippingRate !== "" && Number(cfg.shippingRate) >= 0 ? Number(cfg.shippingRate) : null;
+        const minH = Math.max(1, parseInt(cfg.minHandle, 10) || 2);
+        const maxH = Math.max(minH, parseInt(cfg.maxHandle, 10) || 4);
+
+        const validItems = [];
+        const skipped = [];
+
+        prods.forEach(p => {
+          const id = getSlug(p && p.id);
+          const title = String((p && p.title) || "").trim().slice(0, 150);
+          const price = Math.round(Number(p && p.price) || 0);
+          const img = absImageUrl(p && p.image, origin);
+
+          if (!id || !title || price <= 0 || !img) {
+            skipped.push({
+              id: id || "?",
+              title: title || "Untitled",
+              reason: !img ? "Missing HTTPS photo" : (price <= 0 ? "Price 0" : "Missing title/ID")
+            });
+            return;
+          }
+
+          const catName = getCategoryName(p.category);
+          const rawDesc = String(p.description || "").trim();
+          const desc = (rawDesc || `${title} — Handcrafted custom gift made to order by Raza Custom Craft, Modasa, Gujarat.`).slice(0, 4800);
+          const link = `${origin}/p/${encodeURIComponent(id)}.html`;
+          const avail = p.inStock === false ? "out_of_stock" : "in_stock";
+          const gCat = guessGoogleCategory(title, catName);
+
+          const shipXml = shipVal !== null
+            ? `\n      <g:shipping>\n        <g:country>IN</g:country>\n        <g:service>Standard Courier (Delhivery)</g:service>\n        <g:price>${shipVal.toFixed(2)} INR</g:price>\n      </g:shipping>`
+            : "";
+
+          validItems.push(
+`    <item>
+      <g:id>${xmlEsc(id)}</g:id>
+      <g:title>${xmlEsc(title)}</g:title>
+      <g:description>${xmlEsc(desc)}</g:description>
+      <g:link>${xmlEsc(link)}</g:link>
+      <g:image_link>${xmlEsc(img)}</g:image_link>
+      <g:availability>${avail}</g:availability>
+      <g:price>${price.toFixed(2)} INR</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Raza Custom Craft</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>${xmlEsc(gCat)}</g:google_product_category>
+      <g:product_type>${xmlEsc(catName)}</g:product_type>
+      <g:min_handling_time>${minH}</g:min_handling_time>
+      <g:max_handling_time>${maxH}</g:max_handling_time>
+      <g:min_transit_time>3</g:min_transit_time>
+      <g:max_transit_time>7</g:max_transit_time>${shipXml}
+    </item>`
+          );
+        });
+
+        const xml =
+`<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>Raza Custom Craft — Product Feed</title>
+    <link>${xmlEsc(origin)}/</link>
+    <description>Handcrafted custom mobile covers, keepsake wedding card frames, and personalized gifts from Raza Custom Craft.</description>
+${validItems.join("\n")}
+  </channel>
+</rss>\n`;
+
+        return { xml, validCount: validItems.length, skipped, feedUrl: `${origin}/merchant-feed.xml` };
+      }
+
+      function renderGmcTab() {
+        const cfg = loadGmcCfg();
+        const shipInp = document.getElementById("gmc-ship-rate");
+        const minInp = document.getElementById("gmc-min-h");
+        const maxInp = document.getElementById("gmc-max-h");
+        if (shipInp && shipInp.value === "" && !shipInp.dataset.touched) shipInp.value = cfg.shippingRate;
+        if (minInp && !minInp.dataset.touched) minInp.value = cfg.minHandle;
+        if (maxInp && !maxInp.dataset.touched) maxInp.value = cfg.maxHandle;
+
+        const data = buildMerchantFeedData();
+        const total = (typeof STORE !== "undefined" && STORE && Array.isArray(STORE.products)) ? STORE.products.length : 0;
+
+        const elTot = document.getElementById("gmc-st-total");
+        const elOk = document.getElementById("gmc-st-ok");
+        const elSkip = document.getElementById("gmc-st-skip");
+        const elUrl = document.getElementById("gmc-feed-url");
+        const elMsg = document.getElementById("gmc-status-msg");
+
+        if (elTot) elTot.textContent = total;
+        if (elOk) elOk.textContent = data.validCount;
+        if (elSkip) elSkip.textContent = data.skipped.length;
+        if (elUrl) elUrl.textContent = data.feedUrl;
+
+        if (elMsg) {
+          if (data.skipped.length) {
+            elMsg.innerHTML = `<div class="gmc-warn"><strong>⚠️ ${data.skipped.length} products skip hue (missing HTTPS photo ya ₹0 price):</strong><br>` +
+              data.skipped.slice(0, 10).map(s => `• #${s.id} ${s.title} (${s.reason})`).join("<br>") + `</div>`;
+          } else if (data.validCount > 0) {
+            elMsg.innerHTML = `<div class="gmc-ok">✅ Sabhi <strong>${data.validCount} products</strong> Google Shopping feed ke liye 100% ready hain! Upar <strong>Publish to GitHub</strong> dabate hi <code>merchant-feed.xml</code> live update ho jayegi.</div>`;
+          } else {
+            elMsg.innerHTML = "";
+          }
+        }
+      }
+
+      function hookBuildForFeed() {
+        if (typeof window.buildProductSharePages === "function" && !window.__rccGmcBuildHooked) {
+          window.__rccGmcBuildHooked = true;
+          const origBuild = window.buildProductSharePages;
+          window.buildProductSharePages = function () {
+            const pages = origBuild.apply(this, arguments);
+            if (!Array.isArray(pages)) return pages;
+            if (!pages.some(f => f && f.path === "merchant-feed.xml")) {
+              const feed = buildMerchantFeedData();
+              if (feed.validCount > 0) {
+                pages.push({ path: "merchant-feed.xml", content: feed.xml });
+              }
+            }
+            return pages;
+          };
+        }
+      }
+
+      function buildGmcTabDom() {
+        if (document.getElementById("tab-gmc")) return;
+
+        const tabBar =
+          document.querySelector(".rcc-tabbar-clean") ||
+          document.querySelector('.tab-btn[data-tab="products"]')?.parentElement;
+        if (tabBar && !document.querySelector('.tab-btn[data-tab="gmc"]')) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn";
+          btn.setAttribute("data-tab", "gmc");
+          btn.textContent = "🛒 Google Feed";
+          btn.addEventListener("click", () => window.switchTab("gmc"));
+          tabBar.appendChild(btn);
+        }
+
+        const anchorSec =
+          document.getElementById("tab-partner") ||
+          document.getElementById("tab-reviews") ||
+          document.getElementById("tab-orders") ||
+          document.getElementById("tab-products");
+        if (!anchorSec) return;
+
+        const sec = document.createElement("section");
+        sec.id = "tab-gmc";
+        sec.className = "hidden";
+        sec.innerHTML = `
+          <div class="gmc-wrap">
+            <div class="gmc-head">
+              <h2>🛒 Google Shopping Feed (Merchant Center)</h2>
+              <a id="gmc-open-live" class="gmc-btn gmc-btn-light" href="https://razacustomcraft.in/merchant-feed.xml" target="_blank" rel="noopener">Live XML Dekhein ↗</a>
+            </div>
+
+            <div class="gmc-card">
+              <h3>1. Feed Status &amp; URL (Google Merchant Center Mein Paste Karein)</h3>
+              <div class="gmc-stats">
+                <div class="gmc-stat"><strong id="gmc-st-total">0</strong><span>Total Products</span></div>
+                <div class="gmc-stat"><strong id="gmc-st-ok" style="color:#15803d;">0</strong><span>Feed Ready</span></div>
+                <div class="gmc-stat"><strong id="gmc-st-skip" style="color:#b91c1c;">0</strong><span>Skipped</span></div>
+              </div>
+
+              <div class="gmc-url-box">
+                <span>Feed URL: <code id="gmc-feed-url">https://razacustomcraft.in/merchant-feed.xml</code></span>
+                <button type="button" class="gmc-btn gmc-btn-light" id="gmc-copy-btn" style="padding:6px 11px;font-size:12px;">🔗 Copy Feed URL</button>
+              </div>
+
+              <div class="gmc-grid">
+                <div>
+                  <label class="gmc-lbl" for="gmc-ship-rate">Shipping Rate in XML (₹) — Khali = GMC Settings</label>
+                  <input id="gmc-ship-rate" class="gmc-inp" type="number" min="0" placeholder="e.g. 100" />
+                </div>
+                <div>
+                  <label class="gmc-lbl" for="gmc-min-h">Min Crafting Days</label>
+                  <input id="gmc-min-h" class="gmc-inp" type="number" min="1" value="2" />
+                </div>
+                <div>
+                  <label class="gmc-lbl" for="gmc-max-h">Max Crafting Days</label>
+                  <input id="gmc-max-h" class="gmc-inp" type="number" min="1" value="4" />
+                </div>
+              </div>
+
+              <div class="gmc-acts">
+                <button type="button" class="gmc-btn" id="gmc-pub-now">🚀 Publish Feed to GitHub</button>
+                <button type="button" class="gmc-btn gmc-btn-light" id="gmc-dl-btn">📥 Download merchant-feed.xml</button>
+              </div>
+              <div id="gmc-status-msg"></div>
+            </div>
+          </div>
+        `;
+        anchorSec.insertAdjacentElement("afterend", sec);
+
+        ["gmc-ship-rate", "gmc-min-h", "gmc-max-h"].forEach(id => {
+          document.getElementById(id).addEventListener("input", e => {
+            e.target.dataset.touched = "1";
+            saveGmcCfg();
+            renderGmcTab();
+          });
+        });
+
+        document.getElementById("gmc-copy-btn").addEventListener("click", async () => {
+          const url = buildMerchantFeedData().feedUrl;
+          try { await navigator.clipboard.writeText(url); toast("Feed URL copy ho gaya!"); }
+          catch (_) { prompt("Feed URL:", url); }
+        });
+
+        document.getElementById("gmc-dl-btn").addEventListener("click", () => {
+          const { xml } = buildMerchantFeedData();
+          const blob = new Blob([xml], { type: "application/xml;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "merchant-feed.xml";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          toast("merchant-feed.xml download ho gayi!");
+        });
+
+        document.getElementById("gmc-pub-now").addEventListener("click", () => {
+          saveGmcCfg();
+          if (typeof window.publishToGitHub === "function") {
+            window.publishToGitHub();
+          } else {
+            toast("Upar wala 'Publish to GitHub' button dabayein!");
+          }
+        });
+      }
+
+      function hookSwitchTab() {
+        if (typeof window.switchTab !== "function" || window.__rccGmcTabHooked) return;
+        window.__rccGmcTabHooked = true;
+        const orig = window.switchTab;
+        window.switchTab = function (tabName) {
+          orig(tabName);
+          const sec = document.getElementById("tab-gmc");
+          if (sec) sec.classList.toggle("hidden", tabName !== "gmc");
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+          });
+          if (tabName === "gmc") renderGmcTab();
+        };
+      }
+
+      function init() {
+        buildGmcTabDom();
+        hookBuildForFeed();
+        hookSwitchTab();
+        setTimeout(() => { hookBuildForFeed(); hookSwitchTab(); }, 500);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
 </body>
 </html>

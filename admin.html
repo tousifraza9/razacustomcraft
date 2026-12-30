@@ -7700,7 +7700,7 @@
           const gCat = guessGoogleCategory(title, catName);
 
           const shipXml = shipVal !== null
-            ? `\n      <g:shipping>\n        <g:country>IN</g:country>\n        <g:service>Standard Courier (Delhivery)</g:service>\n        <g:price>${shipVal.toFixed(2)} INR</g:price>\n      </g:shipping>`
+            ? `\n      <g:shipping>\n        <g:country>IN</g:country>\n        <g:service>Standard Courier (Delhivery)</g:service>\n        <g:price>${shipVal.toFixed(2)} INR</g:price>\n        <g:min_transit_time>3</g:min_transit_time>\n        <g:max_transit_time>7</g:max_transit_time>\n      </g:shipping>`
             : "";
 
           validItems.push(
@@ -7718,9 +7718,7 @@
       <g:google_product_category>${xmlEsc(gCat)}</g:google_product_category>
       <g:product_type>${xmlEsc(catName)}</g:product_type>
       <g:min_handling_time>${minH}</g:min_handling_time>
-      <g:max_handling_time>${maxH}</g:max_handling_time>
-      <g:min_transit_time>3</g:min_transit_time>
-      <g:max_transit_time>7</g:max_transit_time>${shipXml}
+      <g:max_handling_time>${maxH}</g:max_handling_time>${shipXml}
     </item>`
           );
         });

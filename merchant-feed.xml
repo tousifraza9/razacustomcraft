@@ -5,6 +5,29 @@
     <link>https://razacustomcraft.in/</link>
     <description>Handcrafted custom mobile covers, keepsake wedding card frames, and personalized gifts from Raza Custom Craft.</description>
     <item>
+      <g:id>231</g:id>
+      <g:title>Elegant Pearl Nikah Frame</g:title>
+      <g:description>A graceful handmade Nikah frame featuring beautiful pearl corner embellishments and elegant Arabic calligraphy. A timeless keepsake to cherish your special moments. 🤍</g:description>
+      <g:link>https://razacustomcraft.in/p/231.html</g:link>
+      <g:image_link>https://razacustomcraft.in/assets/images/prod_1798648097840.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>899.00 INR</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Raza Custom Craft</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Picture Frames</g:google_product_category>
+      <g:product_type>Wedding Cards</g:product_type>
+      <g:min_handling_time>2</g:min_handling_time>
+      <g:max_handling_time>4</g:max_handling_time>
+      <g:shipping>
+        <g:country>IN</g:country>
+        <g:service>Standard Courier (Delhivery)</g:service>
+        <g:price>100.00 INR</g:price>
+        <g:min_transit_time>3</g:min_transit_time>
+        <g:max_transit_time>7</g:max_transit_time>
+      </g:shipping>
+    </item>
+    <item>
       <g:id>230</g:id>
       <g:title>Red Floral Nikah Frame</g:title>
       <g:description>Beautiful handmade Nikah frame decorated with elegant red fabric flowers, sparkling stones and delicate silver detailing. A special keepsake for a beautiful beginning. ❤️</g:description>

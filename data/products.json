@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 231,
+      "title": "Elegant Pearl Nikah Frame",
+      "category": "cards",
+      "price": 899,
+      "mrp": 1199,
+      "badge": "Premium Collection",
+      "inStock": true,
+      "image": "assets/images/prod_1798648097840.webp",
+      "description": "A graceful handmade Nikah frame featuring beautiful pearl corner embellishments and elegant Arabic calligraphy. A timeless keepsake to cherish your special moments. 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 230,
       "title": "Red Floral Nikah Frame",
       "category": "cards",

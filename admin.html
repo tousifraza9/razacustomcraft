@@ -7224,5 +7224,306 @@
       else init();
     })();
   </script>
+  <!-- ============================================================
+       1-CLICK WHATSAPP TRACKING & AUTO-LINK SENDER (ADMIN.HTML)
+       ============================================================ -->
+  <style>
+    .wat-card {
+      background: #fffdf7;
+      border: 1.5px solid #e2cfa2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px auto 16px;
+      max-width: 1120px;
+      box-sizing: border-box;
+    }
+    .wat-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f0e6cf;
+    }
+    .wat-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: #855e04; }
+    .wat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (min-width: 820px) { .wat-grid { grid-template-columns: repeat(3, 1fr); } }
+    .wat-lbl { display: block; font-size: 11px; font-weight: 700; color: #3a352e; margin-bottom: 3px; }
+    .wat-inp, .wat-sel {
+      width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d6cebe;
+      border-radius: 8px; font-size: 13px; background: #fff; color: #1a1815; outline: none;
+      font-family: inherit;
+    }
+    .wat-inp:focus, .wat-sel:focus { border-color: #855e04; }
+    .wat-link-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 10px; padding: 8px 11px; background: #faf5e8;
+      border: 1px dashed #d7be83; border-radius: 8px; font-size: 12px; color: #4a3b14;
+    }
+    .wat-link-bar code {
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+      font-weight: 700; color: #1a1815; word-break: break-all;
+    }
+    .wat-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .wat-btn {
+      padding: 9px 13px; border-radius: 8px; border: none; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+    }
+    .wat-btn-wa { background: #16a34a; color: #fff; }
+    .wat-btn-wa:hover { background: #15803d; }
+    .wat-btn-conf { background: #1a1815; color: #f6d379; }
+    .wat-btn-rev { background: #855e04; color: #fff; }
+    .wat-btn-copy {
+      background: #fff; border: 1px solid #d6cebe; color: #222;
+      padding: 5px 10px; font-size: 11.5px;
+    }
+    .rcc-wat-fill-btn {
+      margin-left: 6px; padding: 4px 9px; border-radius: 6px; border: 1px solid #16a34a;
+      background: #ecfdf3; color: #15803d; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .rcc-wat-fill-btn:hover { background: #16a34a; color: #fff; }
+  </style>
+
+  <script>
+    (() => {
+      const SITE_BASE = "https://razacustomcraft.in/";
+      let isScanning = false;
+
+      function toast(m) {
+        if (typeof showToast === "function") showToast(m);
+        else alert(m);
+      }
+
+      function cleanPhone(raw) {
+        let d = String(raw || "").replace(/\D/g, "");
+        if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+        if (d.length === 10) d = "91" + d;
+        return d;
+      }
+
+      function getAutoTrackUrl(oid) {
+        const clean = String(oid || "").trim();
+        if (!clean) return SITE_BASE;
+        return `${SITE_BASE}?track=${encodeURIComponent(clean)}`;
+      }
+
+      function updateLinkPreview() {
+        const oid = (document.getElementById("wat-oid")?.value || "").trim();
+        const el = document.getElementById("wat-link-preview");
+        if (el) el.textContent = oid ? getAutoTrackUrl(oid) : `${SITE_BASE}?track=ORDER_ID`;
+      }
+
+      function openWhatsApp(mode) {
+        const oid = (document.getElementById("wat-oid")?.value || "").trim();
+        const name = (document.getElementById("wat-name")?.value || "").trim() || "Customer";
+        const phone = cleanPhone(document.getElementById("wat-phone")?.value || "");
+        const prod = (document.getElementById("wat-prod")?.value || "").trim();
+        const courier = (document.getElementById("wat-courier")?.value || "Delhivery").trim();
+        const awb = (document.getElementById("wat-awb")?.value || "").trim();
+
+        if (!phone || phone.length < 10) {
+          toast("Customer ka sahi WhatsApp number daalein!");
+          return;
+        }
+        if (mode !== "review" && !oid) {
+          toast("Order ID daalein taake auto-tracking link ban sake!");
+          return;
+        }
+
+        const trackUrl = getAutoTrackUrl(oid);
+        let msg = "";
+
+        if (mode === "shipped") {
+          msg =
+            `Assalamu Alaikum / Hello *${name}*,\n` +
+            `Your handcrafted order from *Raza Custom Craft* has been *Shipped!* 🚚✨\n\n` +
+            `🧾 *Order ID:* ${oid}\n` +
+            (prod ? `🎁 *Item:* ${prod}\n` : "") +
+            `📦 *Courier:* ${courier}\n` +
+            (awb ? `🔢 *Tracking / AWB ID:* ${awb}\n` : "") +
+            `\n🔗 *Direct Track Link (No ID typing needed):*\n${trackUrl}\n\n` +
+            `⏳ *Est. Delivery:* 3–6 working days\n` +
+            `📹 *Note:* Parcel kholte waqt bina cut kiye clear unboxing video zaroor bana lein.\n\n` +
+            `Thank you for shopping with *razacustomcraft.in*! 💛`;
+        } else if (mode === "confirmed") {
+          msg =
+            `Assalamu Alaikum / Hello *${name}*,\n` +
+            `Your order with *Raza Custom Craft* is *Confirmed* and crafting has started! ✨\n\n` +
+            `🧾 *Order ID:* ${oid}\n` +
+            (prod ? `🎁 *Item:* ${prod}\n` : "") +
+            `\n🔗 *Check Live Order Status Anytime:*\n${trackUrl}\n\n` +
+            `Dispatch hote hi aapko tracking details mil jayengi. Thank you! 💛`;
+        } else {
+          msg =
+            `Assalamu Alaikum / Hello *${name}*,\n` +
+            `Umeed hai aapka *Raza Custom Craft* ka parcel safely pahunch gaya hoga` +
+            (prod ? ` (*${prod}*)` : "") + `! 🎁✨\n\n` +
+            `Aapko product ki quality kaisi lagi? Agar aap 1 chhota sa feedback ya photo share kar dein to humein bahut khushi hogi. ⭐⭐⭐⭐⭐\n\n` +
+            `Thank you for supporting handmade craft! 💛`;
+        }
+
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      }
+
+      function fillFromOrderNode(node) {
+        const text = node.innerText || "";
+        const inputs = Array.from(node.querySelectorAll("input, select"));
+
+        // Detect Order ID
+        let oid = node.getAttribute("data-order-id") || "";
+        if (!oid) {
+          const m = text.match(/\b((?:RCC|ORD)[-_]?\d{3,10})\b/i) || text.match(/#\s*([A-Z0-9-]{4,16})/i);
+          if (m) oid = m[1];
+        }
+
+        // Detect Indian 10-digit phone
+        let phone = "";
+        const pm = text.match(/(?:\+?91[\s-]?)?([6-9]\d{9})\b/);
+        if (pm) phone = pm[1];
+
+        // Detect AWB / Tracking ID from inputs inside card if present
+        let awb = "";
+        for (const inp of inputs) {
+          const sig = `${inp.id} ${inp.name} ${inp.placeholder || ""}`;
+          if (/awb|track/i.test(sig) && inp.value.trim()) {
+            awb = inp.value.trim();
+            break;
+          }
+        }
+        if (!awb) {
+          const am = text.match(/(?:AWB|Tracking\s*ID)\s*[:#-]*\s*([A-Z0-9]{8,22})/i);
+          if (am) awb = am[1];
+        }
+
+        if (oid) document.getElementById("wat-oid").value = oid;
+        if (phone) document.getElementById("wat-phone").value = phone;
+        if (awb) document.getElementById("wat-awb").value = awb;
+        updateLinkPreview();
+
+        const card = document.getElementById("rcc-wa-track-card");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        toast("Order details fill ho gayi! Check kar ke WhatsApp button dabayein.");
+      }
+
+      function attachRowButtons() {
+        if (isScanning) return;
+        const tab = document.getElementById("tab-orders");
+        if (!tab) return;
+        isScanning = true;
+        try {
+          const nodes = tab.querySelectorAll("tr, .order-card, .ord-card, [data-order-id]");
+          nodes.forEach(node => {
+            if (node.closest("#rcc-wa-track-card")) return;
+            if (node.querySelector(".rcc-wat-fill-btn")) return;
+            const txt = node.innerText || "";
+            const hasPhone = /(?:\+?91[\s-]?)?[6-9]\d{9}\b/.test(txt);
+            const hasOid = /\b(?:RCC|ORD)[-_]?\d{3,10}\b/i.test(txt) || node.hasAttribute("data-order-id");
+            if (!hasPhone && !hasOid) return;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "rcc-wat-fill-btn";
+            btn.textContent = "💬 WA Track";
+            btn.addEventListener("click", e => {
+              e.stopPropagation();
+              fillFromOrderNode(node);
+            });
+
+            if (node.tagName === "TR") {
+              const lastTd = node.querySelector("td:last-child");
+              if (lastTd) lastTd.appendChild(btn);
+            } else {
+              node.appendChild(btn);
+            }
+          });
+        } finally {
+          setTimeout(() => { isScanning = false; }, 50);
+        }
+      }
+
+      function mountSenderCard() {
+        const tab = document.getElementById("tab-orders");
+        if (!tab || document.getElementById("rcc-wa-track-card")) return;
+
+        const card = document.createElement("div");
+        card.id = "rcc-wa-track-card";
+        card.className = "wat-card";
+        card.innerHTML = `
+          <div class="wat-head">
+            <h3>🚚 1-Click WhatsApp Tracking &amp; Auto-Link Sender</h3>
+            <span style="font-size:11.5px;color:#6e675f;">Customer click karega to bina Order ID dale seedha tracking khulegi</span>
+          </div>
+          <div class="wat-grid">
+            <div>
+              <label class="wat-lbl" for="wat-oid">Order ID *</label>
+              <input id="wat-oid" class="wat-inp" type="text" placeholder="e.g. RCC-1045" />
+            </div>
+            <div>
+              <label class="wat-lbl" for="wat-phone">Customer WhatsApp No. *</label>
+              <input id="wat-phone" class="wat-inp" type="tel" placeholder="10-digit number" />
+            </div>
+            <div>
+              <label class="wat-lbl" for="wat-name">Customer Name</label>
+              <input id="wat-name" class="wat-inp" type="text" placeholder="e.g. Ayesha" />
+            </div>
+            <div>
+              <label class="wat-lbl" for="wat-prod">Product Name (Optional)</label>
+              <input id="wat-prod" class="wat-inp" type="text" placeholder="e.g. Pearl Mobile Cover" />
+            </div>
+            <div>
+              <label class="wat-lbl" for="wat-courier">Courier Partner</label>
+              <select id="wat-courier" class="wat-sel">
+                <option value="Delhivery">Delhivery</option>
+                <option value="DTDC">DTDC</option>
+                <option value="India Post">India Post</option>
+                <option value="BlueDart">BlueDart</option>
+                <option value="Xpressbees">Xpressbees</option>
+                <option value="Ekart">Ekart</option>
+                <option value="Shadowfax">Shadowfax</option>
+                <option value="Courier">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="wat-lbl" for="wat-awb">Tracking / AWB ID</label>
+              <input id="wat-awb" class="wat-inp" type="text" placeholder="e.g. 123456789012" />
+            </div>
+          </div>
+
+          <div class="wat-link-bar">
+            <span>Auto-Track Link: <code id="wat-link-preview">${SITE_BASE}?track=ORDER_ID</code></span>
+            <button type="button" class="wat-btn wat-btn-copy" id="wat-copy-link">🔗 Copy Link</button>
+          </div>
+
+          <div class="wat-acts">
+            <button type="button" class="wat-btn wat-btn-wa" id="wat-send-shipped">🚚 Send Tracking (Shipped)</button>
+            <button type="button" class="wat-btn wat-btn-conf" id="wat-send-conf">✅ Order Confirmed</button>
+            <button type="button" class="wat-btn wat-btn-rev" id="wat-send-rev">⭐ Ask for Review</button>
+          </div>
+        `;
+
+        tab.insertBefore(card, tab.firstChild);
+
+        document.getElementById("wat-oid").addEventListener("input", updateLinkPreview);
+        document.getElementById("wat-send-shipped").addEventListener("click", () => openWhatsApp("shipped"));
+        document.getElementById("wat-send-conf").addEventListener("click", () => openWhatsApp("confirmed"));
+        document.getElementById("wat-send-rev").addEventListener("click", () => openWhatsApp("review"));
+        document.getElementById("wat-copy-link").addEventListener("click", async () => {
+          const oid = (document.getElementById("wat-oid").value || "").trim();
+          if (!oid) { toast("Pehle Order ID daalein!"); return; }
+          const url = getAutoTrackUrl(oid);
+          try { await navigator.clipboard.writeText(url); toast("Auto-Track link copy ho gaya!"); }
+          catch (_) { prompt("Auto-Track Link:", url); }
+        });
+
+        attachRowButtons();
+        new MutationObserver(() => attachRowButtons()).observe(tab, { childList: true, subtree: true });
+      }
+
+      function init() {
+        mountSenderCard();
+        setTimeout(mountSenderCard, 500);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
 </body>
 </html>

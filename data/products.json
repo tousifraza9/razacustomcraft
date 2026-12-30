@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 229,
+      "title": "3D Pearl Tulip Bouquet Frame",
+      "category": "frames",
+      "price": 2199,
+      "mrp": 2699,
+      "badge": "Premium Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1798647016656.webp",
+      "description": "A beautiful handmade Nikah frame featuring elegant 3D white tulips, delicate pearl embellishments and a sparkling silver border. A timeless keepsake for a special beginning. 🤍",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 228,
       "title": "Handcrafted Crystal Rhinestone Tumbler with Handle & Straw",
       "category": "handmade-rhinstone-water-bottle",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 230,
+      "title": "Red Floral Nikah Frame",
+      "category": "cards",
+      "price": 2100,
+      "mrp": 2500,
+      "badge": "Elegant Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1798647794926.webp",
+      "description": "Beautiful handmade Nikah frame decorated with elegant red fabric flowers, sparkling stones and delicate silver detailing. A special keepsake for a beautiful beginning. ❤️",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 229,
       "title": "3D Pearl Tulip Bouquet Frame",
       "category": "frames",

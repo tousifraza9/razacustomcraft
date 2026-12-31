@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 232,
+      "title": "Handmade Pearl Initial & Crystal Rhinestone Clear Phone Case | Raza Custom Craft",
+      "category": "covers",
+      "price": 350,
+      "mrp": 500,
+      "badge": "Custom Initial",
+      "inStock": true,
+      "image": "assets/images/prod_1798699891914.webp",
+      "description": "Add a timeless touch of sparkle to your everyday carry with this handcrafted clear Samsung cover by Raza Custom Craft. Detailed with a dazzling silver crystal rhinestone border along the edges and camera cutout, accented with larger faceted stones at the corners, and finished with an elegant raised white pearl letter \"A\" centerpiece. Classy, eye-catching, and made to shine—customizable with any initial. DM @razacustomcraft to order yours.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 231,
       "title": "Elegant Pearl Nikah Frame",
       "category": "cards",

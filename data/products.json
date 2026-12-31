@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 234,
+      "title": "Allahu Akbar (الله أكبر) Calligraphy Canvas – Pastel Pink & Gold Wall Art",
+      "category": "calligraphy-frames",
+      "price": 1500,
+      "mrp": 2000,
+      "badge": "Hand-Painted",
+      "inStock": true,
+      "image": "assets/images/prod_1798712019002.webp",
+      "description": "Elevate your space with this elegant hand-painted Allahu Akbar (الله أكبر) Arabic calligraphy canvas. Set on a soft pastel dusty pink base, it features shimmering metallic gold lettering framed by delicate wavy gold corner accents. Ideal for living rooms, bedrooms, prayer corners, or as a thoughtful housewarming and Eid gift.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 233,
       "title": "Handmade Tulip Rhinestone & Pearl Framed Wall Art (White Frame) | Raza Custom Craft",
       "category": "covers",

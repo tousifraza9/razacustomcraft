@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 233,
+      "title": "Handmade Tulip Rhinestone & Pearl Framed Wall Art (White Frame) | Raza Custom Craft",
+      "category": "covers",
+      "price": 2199,
+      "mrp": 2700,
+      "badge": "Ready to Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1798700079277.webp",
+      "description": "Brighten up any corner with this handcrafted tulip art frame by Raza Custom Craft. Set inside a sleek minimalist white frame, a vibrant dark pink rhinestone tulip with rich green stone stem and leaves blooms against wavy layers of rose-pink rhinestones, soft pastel pink pearls, and creamy ivory pearls. A textured, elegant piece ideal for desks, shelves, room decor, or thoughtful gifting.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 232,
       "title": "Handmade Pearl Initial & Crystal Rhinestone Clear Phone Case | Raza Custom Craft",
       "category": "covers",

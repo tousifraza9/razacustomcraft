@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 235,
+      "title": "Allah (الله) Gold Sunburst Calligraphy Canvas – Beige & Gold Decor",
+      "category": "calligraphy-frames",
+      "price": 1599,
+      "mrp": 2199,
+      "badge": "Hand-Painted",
+      "inStock": true,
+      "image": "assets/images/prod_1798712567641.webp",
+      "description": "Add a calm, spiritual touch to your space with this elegant hand-painted Allah (الله) Arabic calligraphy canvas. Set on a warm textured beige base, the shimmering metallic gold lettering is framed by striking radiating sunburst rays. Ideal for desks, shelves, prayer corners, living rooms, or as a thoughtful Eid, wedding, and housewarming gift.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 234,
       "title": "Allahu Akbar (الله أكبر) Calligraphy Canvas – Pastel Pink & Gold Wall Art",
       "category": "calligraphy-frames",

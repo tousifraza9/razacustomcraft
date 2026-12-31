@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 237,
+      "title": "Elegant Islamic Calligraphy Wall Art",
+      "category": "frames",
+      "price": 1799,
+      "mrp": 2299,
+      "badge": "Hand-Painted",
+      "inStock": true,
+      "image": "assets/images/prod_1798713789839.webp",
+      "description": "Beautifully handcrafted Islamic wall art featuring Allah & Muhammad ﷺ in elegant golden calligraphy on a deep green background. A graceful addition to your home décor.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 236,
       "title": "Elegant Couple Frame ❤️",
       "category": "frames",

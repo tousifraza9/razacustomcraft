@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 236,
+      "title": "Elegant Couple Frame ❤️",
+      "category": "frames",
+      "price": 799,
+      "mrp": 999,
+      "badge": "Made with Love",
+      "inStock": true,
+      "image": "assets/images/prod_1798713615768.webp",
+      "description": "A beautifully handcrafted personalised couple frame featuring elegant stone work, custom names and a special date. Perfect for weddings, anniversaries and a memorable gift for your loved ones.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 235,
       "title": "Allah (الله) Gold Sunburst Calligraphy Canvas – Beige & Gold Decor",
       "category": "calligraphy-frames",

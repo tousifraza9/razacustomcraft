@@ -7922,5 +7922,56 @@ ${validItems.join("\n")}
       else init();
     })();
   </script>
+  <!-- Auto-add 5 Policy & Contact pages to sitemap.xml -->
+  <script>
+    (() => {
+      const EXTRA_SITEMAP_PAGES = [
+        "contact.html",
+        "shipping-policy.html",
+        "return-policy.html",
+        "privacy-policy.html",
+        "terms.html"
+      ];
+
+      function hookSitemap() {
+        if (typeof window.buildSitemapXml !== "function" || window.__rccSitemapHooked) return;
+        window.__rccSitemapHooked = true;
+        const origBuildSitemap = window.buildSitemapXml;
+
+        window.buildSitemapXml = function () {
+          const xml = origBuildSitemap.apply(this, arguments);
+          if (typeof xml !== "string" || !/<\/urlset>/i.test(xml)) return xml;
+
+          const dom = String(
+            (typeof STORE !== "undefined" && STORE && STORE.settings && STORE.settings.domain) ||
+            "razacustomcraft.in"
+          ).trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+          const origin = "https://" + (dom || "razacustomcraft.in");
+          const today = new Date().toISOString().slice(0, 10);
+
+          const extraEntries = EXTRA_SITEMAP_PAGES
+            .filter(page => !new RegExp(`<loc>[^<]*/${page.replace(".", "\\.")}</loc>`, "i").test(xml))
+            .map(page =>
+`  <url>
+    <loc>${origin}/${page}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`
+            )
+            .join("\n");
+
+          if (!extraEntries) return xml;
+          return xml.replace(/<\/urlset>/i, extraEntries + "\n</urlset>");
+        };
+      }
+
+      hookSitemap();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hookSitemap);
+      }
+      setTimeout(hookSitemap, 300);
+    })();
+  </script>
 </body>
 </html>

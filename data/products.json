@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 239,
+      "title": "Full Black Rhinestone Tumbler with Handle & Straw – Handmade Bling Cup",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 2199,
+      "mrp": 2799,
+      "badge": "Luxury Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1798783392810.webp",
+      "description": "Add effortless sparkle to your routine with this handmade Full Black Rhinestone Tumbler by Raza Custom Craft. Covered edge-to-edge in shimmering black faceted rhinestones, it features a comfortable black side handle, silver rim, clear lid, and matching reusable straw for a sleek, bold finish. Great for everyday hydration, travel, desk styling, or as a standout birthday and festive gift. Custom color designs available on order.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 238,
       "title": "سبحان الله، الحمد لله، الله أكبر – Islamic Calligraphy Canvas Set of 3 (Olive, Sage & Cream with Gold Leaf)",
       "category": "calligraphy-frames",

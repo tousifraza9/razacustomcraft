@@ -8,6 +8,15 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://razacustomcraft.in/p/238.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://razacustomcraft.in/assets/images/prod_1798782449173.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://razacustomcraft.in/p/237.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>

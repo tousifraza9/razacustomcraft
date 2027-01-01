@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 238,
+      "title": "سبحان الله، الحمد لله، الله أكبر – Islamic Calligraphy Canvas Set of 3 (Olive, Sage & Cream with Gold Leaf)",
+      "category": "calligraphy-frames",
+      "price": 2699,
+      "mrp": 3399,
+      "badge": "Set of 3",
+      "inStock": true,
+      "image": "assets/images/prod_1798782449173.webp",
+      "description": "Elevate your living room or prayer space with this handmade Set of 3 Arabic Calligraphy Canvas Paintings by Raza Custom Craft. Featuring SubhanAllah, Alhamdulillah, and Allahu Akbar in metallic gold leaf over matte olive green, sage green, and warm cream backgrounds, each piece is finished with ornamental corner detailing. Ideal for modern home decor, housewarming, Eid, and wedding gifts. Color customization and optional name or date personalization available.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 237,
       "title": "Elegant Islamic Calligraphy Wall Art",
       "category": "frames",

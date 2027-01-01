@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 240,
+      "title": "Customized Islamic Nikah & Wedding Frame – Pink Floral & Rhinestone Art",
+      "category": "frames",
+      "price": 970,
+      "mrp": 1300,
+      "badge": "Customizable Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1798783675432.webp",
+      "description": "Celebrate a blessed union with this handmade Customized Islamic Nikah & Wedding Frame by Raza Custom Craft. Set in a classic white frame, it features Bismillah and the Nikah Dua (Barakallahu Lakuma) with its English meaning, accented by soft pink watercolor florals and hand-placed silver rhinestone borders and floral detailing. Personalize it with the couple's names, wedding date, custom center detailing, and sender line—a thoughtful keepsake gift for Nikah, weddings, and anniversaries.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 239,
       "title": "Full Black Rhinestone Tumbler with Handle & Straw – Handmade Bling Cup",
       "category": "handmade-rhinstone-water-bottle",

@@ -2199,5 +2199,16 @@
       }
     }
   ],
-  "reviews": {}
+  "reviews": {
+    "170": [
+      {
+        "id": "rv_1798770837537_970",
+        "author": "Hamid",
+        "city": "Modasa",
+        "rating": 5,
+        "comment": "frame quality bahut hi shaandar hai, pearl work ekdum neat tha!",
+        "date": "2027-01-01"
+      }
+    ]
+  }
 }

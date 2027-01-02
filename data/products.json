@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 243,
+      "title": "Handmade Pink Rhinestone 40 oz Tumbler with Pearl Bows – Handle & Straw",
+      "category": "covers",
+      "price": 2499,
+      "mrp": 3000,
+      "badge": "Premium collection",
+      "inStock": true,
+      "image": "assets/images/prod_1798879565792.webp",
+      "description": "Make every drink shine with this glamorous handmade pink stainless steel tumbler by Raza Custom Craft. Fully covered in shimmering pink rhinestones from base to handle and accented with delicate white pearl bow charms, it includes a clear lid with pink trim and a matching straw. A durable, dreamy statement piece and thoughtful gift for pink and bow lovers. Care: Gentle hand wash only.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 242,
       "title": "Personalized Baby Birth Stats Rhinestone Keepsake Frame – Royal Crown Design",
       "category": "frames",

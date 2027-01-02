@@ -1,0 +1,85 @@
+name: Auto Submit URLs to Bing (IndexNow)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Submit URLs to IndexNow
+        env:
+          HOST: "razacustomcraft.in"
+          INDEXNOW_KEY: "111dead92e7f4e8bbc34fefb7dbc5d9f"
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, subprocess, urllib.request, urllib.parse
+          import xml.etree.ElementTree as ET
+
+          host = os.environ["HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+          event = os.environ["EVENT_NAME"]
+          urls = []
+
+          def load_from_sitemap():
+              if not os.path.exists("sitemap.xml"):
+                  return []
+              tree = ET.parse("sitemap.xml")
+              root = tree.getroot()
+              return [
+                  el.text.strip()
+                  for el in root.iter()
+                  if el.tag.endswith("loc") and el.text
+              ]
+
+          if event == "workflow_dispatch":
+              urls = load_from_sitemap()
+          else:
+              try:
+                  diff = subprocess.check_output(
+                      ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD~1", "HEAD"],
+                      text=True
+                  ).splitlines()
+                  for f in diff:
+                      if f.endswith(".html"):
+                          if f == "index.html":
+                              urls.append(f"https://{host}/")
+                          else:
+                              urls.append(f"https://{host}/{urllib.parse.quote(f)}")
+              except Exception:
+                  urls = load_from_sitemap()
+
+          if not urls:
+              print("Koi naya ya updated HTML page nahi mila.")
+              exit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls[:10000]
+          }
+
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(req) as resp:
+              print(f"Success! {len(urls)} URLs submitted. Status: {resp.status}")
+              for u in urls:
+                  print(" -", u)
+          EOF

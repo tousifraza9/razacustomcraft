@@ -24,24 +24,42 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           python3 - << 'EOF'
-          import os, json, subprocess, urllib.request, urllib.parse
+          import os, json, subprocess, urllib.request, urllib.parse, urllib.error
           import xml.etree.ElementTree as ET
 
-          host = os.environ["HOST"]
-          key = os.environ["INDEXNOW_KEY"]
+          host = os.environ["HOST"].strip()
+          key = os.environ["INDEXNOW_KEY"].strip()
           event = os.environ["EVENT_NAME"]
-          urls = []
+          key_url = f"https://{host}/{key}.txt"
+
+          try:
+              check_req = urllib.request.Request(key_url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(check_req, timeout=15) as r:
+                  live_key = r.read().decode("utf-8", errors="ignore").strip()
+              if live_key != key:
+                  print(f"Key mismatch! Live file me mila: {live_key!r}")
+                  exit(1)
+              print("Key file verified:", key_url)
+          except Exception as e:
+              print(f"Key file live nahi hai ({key_url}): {e}")
+              exit(1)
 
           def load_from_sitemap():
               if not os.path.exists("sitemap.xml"):
                   return []
               tree = ET.parse("sitemap.xml")
               root = tree.getroot()
-              return [
+              all_locs = [
                   el.text.strip()
                   for el in root.iter()
                   if el.tag.endswith("loc") and el.text
               ]
+              matched = [u for u in all_locs if urllib.parse.urlparse(u).netloc == host]
+              print(f"Sitemap URLs: total={len(all_locs)}, matched={len(matched)}")
+              return matched
+
+          urls = []
+          skip_files = {"404.html", "admin.html"}
 
           if event == "workflow_dispatch":
               urls = load_from_sitemap()
@@ -52,7 +70,7 @@ jobs:
                       text=True
                   ).splitlines()
                   for f in diff:
-                      if f.endswith(".html"):
+                      if f.endswith(".html") and os.path.basename(f) not in skip_files:
                           if f == "index.html":
                               urls.append(f"https://{host}/")
                           else:
@@ -61,25 +79,34 @@ jobs:
                   urls = load_from_sitemap()
 
           if not urls:
-              print("Koi naya ya updated HTML page nahi mila.")
+              print("Koi naya ya updated URL nahi mila.")
               exit(0)
 
           payload = {
               "host": host,
               "key": key,
-              "keyLocation": f"https://{host}/{key}.txt",
+              "keyLocation": key_url,
               "urlList": urls[:10000]
           }
 
           req = urllib.request.Request(
               "https://api.indexnow.org/indexnow",
               data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json; charset=utf-8"},
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "User-Agent": "Mozilla/5.0"
+              },
               method="POST"
           )
 
-          with urllib.request.urlopen(req) as resp:
-              print(f"Success! {len(urls)} URLs submitted. Status: {resp.status}")
-              for u in urls:
-                  print(" -", u)
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"Success! {len(urls)} URLs submitted. Status: {resp.status}")
+                  for u in urls[:20]:
+                      print(" -", u)
+          except urllib.error.HTTPError as e:
+              body = e.read().decode("utf-8", errors="ignore")
+              print(f"HTTP Error {e.code}: {e.reason}")
+              print("Response:", body)
+              exit(1)
           EOF

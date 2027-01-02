@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 241,
+      "title": "Handmade Pearl & Rhinestone Initial \"S\" Glass Tumbler with Bamboo Lid & Straw",
+      "category": "handmade-rhinstone-water-bottle",
+      "price": 750,
+      "mrp": 999,
+      "badge": "Handmade",
+      "inStock": true,
+      "image": "assets/images/prod_1798872530698.webp",
+      "description": "Custom pearl-covered can-shaped glass tumbler featuring a sparkling rhinestone \"S\" initial, natural bamboo lid, and reusable glass straw.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 240,
       "title": "Customized Islamic Nikah & Wedding Frame – Pink Floral & Rhinestone Art",
       "category": "frames",

@@ -103,6 +103,22 @@
   ],
   "products": [
     {
+      "id": 242,
+      "title": "Personalized Baby Birth Stats Rhinestone Keepsake Frame – Royal Crown Design",
+      "category": "frames",
+      "price": 899,
+      "mrp": 1299,
+      "badge": "Personalized Gift",
+      "inStock": true,
+      "image": "assets/images/prod_1798879149840.webp",
+      "description": "Celebrate your little one's arrival forever with this handcrafted birth announcement frame by Raza Custom Craft. Set against a deep navy blue background in a sleek gold frame, it sparkles with iridescent crystal rhinestones featuring a royal crown, baby footprints, and custom birth details—name, date, weight, time, and length. A memorable keepsake for nurseries, baby showers, and naming ceremonies.",
+      "paymentOptions": {
+        "prepaid": true,
+        "partialCod": true,
+        "fullCod": true
+      }
+    },
+    {
       "id": 241,
       "title": "Handmade Pearl & Rhinestone Initial \"S\" Glass Tumbler with Bamboo Lid & Straw",
       "category": "handmade-rhinstone-water-bottle",
